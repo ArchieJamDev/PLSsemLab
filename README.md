@@ -11,6 +11,7 @@
   <a href="https://doi.org/10.5281/zenodo.24259622"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24259622.svg" alt="DOI (all versions, resolves to the latest)"></a>
   <img src="https://img.shields.io/badge/cSEM-%E2%89%A5%200.7.1-E6AC40" alt="cSEM ≥ 0.7.1">
   <img src="https://img.shields.io/badge/jamovi-%E2%89%A5%201.0.8-4A86E0" alt="jamovi ≥ 1.0.8">
+  <img src="https://img.shields.io/badge/jamovi%20Library-available-6B9DE8" alt="Available in the jamovi Library">
   <a href="https://github.com/ArchieJamDev/PLSsemLab/actions/workflows/jamovi-check.yml"><img src="https://github.com/ArchieJamDev/PLSsemLab/actions/workflows/jamovi-check.yml/badge.svg" alt="CI"></a>
   <img src="https://komarev.com/ghpvc/?username=ArchieJamDev-PLSsemLab&label=views&color=lightgrey&style=flat" alt="Views">
 </p>
@@ -81,8 +82,14 @@ why, what it means and what to do next, in English and Spanish.
 
 ## Install
 
-**Windows (jamovi 2.7.41):** download `PLSsemLab_<version>_win64.jmo` from
-the [latest release](https://github.com/ArchieJamDev/PLSsemLab/releases/latest)
+PLSsemLab is in the official jamovi Library (version 1.2.0). In jamovi,
+open **Modules** (the **+** at the right of the Analyses ribbon) ›
+**jamovi library**, find **PLSsemLab** and click **Install**. The Library
+may carry an earlier version than the latest release on GitHub; the
+[release notes](NEWS.md) list what changed in each version.
+
+**Windows, from a release file:** download `PLSsemLab_<version>_win64.jmo`
+from the [latest release](https://github.com/ArchieJamDev/PLSsemLab/releases/latest)
 and, in jamovi, open **⋮ › Modules › Install from file**. A `.jmo` only loads
 in the jamovi (R version) it was built for.
 
@@ -164,10 +171,13 @@ configural, métrica y escalar de los constructos reflectivos con un AFC
 multigrupo, PLS-MGA y prueba de permutación); y el código R equivalente de
 cada análisis.
 
-**Instalación:** en Windows (jamovi 2.7.41), descargar
+**Instalación:** PLSsemLab está en la biblioteca oficial de jamovi
+(versión 1.2.0). En jamovi, abrir **Módulos** (el **+** a la derecha de la
+cinta de Análisis) › **jamovi library**, buscar **PLSsemLab** y pulsar
+**Instalar**. También se puede instalar en Windows descargando
 `PLSsemLab_<versión>_win64.jmo` de la
 [última versión](https://github.com/ArchieJamDev/PLSsemLab/releases/latest)
-y abrirlo en jamovi con **⋮ › Módulos › Instalar desde archivo**.
+y abriéndolo en jamovi con **⋮ › Módulos › Instalar desde archivo**.
 
 **Conjuntos de datos:** el módulo incluye cuatro (Abrir > Biblioteca de
 datos > PLS-SEM Lab): reputación corporativa (Hair et al.), índice de

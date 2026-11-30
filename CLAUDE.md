@@ -7,8 +7,9 @@ FiabilityLab (all at github.com/ArchieJamDev). Status: 1.2.0 released
 10.5281/zenodo.24585551 (weighting approaches, jackknife, Mardia, scores,
 benchmarks, model comparison, NCA and MGCFA, and jamovi's review of 1.0.0);
 1.1.0 (NCA, MGCFA) released 2026-11-23, DOI 10.5281/zenodo.24471195; all
-versions: 10.5281/zenodo.24259622. The 1.2.0 submission to the jamovi library
-is pending; the reviewed version was 1.0.0.
+versions: 10.5281/zenodo.24259622. 1.2.0 is published in the official jamovi
+library (checked at library.jamovi.org on 2026-11-30); the reviewed version
+was 1.0.0.
 
 ## Goal of v1
 

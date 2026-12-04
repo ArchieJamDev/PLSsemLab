@@ -3534,8 +3534,8 @@ msgid "Random Seed"
 msgstr "Semilla aleatoria"
 
 #: plssem
-msgid "Used by the bootstrap, the model fit test, prediction (PLSpredict and CVPAT), multigroup analysis (MICOM and MGA) and the NCA permutations. The same seed gives the same results."
-msgstr "Lo usan el bootstrap, el test de ajuste global, la predicción (PLSpredict y CVPAT), el análisis multigrupo (MICOM y MGA) y las permutaciones de NCA. La misma semilla da los mismos resultados."
+msgid "Seed for every random draw (the reproducibility code shows where)."
+msgstr "Semilla de todos los sorteos (ver código de reproducibilidad)."
 
 #: plssem
 msgid "The range of the scores is the one of the Importance-Performance Map."

@@ -293,7 +293,7 @@ children:
             format: number
             enable: (bootstrap || fitTest || predictRun || mgaRun || ncaRun)
           - type: Label
-            label: Used by the bootstrap, the model fit test, prediction (PLSpredict and CVPAT), multigroup analysis (MICOM and MGA) and the NCA permutations. The same seed gives the same results.
+            label: Seed for every random draw (the reproducibility code shows where).
   - type: CollapseBox
     label: Bootstrap
     collapsed: true

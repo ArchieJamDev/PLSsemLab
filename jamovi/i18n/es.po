@@ -3547,3 +3547,6 @@ msgstr "Tiempo de esta ejecución: {seconds} s. Cambia de una ejecución a otra 
 
 msgid "Q²Predict"
 msgstr "Q²Predict"
+
+msgid "Measurement invariance of the reflective constructs (MGCFA)"
+msgstr "Invarianza de medida de los constructos reflectivos (MGCFA)"

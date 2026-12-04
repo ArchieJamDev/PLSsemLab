@@ -9,14 +9,12 @@ maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
 date: '2026-11-18'
 type: R
 description: >
-  PLSsemLab offers partial least squares structural equation modeling (PLS-SEM)
-  with the cSEM package: the measurement and structural models, f², MICOM, CVPAT,
-  the importance-performance map, necessary condition analysis and evidence-based
-  guidance and interpretation for every result. The model is
-  built from boxes, never typed: reflective and formative constructs with their
-  indicators, and for each construct the constructs that predict it. The model
-  is checked before estimation, with messages that name the construct or
-  indicator at fault.
+  PLSsemLab offers PLS-SEM with the cSEM package: measurement and structural
+  models, f², MICOM, CVPAT, importance-performance map and necessary condition
+  analysis, with evidence-based guidance for every result. Models are built from
+  boxes, never typed, and validated before estimation, with messages that name
+  the construct or indicator at fault. Full manual and worked examples:
+  https://imetric.es/index.php/en/plssemlab
 usesNative: false
 minApp: 1.0.8
 icon: assets/plssemlab-icon.png

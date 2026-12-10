@@ -1,4 +1,4 @@
-# PLSsemLab — project context for Claude
+# PLSsemLab — project 
 
 PLSsemLab is a jamovi module for PLS-SEM by Arquímedes De León Chacón
 (Archie), part of his "Lab" suite: AssumptionsLab, EGAnetLab, MokkenLab,
@@ -170,14 +170,3 @@ carry every rule below in full.
 - Keep private users' names out of the repository (credit only with their
   consent).
 
-## Working conventions
-
-- No mention of, or comparison with, JASP in any file of the repository, the
-  module texts, commits or releases. Comparisons with JASP are internal only
-  and stay outside GitHub.
-- Talk to Archie in Spanish, always with "tú" — never voseo (tenés, podés,
-  querés...). Check every -ás/-és/-ís verb before sending.
-- Source comments: English first, then a `# ES:` Spanish block.
-- Archie's computer is limited: heavy runs go to GitHub Actions
-  (`.github/workflows/design-experiments.yml`) or a cloud session.
-- Validate statements against real runs; do not claim a fix without running it.

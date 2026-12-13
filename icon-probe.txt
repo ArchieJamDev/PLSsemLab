@@ -120,6 +120,95 @@ jmc/index.js:612:                        console.log('wrote module: ' + path.bas
 jmc/index.js:613:                        resolve(zipPath);
 jmc/index.js:616:                log.debug('zipped');
 jmc/index.js:620:                    installer.install(zipPath, args.home);
+== path definitions
+jmc/index.js:88:        srcDir = args.install;
+jmc/index.js:105:        srcDir = args.build;
+jmc/index.js:110:        srcDir = args.prepare;
+jmc/index.js:113:        srcDir = args.i18n;
+jmc/index.js:114:        srcDir = path.resolve(srcDir);
+jmc/index.js:118:        let defDir = path.join(srcDir, 'jamovi');
+jmc/index.js:254:    srcDir = path.resolve(srcDir);
+jmc/index.js:265:    let defDir = path.join(srcDir, 'jamovi');
+jmc/index.js:266:    let rDir = path.join(srcDir, 'R');
+jmc/index.js:267:    let jsBuildDir = path.join(srcDir, 'build', 'js');
+jmc/index.js:268:    let jsSrcDir = path.join(defDir, 'js');
+jmc/index.js:348:        modDir = path.join(installDir, packageInfo.name);
+jmc/index.js:352:        modDir = temp.mkdirSync(packageInfo.name);
+jmc/index.js:355:    uiOutDir = path.join(modDir, 'ui');
+jmc/index.js:358:    yamlOutDir = path.join(modDir, 'analyses');
+jmc/index.js:361:    i18nOutDir = path.join(srcDir, 'inst/i18n');
+jmc/compilerr.js:19:    let rDir = path.join(moduleDir, 'R');
+jmc/compilerr.js:41:    let buildDir = path.join(srcDir, 'build', `R${ packageInfo.rVersion }-${ platform }`);
+== index.js 380-430
+            if ( ! codes.includes('en'))
+                codes.unshift('en')
+            packageInfo.languages = codes;
+        }
+    }
+
+    for (let file of files) {
+
+        if (file.endsWith('.a.yaml')) {
+            let analysisPath = path.join(defDir, file);
+            let basename = path.basename(analysisPath, '.a.yaml');
+            let resultsPath = path.join(defDir, basename + '.r.yaml');
+            let uiPath = path.join(defDir, basename + '.u.yaml');
+            let jsPath = path.join(jsSrcDir, basename + '.js');
+            let hOutPath = path.join(rDir, basename + '.h.R');
+            let bOutPath = path.join(rDir, basename + '.b.R');
+            let sOutPath = path.join(jsBuildDir, basename + '.src.js');
+            let uOutPath = path.join(uiOutDir, basename + '.js');
+
+            let hTemplPath = path.join(__dirname, 'header.template');
+            let bTemplPath = path.join(__dirname, 'body.template');
+            let sTemplPath = path.join(__dirname, 'src.template');
+
+            compiler(packageInfo.name, analysisPath, resultsPath, hTemplPath, hOutPath, refs);
+            console.log('wrote: ' + path.basename(hOutPath));
+
+            if ( ! utils.exists(bOutPath)) {
+                compiler(packageInfo.name, analysisPath, resultsPath, bTemplPath, bOutPath, refs);
+                console.log('wrote: ' + path.basename(bOutPath));
+            }
+
+            uicompiler(analysisPath, uiPath, jsPath, basename, sTemplPath, sOutPath);
+
+            if (isBuilding || isInstallingTo) {
+
+                let stream = fs.createWriteStream(uOutPath);
+
+                await new Promise((resolve) => {
+                    browserify(sOutPath, { standalone: 'module' })
+                        .bundle().pipe(stream);
+                    stream.on('close', resolve);
+                });
+
+                let content = fs.readFileSync(analysisPath);
+                fs.writeFileSync(path.join(yamlOutDir, basename + '.a.yaml'), content);
+
+                if (utils.exists(resultsPath)) {
+                    content = fs.readFileSync(resultsPath);
+                    fs.writeFileSync(path.join(yamlOutDir, basename + '.r.yaml'), content);
+                }
+
+== index.js 540-556
+
+        let packageInfoLite = JSON.parse(JSON.stringify(packageInfo));
+
+        if ('languages' in packageInfoLite)
+            delete packageInfoLite.languages;
+
+        for (let analysis of packageInfoLite.analyses) {
+            delete analysis.options;
+            delete analysis.uijs;
+        }
+
+        let content = '---\n' + yaml.dump(packageInfoLite) + '\n...\n';
+        fs.writeFileSync(indexPath, content);
+        console.log('wrote: 0000.yaml');
+
+        if (isBuilding || isInstallingTo) {
+
 == index.js 300-345
 
     const appVersionAsArray = appVersion.split('.').map(x => parseInt(x))

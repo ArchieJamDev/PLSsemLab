@@ -1,0 +1,35 @@
+name: Icon packaging probe
+on:
+  push:
+    branches: [diag/icon-packaging]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Clone the compiler and search its icon and packaging code
+        run: |
+          git clone --depth 1 https://github.com/jamovi/jamovi-compiler.git jmc
+          cd jmc
+          {
+            echo "== files"; git ls-files | head -200
+            echo "== icon / menuIcons / assets / icons references"
+            grep -rn -i -E "icon|menuIcons|assets/|'assets'|\"assets\"" --include=*.js --include=*.json --include=*.ts --include=*.md . | grep -v node_modules | head -300
+          } > ../icon-probe.txt
+          cd ..
+          echo "== packaging: files copied into the jmo"
+          grep -rn -E "copy|glob|readdir|zip|archive|\.add\(" --include=*.js jmc 2>/dev/null | grep -v node_modules | head -150 > packaging.txt || true
+          cat packaging.txt >> icon-probe.txt
+          wc -l icon-probe.txt
+      - name: Commit the probe output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icon-probe.txt
+          git commit -m "Probe: icon packaging in jamovi-compiler" || exit 0
+          git push

@@ -120,3 +120,144 @@ jmc/index.js:612:                        console.log('wrote module: ' + path.bas
 jmc/index.js:613:                        resolve(zipPath);
 jmc/index.js:616:                log.debug('zipped');
 jmc/index.js:620:                    installer.install(zipPath, args.home);
+== index.js 300-345
+
+    const appVersionAsArray = appVersion.split('.').map(x => parseInt(x))
+    const appVersionAsInt = (10000 * appVersionAsArray[0]) + 100 * (appVersionAsArray[1] || 0) + (appVersionAsArray[2] || 0)
+
+    if (minAppAsInt > appVersionAsInt)
+        throw `This module requires a newer version of jamovi (minApp: ${ packageInfo.minApp } > ${ appVersion })`;
+
+    if (args['build-hash'])
+        packageInfo['build-hash'] = args['build-hash'];
+
+    if (packageInfo.name === 'jmv')
+        packageInfo.index = 0;
+    else if (packageInfo.name === 'scatr')
+        packageInfo.index = 1;
+    else if (args.index)
+        packageInfo.index = args.index;
+    else
+        delete packageInfo.index;
+
+    let refs = undefined;
+    if (utils.exists(refsPath)) {
+        let content = fs.readFileSync(refsPath);
+        refs = yaml.load(content).refs;
+    }
+
+    if ( ! utils.exists(defDir))
+        fs.mkdirSync(defDir);
+
+    if ( ! utils.exists(rDir))
+        fs.mkdirSync(rDir);
+
+    if (utils.exists(jsSrcDir)) {
+        fs.removeSync(jsBuildDir);
+        fs.copySync(jsSrcDir, jsBuildDir);
+    }
+    else {
+        fs.emptyDirSync(jsBuildDir);
+    }
+
+    let files = fs.readdirSync(defDir);
+
+
+    let modDir;
+    let uiOutDir;
+    let yamlOutDir;
+    let i18nOutDir;
+== index.js 515-540
+            let compiler = _.template(template);
+
+            let object = { refs: refs, imports: { sourcify } };
+            let content = compiler(object);
+
+            fs.writeFileSync(pOutPath, content);
+            console.log('wrote: 00jmv.R');
+        }
+        else if (fs.existsSync(pOutPath)) {
+            fs.unlinkSync(pOutPath);
+        }
+
+        if (packageInfo.datasets) {
+            for (let dataset of packageInfo.datasets) {
+                let from = path.join(srcDir, 'data', dataset.path);
+                let to = path.join(modDir, 'data', dataset.path);
+                fs.copySync(from, to);
+                console.log('copied', dataset.path);
+            }
+        }
+
+        let indexPath = path.join(defDir, '0000.yaml');
+
+        if (packageInfo.date instanceof Date)
+            packageInfo.date = packageInfo.date.toISOString().slice(0,10)
+
+== index.js 560-610
+            fs.writeFileSync(path.join(modDir, 'jamovi.yaml'), content);
+            console.log('wrote: jamovi.yaml');
+
+            packageInfo.rVersion = rVersionAndArch;
+            content = '---\n' + yaml.dump(packageInfo) + '\n...\n';
+
+            fs.writeFileSync(path.join(modDir, 'jamovi-full.yaml'), content);
+            console.log('wrote: jamovi-full.yaml');
+
+            try {
+                content = fs.readFileSync(refsPath);
+                fs.writeFileSync(path.join(modDir, 'refs.yaml'), content);
+            }
+            catch (e) {
+                // do nothing
+            }
+
+            log.debug('compiling R package');
+            compileR(srcDir, modDir, paths, packageInfo, rVersion, rArch, log, { mirror, skipRemotes, skipDeps: args['skip-deps'] });
+            log.debug('compiled');
+
+            if (isBuilding) {
+
+                log.debug('building .jmo')
+
+                let zipPath;
+                if (args.jmo)
+                    zipPath = args.jmo
+                else
+                    zipPath = `${ packageInfo.name }_${ packageInfo.version }.jmo`;
+
+                log.debug(`building ${ zipPath }`);
+
+                let zip = new JSZip();
+                let paths = walkSync(modDir, { directories: false });
+
+                for (let relPath of paths) {
+                    relPath = relPath.replace(/\\/g, '/');
+                    if (relPath.startsWith('R/BH'))
+                        continue;
+                    log.debug(`archiving ${ relPath }`);
+                    let archivePath = packageInfo.name + '/' + relPath;
+                    let fullPath = path.join(modDir, relPath);
+                    let contents = fs.readFileSync(fullPath);
+                    zip.file(archivePath, contents);
+                    log.debug('archived');
+                }
+
+                log.debug('zipping');
+                zipPath = await new Promise((resolve, reject) => {
+                    zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }).then(content => {
+== jamovi.yaml / menuIcons transform
+jmc/index.js:376:                fs.writeFileSync(path.join(i18nOutDir, i18nFile), JSON.stringify(data, null, 4));
+jmc/index.js:424:                fs.writeFileSync(path.join(yamlOutDir, basename + '.a.yaml'), content);
+jmc/index.js:428:                    fs.writeFileSync(path.join(yamlOutDir, basename + '.r.yaml'), content);
+jmc/index.js:520:            fs.writeFileSync(pOutPath, content);
+jmc/index.js:551:        let content = '---\n' + yaml.dump(packageInfoLite) + '\n...\n';
+jmc/index.js:552:        fs.writeFileSync(indexPath, content);
+jmc/index.js:558:            content = '---\n' + yaml.dump(packageInfoLite) + '\n...\n';
+jmc/index.js:560:            fs.writeFileSync(path.join(modDir, 'jamovi.yaml'), content);
+jmc/index.js:564:            content = '---\n' + yaml.dump(packageInfo) + '\n...\n';
+jmc/index.js:566:            fs.writeFileSync(path.join(modDir, 'jamovi-full.yaml'), content);
+jmc/index.js:567:            console.log('wrote: jamovi-full.yaml');
+jmc/index.js:571:                fs.writeFileSync(path.join(modDir, 'refs.yaml'), content);
+jmc/index.js:611:                        fs.writeFileSync(zipPath, content);
+jmc/compiler.js:143:    fs.writeFileSync(outPath, content);

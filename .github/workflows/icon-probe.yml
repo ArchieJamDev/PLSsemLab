@@ -25,7 +25,7 @@ jobs:
           echo "== packaging: files copied into the jmo"
           grep -rn -E "copy|glob|readdir|zip|archive|\.add\(" --include=*.js jmc 2>/dev/null | grep -v node_modules | head -150 > packaging.txt || true
           cat packaging.txt >> icon-probe.txt
-          { echo '== index.js 300-345'; sed -n 300,345p jmc/index.js; echo '== index.js 515-540'; sed -n 515,540p jmc/index.js; echo '== index.js 560-610'; sed -n 560,610p jmc/index.js; echo '== jamovi.yaml / menuIcons transform'; grep -n -i 'menuIcons\|\bicon\b\|jamovi-full\|yaml.dump\|writeFile' jmc/index.js jmc/compilerr.js jmc/compiler.js | head -60; } >> icon-probe.txt
+          { echo '== path definitions'; grep -n -E 'jsSrcDir *=|jsBuildDir *=|modDir *=|srcDir *=|defDir *=|rDir *=|uiOutDir *=|yamlOutDir *=|i18nOutDir *=|buildDir *=' jmc/index.js jmc/compilerr.js | head -40; echo '== index.js 380-430'; sed -n 380,430p jmc/index.js; echo '== index.js 540-556'; sed -n 540,556p jmc/index.js; echo '== index.js 300-345'; sed -n 300,345p jmc/index.js; echo '== index.js 515-540'; sed -n 515,540p jmc/index.js; echo '== index.js 560-610'; sed -n 560,610p jmc/index.js; echo '== jamovi.yaml / menuIcons transform'; grep -n -i 'menuIcons\|\bicon\b\|jamovi-full\|yaml.dump\|writeFile' jmc/index.js jmc/compilerr.js jmc/compiler.js | head -60; } >> icon-probe.txt
           wc -l icon-probe.txt
       - name: Commit the probe output
         run: |

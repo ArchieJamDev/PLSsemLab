@@ -1,0 +1,122 @@
+== files
+.gitignore
+.npmignore
+README.md
+body.template
+compiler.js
+compilerr.js
+header.template
+i18n.js
+index.js
+installer.js
+layoutupdatecheck.js
+options.template
+package-lock.json
+package.json
+parser.js
+pkg.template
+schemas/analysisschema.yaml
+schemas/optionschemas.yaml
+schemas/resultelementschemas.yaml
+schemas/resultsschema.yaml
+schemas/uictrlschemas.yaml
+schemas/uischema.yaml
+snapshots.js
+sourcify.js
+src.template
+test/010-works.js
+test/010-works/new/DESCRIPTION
+test/010-works/new/NAMESPACE
+test/010-works/usage.txt
+test/020-errors.js
+test/020-errors/020-no-name/DESCRIPTION
+test/020-errors/021-no-description/DESCRIPTION
+test/020-errors/030-cant-install/DESCRIPTION
+test/020-errors/030-cant-install/NAMESPACE
+test/020-errors/030-cant-install/R/jamovi.R
+test/020-errors/030-cant-install/jamovi/0000.yaml
+test/030-bad-analysis-def.js
+test/030-bad-analysis-def/010-bad-a-yaml/DESCRIPTION
+test/030-bad-analysis-def/010-bad-a-yaml/jamovi/badayaml.a.yaml
+test/030-bad-analysis-def/020-missing-name/DESCRIPTION
+test/030-bad-analysis-def/020-missing-name/jamovi/badayaml.a.yaml
+test/utils.js
+uicompiler.js
+utils.js
+== icon / menuIcons / assets / icons references
+./package-lock.json:968:        "iconv-lite": "^0.6.2"
+./package-lock.json:1454:      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz",
+./package-lock.json:2091:        "iconv-lite": "^0.6.3",
+./package-lock.json:3935:        "iconv-lite": "^0.6.2"
+./package-lock.json:4297:    "iconv-lite": {
+./package-lock.json:4299:      "resolved": "https://registry.npmjs.org/iconv-lite/-/iconv-lite-0.6.3.tgz",
+./package-lock.json:4790:        "iconv-lite": "^0.6.3",
+jmc/test/utils.js:14:    let clonePath = fullPath + '.copy';
+jmc/test/utils.js:15:    fs.copySync(fullPath, clonePath);
+jmc/test/utils.js:22:    let clonePath = fullPath + '.copy';
+jmc/test/030-bad-analysis-def.js:20:        let res = run('--prepare 010-bad-a-yaml.copy', wd);
+jmc/test/030-bad-analysis-def.js:30:        let res = run('--prepare 020-missing-name.copy', wd);
+jmc/test/020-errors.js:49:        let res = run('--build 030-cant-install.copy', wd);
+jmc/test/010-works.js:25:        let copy = clone('new', wd);
+jmc/test/010-works.js:26:        let res = run('--prepare ' + copy);
+jmc/test/010-works.js:29:        assert(fs.existsSync(copy + '/jamovi'));
+jmc/test/010-works.js:36:        let copy = clone('new', wd);
+jmc/test/010-works.js:38:        let res = run('--build ' + copy);
+jmc/test/010-works.js:41:        assert(fs.existsSync(copy + '/build/R/new'));
+jmc/uicompiler.js:478:        let copy = "";
+jmc/uicompiler.js:480:            if (copy !== "")
+jmc/uicompiler.js:481:                copy += ",\n";
+jmc/uicompiler.js:484:                copy += indent + "\t" + name + ": " + processEnum("DefaultControls", child[name]);
+jmc/uicompiler.js:486:                    copy += ",\n" + indent + "\ttypeName: '" + child[name] + "'";
+jmc/uicompiler.js:489:                copy += indent + "\t" + name + ": " + processEnum("FormatDef", child[name]);
+jmc/uicompiler.js:495:                copy += indent + "\t" + name + ": [\n";
+jmc/uicompiler.js:496:                copy += innerevents + "\n";
+jmc/uicompiler.js:497:                copy += indent + "\t" + "]";
+jmc/uicompiler.js:501:                copy += indent + "\t" + "controls: [\n" + data.ctrls + "\n\t" + indent + "]";
+jmc/uicompiler.js:510:                copy += indent + "\t" + "columns: [\n" + data.ctrls + "\n\t" + indent + "]";
+jmc/uicompiler.js:514:                copy += indent + "\t" + "template:\n" + data.ctrls + "\t" + indent;
+jmc/uicompiler.js:517:                copy += indent + "\t" + name + ": " + JSON.stringify(child[name]);
+jmc/uicompiler.js:519:        copy += "\n";
+jmc/uicompiler.js:520:        copy = indent + "{\n" +  copy + indent + "}";
+jmc/uicompiler.js:523:        ctrlList += copy;
+jmc/snapshots.js:130:    'zip',
+jmc/snapshots.js:327:    'zip',
+jmc/snapshots.js:439:    'tmvnsim', 'truncnorm', 'zip', 'Formula', 'MatrixModels', 'PMCMR', 'RUnit',
+jmc/snapshots.js:442:    'estimability', 'fdrtool', 'forcats', 'generics', 'globals', 'gridExtra',
+jmc/snapshots.js:474:    'prettyunits', 'quadprog', 'qvcalc', 'rematch', 'rstudioapi', 'zip', 'Formula',
+jmc/snapshots.js:506:    'png', 'prettyunits', 'quadprog', 'qvcalc', 'rematch', 'rstudioapi', 'zip',
+jmc/snapshots.js:540:    'png', 'prettyunits', 'quadprog', 'qvcalc', 'rematch', 'rstudioapi', 'zip',
+jmc/snapshots.js:563:    'uuid', 'viridisLite', 'yaml', 'zip', 'Rcpp', 'askpass', 'cli', 'crayon',
+jmc/compilerr.js:57:    let installed = fs.readdirSync(buildDir);
+jmc/compilerr.js:196:        let installed = fs.readdirSync(buildDir);
+jmc/compilerr.js:290:        for (let child of fs.readdirSync(path.join(srcDir, 'src'))) {
+jmc/compilerr.js:313:    log.debug('copying src to temp');
+jmc/compilerr.js:314:    for (let child of fs.readdirSync(srcDir)) {
+jmc/compilerr.js:329:        log.debug('copying ' + child);
+jmc/compilerr.js:330:        fs.copySync(src, dest);
+jmc/compilerr.js:357:    log.debug('copying to R dir');
+jmc/compilerr.js:358:    fs.copySync(buildDir, rDir, { filter: (src) => {
+jmc/i18n.js:259:    let transfiles = fs.readdirSync(transDir);
+jmc/i18n.js:339:    let rFiles = fs.readdirSync(rDir);
+jmc/i18n.js:365:    let files = fs.readdirSync(defDir);
+jmc/i18n.js:478:    let transfiles = fs.readdirSync(transDir);
+jmc/index.js:13:const JSZip = require('jszip');
+jmc/index.js:333:        fs.copySync(jsSrcDir, jsBuildDir);
+jmc/index.js:339:    let files = fs.readdirSync(defDir);
+jmc/index.js:531:                fs.copySync(from, to);
+jmc/index.js:585:                let zipPath;
+jmc/index.js:587:                    zipPath = args.jmo
+jmc/index.js:589:                    zipPath = `${ packageInfo.name }_${ packageInfo.version }.jmo`;
+jmc/index.js:591:                log.debug(`building ${ zipPath }`);
+jmc/index.js:593:                let zip = new JSZip();
+jmc/index.js:601:                    let archivePath = packageInfo.name + '/' + relPath;
+jmc/index.js:604:                    zip.file(archivePath, contents);
+jmc/index.js:605:                    log.debug('archived');
+jmc/index.js:608:                log.debug('zipping');
+jmc/index.js:609:                zipPath = await new Promise((resolve, reject) => {
+jmc/index.js:610:                    zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }).then(content => {
+jmc/index.js:611:                        fs.writeFileSync(zipPath, content);
+jmc/index.js:612:                        console.log('wrote module: ' + path.basename(zipPath) + '\n');
+jmc/index.js:613:                        resolve(zipPath);
+jmc/index.js:616:                log.debug('zipped');
+jmc/index.js:620:                    installer.install(zipPath, args.home);

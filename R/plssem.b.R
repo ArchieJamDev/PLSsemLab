@@ -878,7 +878,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # ES: jackknife (1.2.0): n estimaciones dejando un caso fuera, sin semilla ni bloques
                 status$setVisible(FALSE)
                 bs$setRow(rowNo = 1, values = list(requested = res$summary$runs, drawn = res$summary$runs,
-                    admissible = res$summary$admissible, seed = "\u2014", block = "\u2014", level = level))
+                    admissible = res$summary$admissible, level = level))
                 bs$setNote("jk", txt("boot", "jk_summary_note"))
                 bs$setNote("time", jmvcore::format(txt("boot", "time_note"), seconds = round(res$seconds)))
                 if (isTRUE(res$cached)) bs$setNote("cached", txt("boot", "cached_note"))
@@ -976,11 +976,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                  method = if (is.null(sm$method)) "bootstrap" else sm$method)
             for (k in seq_len(nrow(med))) {
                 v <- list(chain = med$label[k], indirect = med$estimate[k])
-                if (!is.na(med$direct[k])) v$direct <- med$direct[k] else v$direct <- "\u2014"
+                if (!is.na(med$direct[k])) v$direct <- med$direct[k]
                 if (!is.na(med$lower[k])) { v$se <- med$se[k]; v$lower <- med$lower[k]; v$upper <- med$upper[k] }
                 v$type <- if (is.na(med$type[k])) txt("labels", "med_needs_boot") else txt("labels", paste0("med_", med$type[k]))
                 table$setRow(rowKey = med$label[k], values = v)
             }
+            if (anyNA(med$direct)) table$setNote("nodirect", txt("footnotes", "med_no_direct"))
             if (any(grepl(.PL_X, paths$from, fixed = TRUE)))
                 table$setNote("inter", txt("footnotes", "med_interaction"))
             if (!is.null(sm)) table$setNote("ci", sprintf(txt("boot", paste0("med_note", if (identical(sm$method, "jackknife")) "_jk" else "")), format(100 * level)))
@@ -1419,12 +1420,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (k in seq_len(nrow(cm$table))) {
                 row <- cm$table[k, ]
                 tab$setRow(rowKey = paste(row$construct, row$criterion, sep = "::"), values = list(
-                    main = row$main, competing = if (is.na(row$competing)) "\u2014" else row$competing,
+                    main = row$main, competing = if (is.na(row$competing)) NA_real_ else row$competing,
                     preferred = if (is.na(row$preferred)) "\u2014" else lab(paste0("pref_", row$preferred))))
             }
             sr <- cm$srmr
-            tab$setRow(rowKey = "::SRMR", values = list(main = if (is.na(sr[1])) "\u2014" else sr[1],
-                competing = if (is.na(sr[2])) "\u2014" else sr[2],
+            tab$setRow(rowKey = "::SRMR", values = list(main = if (is.na(sr[1])) NA_real_ else sr[1],
+                competing = if (is.na(sr[2])) NA_real_ else sr[2],
                 preferred = if (anyNA(sr)) "\u2014" else lab(paste0("pref_", if (sr[1] <= sr[2]) "main" else "competing"))))
             if (anyNA(sr)) tab$setNote("srmr", txt("footnotes", "compare_srmr"))
             tab$setNote("drop", sprintf(txt("footnotes", "compare_note"), paste(drop$from, "\u2192", drop$to, collapse = ", ")))
@@ -1436,7 +1437,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 to <- model$cmap[[paths$to[k]]]
                 dropped <- paste(paths$from[k], paths$to[k]) %in% paste(drop$from, drop$to)
                 ptab$setRow(rowKey = paste(paths$from[k], paths$to[k], sep = "::"), values = list(
-                    main = B1[to, fr], competing = if (dropped || !(to %in% rownames(B2))) "\u2014" else B2[to, fr]))
+                    main = B1[to, fr], competing = if (dropped || !(to %in% rownames(B2))) NA_real_ else B2[to, fr]))
             }
             ptab$setNote("drop", txt("footnotes", "compare_paths_note"))
             c(cm, list(drop = paste(drop$from, "\u2192", drop$to, collapse = ", "), changed = unique(drop$to)))

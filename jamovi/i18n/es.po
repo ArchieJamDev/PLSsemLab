@@ -10,8 +10,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n!=1);\n"
 
 #: R/texts.R
-msgid "—: the path is left out of the competing model. A path that changes markedly when another is removed signals overlap between the predictors."
-msgstr "—: la ruta queda fuera del modelo competidor. Una ruta que cambia mucho al quitar otra señala solapamiento entre los predictores."
+msgid "An empty cell: the path is left out of the competing model. A path that changes markedly when another is removed signals overlap between the predictors."
+msgstr "Celda vacía: la ruta queda fuera del modelo competidor. Una ruta que cambia mucho al quitar otra señala solapamiento entre los predictores."
 
 #: R/texts.R
 msgid "'%s' appears in the structural model but is not defined as a construct with indicators."
@@ -1486,8 +1486,8 @@ msgid "Jackknife (t intervals)"
 msgstr "Jackknife (intervalos t)"
 
 #: R/texts.R
-msgid "Jackknife: one estimation per case left out, so the number of estimations is the sample size and no seed is needed."
-msgstr "Jackknife: una estimación por cada caso dejado fuera, así que el número de estimaciones es el tamaño de la muestra y no hace falta semilla."
+msgid "Jackknife: one estimation per case left out, so the number of estimations is the sample size; no seed and no blocks are needed, and their cells stay empty."
+msgstr "Jackknife: una estimación por cada caso dejado fuera, así que el número de estimaciones es el tamaño de la muestra; no hacen falta semilla ni bloques, y sus celdas quedan vacías."
 
 #: R/texts.R
 msgid "Keep up (important, high performance)"
@@ -3553,3 +3553,6 @@ msgstr "Invarianza de medida de los constructos reflectivos (MGCFA)"
 
 msgid "Explanations"
 msgstr "Explicaciones"
+
+msgid "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain."
+msgstr "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."

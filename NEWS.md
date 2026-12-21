@@ -19,6 +19,12 @@ modules. The results do not change.
 * **Explanations option** (on by default, as in AssumptionsLab). Off, it
   hides the introduction, *About Your Choices* and every *How to read* block,
   for a compact report. The interpretation of the user's own results stays.
+* **Numbers stay numbers.** The jackknife row of the bootstrap table (seed,
+  block size), the Direct column of the mediation table (a chain with no
+  direct path) and the competing columns of the model comparison (a path left
+  out, SRMR that cSEM cannot compute) used to hold a dash typed into a numeric
+  column. They are empty cells now, and a footnote says why. The dash stays only
+  in text columns (the NCA significance and the preferred model).
 * **Visibility in the results definition.** The introduction and the
   explanation blocks follow their options in `plssem.r.yaml`. Sections that do
   not apply to the model stay hidden; a section that fails keeps its table and

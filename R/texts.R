@@ -205,7 +205,8 @@
             compare_error = .("Not computable: the comparison stopped with: %s"),
             compare_srmr = .("SRMR is not computed for one of the models (cSEM cannot build the model-implied correlations with an interaction term)."),
             compare_note = .("Competing model: the main model without %s, estimated with the same data and settings. An outcome whose equation keeps all its predictors changes only slightly, through the weights. R\u00b2 and adjusted R\u00b2: higher is better; AIC, AICu, BIC, GM and HQ of each structural equation: lower is better; SRMR: lower is better. Sharma et al. (2019, 2021) found BIC and GM the most reliable for choosing among PLS-SEM models; R\u00b2 always favors the model with more paths."),
-            compare_paths_note = .("\u2014: the path is left out of the competing model. A path that changes markedly when another is removed signals overlap between the predictors."),
+            med_no_direct = .("An empty cell under Direct (X \u2192 Y): the model has no direct path from the first to the last construct of the chain."),
+            compare_paths_note = .("An empty cell: the path is left out of the competing model. A path that changes markedly when another is removed signals overlap between the predictors."),
             alpha_negative = .("A negative alpha means that some indicators of the construct correlate negatively: check for reverse-coded items."),
             fl_note = .("Diagonal: square root of the AVE. Below the diagonal: correlations between constructs. Discriminant validity holds for a pair when both square roots exceed their correlation."),
             fl_fails = .("The correlation with %s exceeds the square root of the AVE of one of the two constructs.")
@@ -233,7 +234,7 @@
             med_note = .("Indirect: product of the path coefficients of the chain. Interval: %s%% percentile bootstrap interval of that product, computed from the same resamples as the paths. The type of mediation follows Zhao et al. (2010): an effect is significant when its interval excludes 0."),
             fit_same = .("Your structural model already relates every pair of constructs, so the estimated and the saturated model are the same model and both tests coincide."),
             time_note = .("Elapsed time of this run: {seconds} s. It changes from one run to another and is not part of the result."),
-            jk_summary_note = .("Jackknife: one estimation per case left out, so the number of estimations is the sample size and no seed is needed."),
+            jk_summary_note = .("Jackknife: one estimation per case left out, so the number of estimations is the sample size; no seed and no blocks are needed, and their cells stay empty."),
             not_done = .("The bootstrap could not be completed; see the notice at the top of the results."),
             cached_note = .("Results reused from an earlier run with the same model, data and bootstrap options; Seconds is the time of that run."),
             failed = .("The bootstrap could not be computed, so the tables show estimates without intervals: %s"),

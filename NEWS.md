@@ -31,6 +31,12 @@ modules. The results do not change.
   ItemSemanticLab 1.7.0). The introduction does not depend on Explanations: while
   the model is incomplete it always says what is missing, and Explanations only
   adds the welcome text.
+* **Eight option titles were left in English.** "Key findings", "About your
+  choices", "Bottleneck tables", "Ceiling plots", "Confidence level",
+  "Construct scores", "Fornell-Larcker criterion" and "Importance-performance
+  map (IPMA)" had an entry in `es.po` only with capital letters (the result
+  titles), and jamovi translates with the exact string. Each now has its own
+  entry, and a test checks that every title and label has one.
 * **Shorter option title.** "Measurement invariance of the reflective
   constructs (MGCFA)" is now "Measurement invariance (MGCFA)"; the table keeps
   the full name.

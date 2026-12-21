@@ -3556,3 +3556,35 @@ msgstr "Explicaciones"
 
 msgid "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain."
 msgstr "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."
+
+#: plssem/options/showChoicesGuide.title
+msgid "About your choices"
+msgstr "Acerca de sus elecciones"
+
+#: plssem/options/ncaBottleneck.title
+msgid "Bottleneck tables"
+msgstr "Tablas de cuellos de botella"
+
+#: plssem/options/ncaPlots.title
+msgid "Ceiling plots"
+msgstr "Gráficos de techo"
+
+#: plssem/options/ciLevel.title
+msgid "Confidence level"
+msgstr "Nivel de confianza"
+
+#: plssem/options/scoresOut.title
+msgid "Construct scores"
+msgstr "Puntuaciones de los constructos"
+
+#: plssem/options/fornellLarcker.title
+msgid "Fornell-Larcker criterion"
+msgstr "Criterio de Fornell-Larcker"
+
+#: plssem/options/ipma.title
+msgid "Importance-performance map (IPMA)"
+msgstr "Mapa importancia-desempeño (IPMA)"
+
+#: plssem/options/showKeySummary.title
+msgid "Key findings"
+msgstr "Hallazgos clave"

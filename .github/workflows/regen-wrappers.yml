@@ -53,7 +53,12 @@ jobs:
       - name: Install jamovi's base packages and the compiler
         run: |
           Rscript -e "install.packages(c('jmvcore', 'R6', 'lavaan', 'ggplot2', 'rlang', 'semPlot', 'patchwork', 'testthat'), repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'), type = 'binary')"
-          git clone --depth 1 https://github.com/jamovi/jamovi-compiler.git "$RUNNER_TEMP/jmc"
+          # The compiler is no longer cloned from jamovi/jamovi-compiler (not
+          # readable without credentials): jmvtools bundles the same one.
+          # ES: el compilador ya no se clona de jamovi/jamovi-compiler (pide
+          # credenciales): jmvtools trae el mismo empaquetado.
+          git clone --depth 1 https://github.com/jamovi/jmvtools.git "$RUNNER_TEMP/jmvtools"
+          cp -r "$RUNNER_TEMP/jmvtools/inst/node_modules/jamovi-compiler" "$RUNNER_TEMP/jmc"
           cd "$RUNNER_TEMP/jmc" && npm install --omit=dev --silent
 
       - name: Stand-in jamovi home

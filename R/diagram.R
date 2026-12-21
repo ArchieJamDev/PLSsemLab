@@ -143,8 +143,8 @@
 # constructos en columnas por profundidad; indicadores de exógenos a la
 # izquierda, de terminales a la derecha y de intermedios (formativos o
 # reflectivos) en una fila arriba.
-.pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 3.3,
-                           row_off = 1.5, row_extra = 1.8, min_body = 1.5, layer = 1.6) {
+.pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 4,
+                           row_off = 2.1, row_extra = 2.4, min_body = 1.5, layer = 1.6) {
     x <- stats::setNames(rep(0, nrow(vars)), vars$name)
     y <- x
     sides <- .pl_sem_sides(nodes, simple, node, pars)
@@ -376,29 +376,32 @@
     tb <- identical(opts$diagramLayout, "treeTB")
     gx <- if (tb) state$x_tb else state$x
     gy <- if (tb) state$y_tb else state$y
-    geo <- if (tb) list(side = 1.7, step = 1.3, gap = 0.6) else list(side = 3.3, step = 1.4, gap = 0.62)
+    geo <- if (tb) list(side = 1.7, step = 1.3, gap = 0.6) else list(side = 4, step = 1.4, gap = 0.62)
     ppx <- 0.84 * width / (diff(range(gx)) + 1.6)
     ppy <- 0.80 * height / (diff(range(gy)) + 1)
     man_w <- max(58, min(70 * km, 0.85 * (if (tb) geo$step * ppx else min(geo$step * ppx, 0.75 * geo$side * ppx))))
     man_h <- max(16, min(24 * km, 0.75 * (if (tb) 0.6 else geo$gap) * ppy))
     lat_w <- max(70, min(115 * kl, 1.0 * (if (tb) 2.3 else geo$side) * ppx))
     lat_h <- max(34, min(56 * kl, 0.9 * ppy))
-    # Room for the measurement labels: in a crowded model (wide, capped at
-    # 1100 px for the PDF export) the ellipse narrows so the gap between an
-    # indicator column and its construct keeps about 66 px, and the labels
-    # shrink when even that is not possible.
+    # Room for the measurement labels: in a crowded model (the image width is
+    # capped in .prepareDiagram) the ellipse narrows so the gap between an
+    # indicator column and its construct keeps about 100 px, twice the width
+    # of a coefficient, and the labels shrink when it falls under 66 px.
     # ES: Espacio para las etiquetas de medida: en un modelo apretado la
-    # elipse se angosta para dejar unos 46 px entre la columna de indicadores
-    # y su constructo, y las etiquetas se achican si ni así cabe.
+    # elipse se angosta para dejar unos 100 px entre la columna de indicadores
+    # y su constructo, el doble del ancho de un coeficiente, y las etiquetas
+    # se achican si quedan menos de 66 px.
     meas_cex <- 0.9
+    gap_px <- NA_real_
     if (!tb) {
         side_px <- geo$side * ppx
-        lat_w <- max(70, min(lat_w, 2 * (side_px - man_w / 2 - 66)))
+        lat_w <- max(70, min(lat_w, 2 * (side_px - man_w / 2 - 100)))
         gap_px <- side_px - man_w / 2 - lat_w / 2
         meas_cex <- 0.9 * max(0.7, min(1, gap_px / 66))
     }
     list(tb = tb, gx = gx, gy = gy, ppx = ppx, ppy = ppy, unit = unit,
-         lat_w = lat_w, lat_h = lat_h, man_w = man_w, man_h = man_h, meas_cex = meas_cex)
+         lat_w = lat_w, lat_h = lat_h, man_w = man_w, man_h = man_h, meas_cex = meas_cex,
+         gap_px = gap_px)
 }
 
 # Position of each coefficient label along its arrow: near the indicator for
@@ -453,7 +456,7 @@
     # etiqueta para que no se apilen
     for (to in unique(p$rhs[p$kind == "path"])) {
         k <- which(p$kind == "path" & p$rhs == to)
-        if (length(k) > 1) lab_pos[k] <- rep(c(0.4, 0.6), length.out = length(k))
+        if (length(k) > 1) lab_pos[k] <- rep(c(0.36, 0.6), length.out = length(k))
     }
     # a moderated path keeps its label near the predictor: the moderation
     # arrow ends further along it

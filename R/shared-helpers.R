@@ -232,6 +232,10 @@
 # conocido antes de leer los datos: depende solo de las opciones y de las
 # cajas. Mismo orden que las comprobaciones al ejecutar; NULL si puede aplicar.
 .pl_static_reason <- function(section, options, nonlinear, has_hoc) {
+    # the multigroup analysis accepts interactions and has its own checks for
+    # the data; only higher-order constructs rule it out
+    # ES: el multigrupo admite interacciones; solo lo descarta el orden superior
+    if (section == "mga") return(if (isTRUE(has_hoc)) "mga_hoc")
     if (section %in% c("ipma", "nca")) {
         if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
         if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))

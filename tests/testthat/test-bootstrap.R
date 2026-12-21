@@ -182,3 +182,17 @@ test_that("the SEM diagram renders with colored significant paths", {
     expect_true(ok)
     expect_gt(file.size(f), 5000)
 })
+
+# The visible part of the arrow between an indicator column and its construct
+# is wide enough for the coefficient (about 50 px) and the arrow around it.
+# ES: El tramo visible entre la columna de indicadores y su constructo deja
+# sitio para el coeficiente (unos 50 px) y la flecha a sus lados.
+test_that("the diagram leaves room between the indicators and their construct", {
+    for (m in list(simpleModel(), extendedModel())) {
+        a <- runPlssem(corpRepData(), m)
+        img <- a$results$plotsSection$pathDiagram
+        g <- PLSsemLab:::.pl_sem_geometry(img$state, a$options, img$width, img$height)
+        expect_gte(g$gap_px, 100)
+        expect_equal(g$meas_cex, 0.9)
+    }
+})

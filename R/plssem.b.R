@@ -222,7 +222,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 list(id = "predict", on = self$options$predictRun, sec = "predictSection",
                      items = c("predictGuide", "predict", "cvpat")),
                 list(id = "fit", on = self$options$fitTest, sec = "fitSection",
-                     items = c("fitGuide", "fit")))) {
+                     items = c("fitGuide", "fit")),
+                list(id = "mga", on = self$options$mgaRun, sec = "mgaSection",
+                     items = c("mgaGuide", "mgaGroups", "micom", "mgcfa", "mga")))) {
                 why <- .pl_static_reason(s$id, self$options, has_inter, has_hoc)
                 if (!isTRUE(s$on) || is.null(why)) next
                 grp <- self$results$get(s$sec)

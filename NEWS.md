@@ -31,9 +31,17 @@ modules. The results do not change.
   arrows in the color chosen with the picker; weights and loadings keep the
   theme's ink, and non-significant paths stay dashed. Off, the diagram follows
   jamovi's theme as before.
+* **More room between the indicators and their construct.** The visible part of
+  a measurement arrow keeps at least 100 px in the left-to-right diagram, also
+  in wide models (the image can reach 1500 px), and the rows of indicators
+  above or below a construct stand farther from it, so arrows and coefficients
+  can be read.
 
 ## Tables and explanations
 
+* **Multigroup analysis with higher-order constructs.** Its tables, which could
+  only say *Not computable*, are hidden and a notice says why, as in IPMA, NCA,
+  prediction and overall fit.
 * **Explanations option** (on by default, as in AssumptionsLab). Off, it
   hides the introduction, *About Your Choices* and every *How to read* block,
   for a compact report. The interpretation of the user's own results stays.

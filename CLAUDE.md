@@ -130,6 +130,11 @@ carry every rule below in full.
 - The .jmo must match the user's jamovi R version exactly (`rVersion` in
   jamovi.yaml vs jamovi's `JAMOVI_R_VERSION`), else "Installed version
   needs to be updated".
+- Installing a .jmo over one already used in the session updates the options
+  panel but not the R code: jamovi 28.21 does not restart its engines
+  (`modules.py`, `install()`), so even a new analysis runs the old code
+  (reproduced with the jamovi/jamovi:28.21 Docker image). Press F9 (restart
+  engines) or restart jamovi after installing, before judging a change.
 - Archie uses jamovi on Windows: build with `build-jmo-windows.yml`
   (PLSsemLab_<v>_win64.jmo, release dev-build-windows), which also runs the
   engine probe in that R. The Linux .jmo bundles Linux .so files (expm,

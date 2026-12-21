@@ -211,6 +211,25 @@
 # gráfico en su sitio y explica por qué con un aviso nativo de jamovi, en
 # vez de ocultarse, para que el diseño no salte mientras se arma el modelo.
 # -----------------------------------------------------------------------------
+# Why a section cannot apply to the model as it is defined, known before any
+# data is read: it depends only on the options and the boxes (an interaction,
+# higher-order constructs, PLSc, another weighting approach). Same order as the
+# checks made while running (.pl_ipma_reason() and its siblings); NULL when
+# the section can apply. Whether the estimates are admissible is a failure of
+# the data, not of the definition, and is not decided here.
+# ES: Por qué una sección no puede aplicar al modelo tal como está definido,
+# conocido antes de leer los datos: depende solo de las opciones y de las
+# cajas. Mismo orden que las comprobaciones al ejecutar; NULL si puede aplicar.
+.pl_static_reason <- function(section, options, nonlinear, has_hoc) {
+    if (section %in% c("ipma", "nca")) {
+        if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
+        if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))
+    }
+    if (isTRUE(nonlinear)) return(paste0(section, "_nonlinear"))
+    if (isTRUE(has_hoc)) return(paste0(section, "_hoc"))
+    NULL
+}
+
 .pl_notice_before <- function(group, options, before, content, type = jmvcore::NoticeType$INFO) {
     names_now <- vapply(group$items, function(item) item$name, character(1))
     name <- paste0(before, "Notice")

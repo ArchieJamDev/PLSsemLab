@@ -101,8 +101,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         # Records a part of the report that does not apply (see .na).
         # ES: Registra una parte del informe que no aplica (ver .na).
-        .notApply = function(section, before, key, args = list())
-            private$.na[[length(private$.na) + 1]] <- list(section = section, before = before, key = key, args = args),
+        .notApply = function(section, before, key, args = list(), group = "notapply")
+            private$.na[[length(private$.na) + 1]] <- list(section = section, before = before, key = key, args = args, group = group),
 
         # Rows of the measurement-model tables, higher-order constructs
         # included, known from the boxes.
@@ -205,6 +205,30 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             ss$moderationGuide$setVisible(has_inter)
             ss$simpleSlopes$setVisible(has_inter)
             ss$moderationPlots$setVisible(has_inter)
+
+            # Sections that cannot apply to the model as it is defined (an
+            # interaction, higher-order constructs, PLSc, another weighting
+            # approach) are hidden and a notice says why and what to change
+            # (jamovi's review of ItemSemanticLab: nothing to show, nothing
+            # shown). A failure of the data keeps its table with the reason.
+            # ES: Las secciones que no pueden aplicar al modelo tal como está
+            # definido se ocultan y un aviso dice por qué y qué cambiar; un
+            # fallo de los datos conserva su tabla con el motivo.
+            for (s in list(
+                list(id = "ipma", on = self$options$ipma, sec = "ipmaSection",
+                     items = c("ipmaGuide", "ipmaTable", "ipmaPlots")),
+                list(id = "nca", on = self$options$ncaRun, sec = "ncaSection",
+                     items = c("ncaGuide", "ncaTable", "ncaCombined", "ncaBottlenecks", "ncaPlots")),
+                list(id = "predict", on = self$options$predictRun, sec = "predictSection",
+                     items = c("predictGuide", "predict", "cvpat")),
+                list(id = "fit", on = self$options$fitTest, sec = "fitSection",
+                     items = c("fitGuide", "fit")))) {
+                why <- .pl_static_reason(s$id, self$options, has_inter, has_hoc)
+                if (!isTRUE(s$on) || is.null(why)) next
+                grp <- self$results$get(s$sec)
+                for (nm in s$items) grp$get(nm)$setVisible(FALSE)
+                private$.notApply(s$sec, s$items[1], why, group = "footnotes")
+            }
         },
 
         # Rows of the structural tables: paths, R², f², VIF, effects,
@@ -364,9 +388,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ES: Avisos de las partes que no aplican, delante de su tabla o
         # gráfico.
         .notApplyNotices = function(txt) {
-            for (x in private$.na)
+            for (x in private$.na) {
+                text <- txt(if (is.null(x$group)) "notapply" else x$group, x$key)
                 .pl_notice_before(self$results$get(x$section), self$options, x$before,
-                                  do.call(sprintf, c(list(txt("notapply", x$key)), x$args)))
+                                  if (length(x$args)) do.call(sprintf, c(list(text), x$args)) else text)
+            }
         },
 
         .run = function() {
@@ -403,6 +429,27 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.choices(lang, e$prep, o$boot)
             private$.guides(lang)
             private$.reproducibility(lang, e$smodel, e$prep, blocks, paths)
+            private$.hideEmptyPlots()
+        },
+
+        # A plot without its data is not shown: the slots of the maps and
+        # curves are made in .init() so the layout does not jump, and only the
+        # ones that were computed receive their state (jamovi's review of
+        # ItemSemanticLab: a plot without its data is hidden).
+        # ES: Un gráfico sin sus datos no se muestra: los huecos se crean en
+        # .init() para que el diseño no salte, y solo los calculados reciben
+        # su estado.
+        .hideEmptyPlots = function() {
+            arrays <- list(self$results$structuralSection$moderationPlots,
+                           self$results$ipmaSection$ipmaPlots,
+                           self$results$ncaSection$ncaPlots)
+            for (arr in arrays) {
+                items <- arr$items
+                if (!length(items)) next
+                empty <- vapply(items, function(it) is.null(it$state), TRUE)
+                for (it in items[empty]) it$setVisible(FALSE)
+                if (all(empty)) arr$setVisible(FALSE)
+            }
         },
 
         # ---------------------------------------------------------------------

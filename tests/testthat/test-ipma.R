@@ -42,3 +42,23 @@ test_that("IPMA warns without the bootstrap and tests importance with it", {
     expect_match(gsub("<[^>]+>", " ", b$results$interpretation$content), "Importance-Performance Map")
     expect_false(grepl("These priorities are untested", b$results$interpretation$content, fixed = TRUE))
 })
+
+# Hidden when the definition rules it out; kept, with its reason, when the data
+# fail; plots without their data never show as empty frames.
+# ES: Oculta cuando la definición lo descarta; con su motivo cuando fallan los
+# datos; los gráficos sin datos nunca salen como recuadros vacíos.
+test_that("IPMA is hidden when it cannot apply and keeps its table when the data fail", {
+    a <- runPlssem(corpRepData(), simpleModel(), ipma = TRUE, estimator = "plsc")
+    expect_false(a$results$ipmaSection$ipmaTable$visible)
+    expect_false(a$results$ipmaSection$ipmaPlots$visible)
+    expect_true(any(grepl("Notice", vapply(a$results$ipmaSection$items, function(i) i$name, ""))))
+
+    ok <- runPlssem(corpRepData(), simpleModel(), ipma = TRUE)
+    expect_true(ok$results$ipmaSection$ipmaTable$visible)
+    expect_false(any(grepl("Notice", vapply(ok$results$ipmaSection$items, function(i) i$name, ""))))
+
+    bad <- runPlssem(corpRepData(), simpleModel(), ipma = TRUE, ipmaRange = "manual", ipmaMin = 3, ipmaMax = 3)
+    expect_true(bad$results$ipmaSection$ipmaTable$visible)
+    expect_true("reason" %in% names(bad$results$ipmaSection$ipmaTable$notes))
+    expect_false(bad$results$ipmaSection$ipmaPlots$visible)
+})

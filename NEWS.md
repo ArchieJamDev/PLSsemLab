@@ -31,6 +31,14 @@ modules. The results do not change.
   ItemSemanticLab 1.7.0). The introduction does not depend on Explanations: while
   the model is incomplete it always says what is missing, and Explanations only
   adds the welcome text.
+* **No empty tables or plots.** With an interaction, higher-order constructs,
+  PLSc or another weighting approach, the IPMA, the NCA, PLSpredict with CVPAT
+  and the overall fit test cannot apply to the model as it is defined. They
+  used to show rows of "Not computable" and, for the IPMA and the NCA, frames
+  for maps and curves that never received data. They are now hidden and a
+  notice says why and what to change. A failure of the data still keeps its
+  table with the reason, and a plot without its data is hidden (moderation,
+  IPMA, NCA), the rule of ItemSemanticLab 1.7.0.
 * **Eight option titles were left in English.** "Key findings", "About your
   choices", "Bottleneck tables", "Ceiling plots", "Confidence level",
   "Construct scores", "Fornell-Larcker criterion" and "Importance-performance

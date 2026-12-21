@@ -3097,7 +3097,7 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "PLSsemLab",
                 name = "plssem",
-                version = c(1,2,0),
+                version = c(1,3,0),
                 options = options,
                 results = plssemResults$new(options=options),
                 data = data,

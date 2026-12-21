@@ -61,6 +61,12 @@ jobs:
       - name: Install jamovi's base packages and the compiler
         run: |
           Rscript -e "install.packages(c('jmvcore', 'R6', 'lavaan', 'ggplot2', 'rlang', 'semPlot', 'patchwork', 'testthat'), repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'), type = 'binary')"
+          # jmvcore with the Color option (jamovi 28.14) is not on CRAN (it has 28.3):
+          # the one from jamovi's own repository, as jamovi ships it.
+          # ES: jmvcore con la opcion Color no esta en CRAN: el del repositorio de jamovi.
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
           # The compiler is no longer cloned from jamovi/jamovi-compiler (not
           # readable without credentials): jmvtools bundles the same one.
           # ES: el compilador ya no se clona de jamovi/jamovi-compiler (pide

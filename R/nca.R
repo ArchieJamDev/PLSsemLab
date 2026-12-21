@@ -263,18 +263,14 @@
     "nca_necessary"
 }
 
-# A bottleneck value as the table shows it: a number, or "NN" / "NA".
-# ES: Un valor de cuello de botella como lo muestra la tabla.
-.pl_nca_bn_cell <- function(v, nn, na) {
-    if (is.na(v)) return(na)
-    if (is.infinite(v)) return(nn)
-    # one decimal, as the NCA package prints it; a text column, because
-    # jamovi formats each cell on its own when a column mixes numbers and
-    # text (NN / NA), which gave uneven decimals
-    # ES: un decimal, como lo imprime el paquete NCA; columna de texto,
-    # porque jamovi formatea cada celda por separado cuando se mezclan
-    # números y texto
-    formatC(v, format = "f", digits = 1)
+# The mark of a bottleneck cell that holds no number (NULL when it holds one):
+# "nca_nn", not necessary at that level, or "nca_na", beyond the data. The
+# column stays numeric, so it follows jamovi's decimals and pastes as numbers.
+# ES: La marca de una celda de cuello de botella sin número (NULL si lo tiene):
+# no necesaria en ese nivel, o más allá de los datos. La columna sigue siendo
+# numérica: respeta los decimales de jamovi y se pega como números.
+.pl_nca_bn_mark <- function(v) {
+    if (is.na(v)) "nca_na" else if (is.infinite(v)) "nca_nn"
 }
 
 # Scatter plot of one condition with both ceiling lines, from image$state.

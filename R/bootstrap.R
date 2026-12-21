@@ -478,6 +478,7 @@
 }
 
 .pl_band_f2 <- function(f2) {
+    f2 <- .pl_shown(f2)
     ifelse(is.na(f2), NA_character_,
     ifelse(f2 < 0.02, "f2_none", ifelse(f2 < 0.15, "f2_small", ifelse(f2 < 0.35, "f2_medium", "f2_large"))))
 }
@@ -485,6 +486,7 @@
 # Kenny's (2018) benchmarks for the f² of an interaction term.
 # ES: Umbrales de Kenny (2018) para el f² de una interacción.
 .pl_band_f2_int <- function(f2) {
+    f2 <- .pl_shown(f2)
     ifelse(is.na(f2), NA_character_,
     ifelse(f2 < 0.005, "f2i_none", ifelse(f2 < 0.01, "f2i_small", ifelse(f2 < 0.025, "f2i_medium", "f2i_large"))))
 }

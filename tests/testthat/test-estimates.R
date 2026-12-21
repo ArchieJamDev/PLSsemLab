@@ -93,7 +93,7 @@ test_that("the report blocks are filled and the reproducibility code runs", {
     a <- runPlssem(data, simpleModel(), showGuides = TRUE)
     for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "pathsGuide",
                    "interpretation", "reproducibility"))
-        expect_true(nzchar(a$.__enclos_env__$private$.item(name)$content), info = name)
+        expect_true(nzchar(res(a, name)$content), info = name)
     expect_false(a$results$intro$visible)
 
     # The equivalent R code reproduces the module's path coefficients.

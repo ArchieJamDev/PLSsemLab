@@ -30,3 +30,11 @@ test_that("es.po has no repeated entry", {
   ids <- grep('^msgid "', po, value = TRUE)
   expect_equal(ids[duplicated(ids)], character(0))
 })
+
+# Archie, 2026-12-21: one acronym in Spanish, AFCMG (análisis factorial
+# confirmatorio multigrupo); MGCFA stays in English only.
+# ES: una sola sigla en español, AFCMG; MGCFA queda solo en inglés.
+test_that("the Spanish texts say AFCMG, never MGCFA", {
+    po <- readLines(testthat::test_path("..", "..", "jamovi", "i18n", "es.po"), encoding = "UTF-8", warn = FALSE)
+    expect_length(grep("^msgstr .*MGCFA", po, value = TRUE), 0)
+})

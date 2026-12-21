@@ -36,6 +36,8 @@ items:
     title: Key Findings
     type: Text
     visible: (showKeySummary)
+    refs:
+      - kock_2018
 
   # Progress while resampling; hidden once the bootstrap is done, when the
   # record is in bootSummary (the elapsed time is a footnote there).
@@ -56,6 +58,7 @@ items:
     visible: (bootstrap)
     refs:
       - efron_1993
+      - hair_2021
     clearWith:
       - reflective
       - formative
@@ -161,6 +164,7 @@ items:
         rows: 0
         refs:
           - hwang_2004
+          - hwang_2017
           - kettenring_1971
           - tenenhaus_2005
           - hair_2019
@@ -1448,6 +1452,11 @@ items:
           - ipmaRange
           - ipmaMin
           - ipmaMax
+          - bootstrap
+          - bootReps
+          - resampleMethod
+          - bootSeed
+          - ciLevel
         columns:
           - name: target
             title: Target

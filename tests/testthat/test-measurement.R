@@ -159,10 +159,11 @@ test_that("a model without reflective constructs explains why there is no reliab
     expect_false(a$results$structuralSection$mediation$visible)
     expect_null(notApplyNotice(a, "structuralSection", "mediation"))
     expect_equal(nrow(a$results$measurementSection$vif$asDF), 13)
-    # the plots that do not apply also stay, with a notice
-    # ES: los gráficos que no aplican también se quedan, con un aviso
+    # the plots that do not apply are hidden, with a notice
+    # ES: los gráficos que no aplican se ocultan, con un aviso
     b <- runPlssem(corpRepData(), m, loadingsPlot = TRUE, htmtPlot = TRUE)
-    expect_true(b$results$plotsSection$loadingsPlot$visible)
+    expect_false(b$results$plotsSection$loadingsPlot$visible)
+    expect_false(b$results$plotsSection$htmtPlot$visible)
     expect_match(notApplyNotice(b, "plotsSection", "loadingsPlot"), "has none")
     expect_match(notApplyNotice(b, "plotsSection", "htmtPlot"), "at least two")
 })

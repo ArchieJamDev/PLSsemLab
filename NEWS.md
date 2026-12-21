@@ -1,7 +1,11 @@
 # PLSsemLab 1.3.0 (in development)
 
-Packaging, following the lessons of the jamovi reviews of the sibling
-modules. The results do not change.
+Clearer interpretation, a more readable path diagram and no empty tables or
+plots. The estimates do not change. It needs jamovi 28.14 or later.
+
+## Packaging
+
+Following the lessons of the jamovi reviews of the sibling modules.
 
 * **One icon route.** The menu icon is declared only under `menuIcons:` in
   `jamovi/0000.yaml` (`jamovi/icons/plssemlab.svg`). The `icon:` key and

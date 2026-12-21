@@ -123,7 +123,9 @@ test_that("the model comparison equals cSEM's criteria of both models", {
     s <- tab[tab$criterion == "SRMR", ]
     expect_equal(s$main, unname(cSEM::calculateSRMR(r$fit)), tolerance = 1e-10)
     pp <- x$results$compareSection$comparePaths$asDF
-    expect_equal(pp$competing[pp$from == "COMP" & pp$to == "CUSL"], "—")
+    # a path left out of the competing model is an empty numeric cell, not a dash
+    # ES: una ruta excluida del modelo competidor es una celda numérica vacía, no una raya
+    expect_true(is.na(pp$competing[pp$from == "COMP" & pp$to == "CUSL"]))
     # without left-out paths the table says why
     # ES: sin rutas excluidas la tabla dice por qué
     y <- runPlssem(corpRepData(), simpleModel(), compareRun = TRUE)

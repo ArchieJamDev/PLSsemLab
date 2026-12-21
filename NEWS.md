@@ -20,7 +20,7 @@ modules. The results do not change.
   key findings, the *About Your Choices* and *How to read* guides, the
   bootstrap status, the interpretation and the reproducibility note were
   `Html` blocks with tags; they are `Text` elements with plain Markdown now
-  (bold headings, lists, paragraphs), styled by jamovi's theme. The four state
+  (bold headings, lists, paragraphs), styled by jamovi's theme. The five state
   caches keep `Html` because they hold data, not prose. `jmvcore (>= 28.3)` in
   `DESCRIPTION`; `minApp` was already 28.14.0.
 
@@ -85,6 +85,32 @@ modules. The results do not change.
 * **Shorter option title.** "Measurement invariance of the reflective
   constructs (MGCFA)" is now "Measurement invariance (MGCFA)"; the table keeps
   the full name.
+
+## Findings of jamovi's reviews of the sibling modules
+
+Every finding of the reviews of AssumptionsLab, EGAnetLab, MokkenLab,
+FiabilityLab and ItemSemanticLab was checked here. The ones that still applied,
+each with a regression test in `test-audit.R` (the help panel is left for when
+it exists):
+
+* **Only the introduction shows until the model is complete.** The empty tables
+  of the report no longer appear next to it.
+* **Nothing nobody asked for.** Visibility was switched on from R in some
+  sections, which replaces the condition of `plssem.r.yaml` and could show a
+  guide or a plot whose box is off. R only hides now.
+* **More sections that cannot apply are hidden, with a notice**: the multigroup
+  analysis without a grouping variable, MICOM with PLSc, ordinal indicators or
+  MAXVAR, the MGCFA without a reflective construct of two or more indicators,
+  the model comparison without a path left out, and the loadings and HTMT plots
+  when the model has none to draw.
+* **Bottleneck tables are numeric.** NN and NA are marks of empty cells, not
+  text in a number column, so the column follows jamovi's decimals.
+* **IPMA table cleared by the bootstrap settings**, on which its reading
+  depends: an old reading could stay after changing them.
+* **No R function names in the notes and notices** (six texts reworded).
+* **`citation()` reads the version from `DESCRIPTION`** (it said 1.2.0).
+* One declared reference was attached to no result, the compiled Spanish
+  catalogue was behind `es.po`, and the menu icon had a second draft in `docs/`.
 
 # PLSsemLab 1.2.0
 

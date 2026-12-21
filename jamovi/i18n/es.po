@@ -918,8 +918,8 @@ msgid "Drawn"
 msgstr "Extraídas"
 
 #: R/texts.R
-msgid "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). NN: not necessary at that level. NA: the ceiling line asks for more than the highest observed level of the condition."
-msgstr "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). NN: no es necesaria en ese nivel. NA: la línea de techo pide más que el nivel más alto observado de la condición."
+msgid "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition."
+msgstr "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición."
 
 #: R/texts.R
 msgid "Each coefficient is the change in the outcome construct, in standard deviations, when the predictor increases by one standard deviation and the other predictors of the same outcome stay constant. R² is the share of the outcome's variance explained by its predictors. Common misreading: treating a large coefficient as significant. Significance needs the bootstrap (Bootstrap box): a path is significant at the chosen level when its interval excludes 0."
@@ -1182,8 +1182,8 @@ msgid "Higher-order constructs"
 msgstr "Constructos de orden superior"
 
 #: R/texts.R
-msgid "Higher-order constructs (%s): cSEM's second-order routine (calculate2ndStage). It differs from the disjoint two-stage approach in three ways: in stage 1 the lower-order constructs also get structural paths among themselves; in stage 2 the other constructs are measured by their stage-1 scores instead of their own indicators; and in stage 2 a reflective higher-order construct is a common factor corrected by consistent PLS (cSEM sets .PLS_modes = NULL and .disattenuate = TRUE there), even when PLS was chosen. Choose the disjoint approach to follow Sarstedt et al. (2019) and Hair et al. (2021)."
-msgstr "Constructos de orden superior (%s): rutina de segundo orden de cSEM (calculate2ndStage). Difiere del enfoque disjunto de dos etapas en tres aspectos: en la etapa 1 los constructos de orden inferior reciben además rutas estructurales entre sí; en la etapa 2 los demás constructos se miden con su puntuación de la etapa 1 en lugar de sus propios indicadores; y en la etapa 2 un constructo de orden superior reflectivo es un factor común corregido por PLS consistente (cSEM fija allí .PLS_modes = NULL y .disattenuate = TRUE), aunque se haya elegido PLS. Elija el enfoque disjunto para seguir a Sarstedt et al. (2019) y Hair et al. (2021)."
+msgid "Higher-order constructs (%s): cSEM's second-order routine. It differs from the disjoint two-stage approach in three ways: in stage 1 the lower-order constructs also get structural paths among themselves; in stage 2 the other constructs are measured by their stage-1 scores instead of their own indicators; and in stage 2 a reflective higher-order construct is a common factor corrected by consistent PLS (cSEM's routine always applies that correction), even when PLS was chosen. Choose the disjoint approach to follow Sarstedt et al. (2019) and Hair et al. (2021)."
+msgstr "Constructos de orden superior (%s): rutina de segundo orden de cSEM. Difiere del enfoque disjunto de dos etapas en tres aspectos: en la etapa 1 los constructos de orden inferior reciben además rutas estructurales entre sí; en la etapa 2 los demás constructos se miden con su puntuación de la etapa 1 en lugar de sus propios indicadores; y en la etapa 2 un constructo de orden superior reflectivo es un factor común corregido por PLS consistente (la rutina de cSEM aplica siempre esa corrección), aunque se haya elegido PLS. Elija el enfoque disjunto para seguir a Sarstedt et al. (2019) y Hair et al. (2021)."
 
 #: R/texts.R
 msgid "Higher-order constructs (%s): disjoint two-stage approach (Sarstedt et al., 2019). Stage 1 estimates every first-order construct, with each higher-order construct replaced in the structural model by its lower-order constructs; in stage 2 the stage-1 scores of the dimensions measure the higher-order construct, and every other construct keeps its own indicators. The measurement tables of first-order constructs come from stage 1; the structural model and the higher-order constructs from stage 2. With the bootstrap, both stages are resampled together."
@@ -2122,8 +2122,8 @@ msgid "Not computable with MAXVAR: its weights are fixed only up to a common sig
 msgstr "No calculable con MAXVAR: sus pesos se fijan solo hasta un signo común, que puede diferir entre grupos, así que MICOM y las diferencias de rutas compararían compuestos de signo opuesto. Elija otro enfoque de ponderación (el AFC multigrupo no depende de él)."
 
 #: R/texts.R
-msgid "Not computable with ordinal indicators: cSEM's testMICOM() builds the scores from the raw category codes and stops. The path differences are still computed."
-msgstr "No calculable con indicadores ordinales: testMICOM() de cSEM forma las puntuaciones con los códigos brutos de las categorías y se detiene. Las diferencias de rutas sí se calculan."
+msgid "Not computable with ordinal indicators: cSEM's MICOM test builds the scores from the raw category codes and stops. The path differences are still computed."
+msgstr "No calculable con indicadores ordinales: la prueba MICOM de cSEM forma las puntuaciones con los códigos brutos de las categorías y se detiene. Las diferencias de rutas sí se calculan."
 
 #: R/texts.R
 msgid "Not computable with this weighting approach: cSEM computes the importance-performance map only with PLS-PM weights. Choose PLS-PM in the Estimation box."
@@ -2150,20 +2150,20 @@ msgid "Not computable: cSEM stopped with: %s"
 msgstr "No calculable: cSEM se detuvo con: %s"
 
 #: R/texts.R
-msgid "Not computable: cSEM's doIPMA() stopped with: %s"
-msgstr "No calculable: doIPMA() de cSEM se detuvo con: %s"
+msgid "Not computable: cSEM's importance-performance analysis stopped with: %s"
+msgstr "No calculable: el análisis de importancia-desempeño de cSEM se detuvo con: %s"
 
 #: R/texts.R
 msgid "Not computable: cSEM's second-order routine measures the other constructs by a single score in stage 2, so their HTMT with the higher-order construct is not defined. Choose the disjoint approach to assess it."
 msgstr "No calculable: la rutina de segundo orden de cSEM mide los demás constructos con una sola puntuación en la etapa 2, así que su HTMT con el constructo de orden superior no está definido. Elija el enfoque disjunto para evaluarlo."
 
 #: R/texts.R
-msgid "Not computable: cSEM's testMICOM() stopped with: %s"
-msgstr "No calculable: testMICOM() de cSEM se detuvo con: %s"
+msgid "Not computable: cSEM's MICOM test stopped with: %s"
+msgstr "No calculable: la prueba MICOM de cSEM se detuvo con: %s"
 
 #: R/texts.R
-msgid "Not computable: cSEM's testOMF() stopped with: %s"
-msgstr "No calculable: testOMF() de cSEM se detuvo con: %s"
+msgid "Not computable: cSEM's overall fit test stopped with: %s"
+msgstr "No calculable: la prueba de ajuste global de cSEM se detuvo con: %s"
 
 #: R/texts.R
 msgid "Not computable: lavaan stopped with: %s"
@@ -3076,6 +3076,10 @@ msgstr "El constructo de orden superior '%s' forma parte de una interacción. La
 #: R/texts.R
 msgid "The higher-order construct '%s' needs at least two lower-order constructs. Drag two or more first-order constructs into it."
 msgstr "El constructo de orden superior '%s' necesita al menos dos constructos de orden inferior. Arrastre a él dos o más constructos de primer orden."
+
+#: R/texts.R
+msgid "The multigroup analysis needs a variable that says which group each case belongs to. Choose it in Grouping Variable (Multigroup Analysis box)."
+msgstr "El análisis multigrupo necesita una variable que indique a qué grupo pertenece cada caso. Elíjala en Variable de agrupación (caja Análisis multigrupo)."
 
 #: R/texts.R
 msgid "The HTMT plot needs at least two reflective constructs."

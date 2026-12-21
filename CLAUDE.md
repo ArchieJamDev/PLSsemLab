@@ -49,8 +49,13 @@ carry every rule below in full.
 - Category A failures -> `jmvcore::reject()` with the real reason; Category B
   -> the row stays, "Not computable" + specific footnote. Never drop rows.
 - Tables keep their shape: rows/columns known from options are declared in
-  `.r.yaml` or `.init()`; optional sections that fail keep their place and
-  explain why with a jamovi notice.
+  `.r.yaml` or `.init()`; a section whose data fail keeps its place and
+  explains why. What cannot apply by definition (settings, model) is hidden
+  with a jamovi notice (ItemSemanticLab 1.7.0).
+- From R only hide: `setVisible(TRUE)` replaces the `visible:` expression of
+  `.r.yaml` and shows guides or plots nobody ticked. jamovi restores a table
+  with its notes unless a `clearWith` option changed: list every option its
+  notes depend on.
 - Package warnings become jamovi notices, not an end-of-report block.
 - Numeric table columns follow jamovi's decimal and p-value settings.
 - Long computations: explicit "Run" checkbox off by default, strict

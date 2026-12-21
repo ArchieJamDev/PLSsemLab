@@ -74,11 +74,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         # Parts of the report that do not apply to this model, found by
         # .init(): list(section, before, key, args). .run() explains each
-        # one with a jamovi notice placed before its table or plot, which
-        # stays in place (jamovi's review: never hide, explain).
+        # one with a jamovi notice in the place of its table or plot, which
+        # is hidden: nothing to show, nothing shown (jamovi's review of
+        # ItemSemanticLab).
         # ES: Partes del informe que no aplican a este modelo, halladas por
-        # .init(); .run() explica cada una con un aviso de jamovi delante de
-        # su tabla o gráfico, que se queda en su sitio.
+        # .init(); .run() explica cada una con un aviso de jamovi en el lugar
+        # de su tabla o gráfico, que se oculta.
         .na = NULL,
 
         # ---------------------------------------------------------------------
@@ -93,6 +94,18 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             hocs <- .pl_hocs(self$options)
             paths <- .pl_paths(self$options$structural, .pl_structural_labels(blocks, hocs))
             private$.na <- list()
+            # Until the model is complete there is nothing to show but the
+            # introduction: no empty tables (jamovi's reviews of EGAnetLab and
+            # ItemSemanticLab).
+            # ES: Hasta que el modelo esté completo solo se muestra la
+            # introducción, sin tablas vacías (revisiones de jamovi de
+            # EGAnetLab e ItemSemanticLab).
+            ready <- length(blocks) >= 2 && nrow(paths) > 0
+            if (!ready) {
+                for (name in .PL_REPORT) self$results$get(name)$setVisible(FALSE)
+                return()
+            }
+            self$results$intro$setVisible(FALSE)
             private$.initMeasurement(blocks, hocs, paths)
             private$.initStructural(blocks, paths)
             private$.initOptional(blocks, paths)
@@ -142,11 +155,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             # Measurement-model quality (phase 2): rows follow the constructs
             # in the boxes; a table that does not apply to the model (no
-            # reflective pair, no formative construct) stays in place, and a
-            # notice says why (see .na).
+            # reflective pair, no formative construct) is hidden (see
+            # .initVisibility).
             # ES: Calidad del modelo de medida: las filas siguen a los
             # constructos de las cajas; una tabla que no aplica al modelo se
-            # queda en su sitio y un aviso explica por qué.
+            # oculta (ver .initVisibility).
             refl <- labels[vapply(blocks, function(b) b$type == "reflective", TRUE)]
             for (r in refl)
                 self$results$measurementSection$reliability$addRow(rowKey = r, values = list(construct = r))
@@ -166,12 +179,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     self$results$measurementSection$vif$addRow(rowKey = paste(i, v, sep = "::"),
                                             values = list(construct = blocks[[i]]$label, indicator = v))
             }
-            # A single reflective construct has no HTMT: that table stays with its notice.
-            # ES: Con un solo constructo reflectivo no hay HTMT: esa tabla conserva su aviso.
-            # With no reflective construct, HTMT and reliability do not apply (hidden);
-            # with one, HTMT applies but cannot be computed: its table keeps a notice.
-            # ES: Sin constructos reflectivos, HTMT y fiabilidad no aplican (se ocultan);
-            # con uno, HTMT aplica pero no se puede calcular: su tabla conserva un aviso.
+            # With no reflective construct, HTMT and reliability are hidden without
+            # more; with a single one, a notice says why there is no HTMT.
+            # ES: Sin constructos reflectivos, HTMT y fiabilidad se ocultan sin más;
+            # con uno solo, un aviso dice por qué no hay HTMT.
             if (length(refl) == 1)
                 private$.notApply("measurementSection", "htmt", "na_htmt", list(length(refl)))
         },
@@ -190,21 +201,23 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             has_hoc <- length(hocs) > 0
             has_chain <- nrow(.pl_mediation_chains(paths)) > 0
             has_inter <- any(grepl(.PL_X, paths$from, fixed = TRUE))
-            ms$hocGuide$setVisible(has_hoc)
-            ms$hocMeasurement$setVisible(has_hoc)
-            ms$hocReliability$setVisible(has_hoc)
-            ms$hocHtmt$setVisible(has_hoc)
-            ms$reliabilityGuide$setVisible(any(refl))
-            ms$reliability$setVisible(any(refl))
-            ms$htmtGuide$setVisible(any(refl))
-            ms$htmt$setVisible(any(refl))
-            ms$vifGuide$setVisible(any(formative))
-            ms$vif$setVisible(any(formative))
-            ss$mediationGuide$setVisible(has_chain)
-            ss$mediation$setVisible(has_chain)
-            ss$moderationGuide$setVisible(has_inter)
-            ss$simpleSlopes$setVisible(has_inter)
-            ss$moderationPlots$setVisible(has_inter)
+            # Only ever hidden from here: setVisible(TRUE) would replace the
+            # condition declared in plssem.r.yaml, and a guide or a plot nobody
+            # asked for would leave an empty heading (jamovi's audit of
+            # AssumptionsLab).
+            # ES: Desde aquí solo se oculta: setVisible(TRUE) reemplazaría la
+            # condición declarada en plssem.r.yaml y una guía o un gráfico que
+            # nadie pidió dejaría un título vacío (auditoría de AssumptionsLab).
+            hide <- function(group, items) for (nm in items) group$get(nm)$setVisible(FALSE)
+            if (!has_hoc) hide(ms, c("hocGuide", "hocMeasurement", "hocReliability", "hocHtmt"))
+            if (!any(refl)) hide(ms, c("reliabilityGuide", "reliability", "htmtGuide", "htmt"))
+            if (sum(refl) < 2) hide(ms, "htmtGuide")
+            if (!any(formative)) hide(ms, c("vifGuide", "vif"))
+            if (!has_chain) hide(ss, c("mediationGuide", "mediation"))
+            if (!has_inter) hide(ss, c("moderationGuide", "simpleSlopes", "moderationPlots"))
+            # Tables without a single row: the notice alone says why.
+            # ES: Tablas sin ninguna fila: basta el aviso que dice por qué.
+            for (x in private$.na) hide(self$results$get(x$section), x$before)
 
             # Sections that cannot apply to the model as it is defined (an
             # interaction, higher-order constructs, PLSc, another weighting
@@ -231,6 +244,42 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (nm in s$items) grp$get(nm)$setVisible(FALSE)
                 private$.notApply(s$sec, s$items[1], why, group = "footnotes")
             }
+            private$.initPartial(blocks, hocs, paths, refl)
+        },
+
+        # The same rule for a single table or plot, and for a section that still
+        # lacks a choice of the user (the grouping variable, the paths of the
+        # competing model): hidden, with a notice that says what is missing.
+        # ES: La misma regla para una sola tabla o gráfico, y para una sección a
+        # la que aún le falta una elección del usuario: se oculta y un aviso dice
+        # qué falta.
+        .initPartial = function(blocks, hocs, paths, refl) {
+            o <- self$options
+            hide <- function(section, items, key, group = "footnotes") {
+                for (nm in items) self$results$get(section)$get(nm)$setVisible(FALSE)
+                private$.notApply(section, items[1], key, group = group)
+            }
+            if (o$compareRun) {
+                all <- c("compareGuide", "compare", "comparePaths")
+                if (length(hocs)) hide("compareSection", all, "compare_hoc")
+                else if (!nrow(.pl_cvpat_drop(o$cvpatDrop, paths))) hide("compareSection", all, "compare_nodrop")
+            }
+            if (o$mgaRun && !length(hocs)) {
+                if (is.null(o$groupVar) || !nzchar(o$groupVar))
+                    hide("mgaSection", c("mgaGuide", "mgaGroups", "micom", "mgcfa", "mga"), "na_mga_group", "notapply")
+                else {
+                    micom <- .pl_micom_reason(o$estimator, o$indicatorScale)
+                    if (o$weightApproach == "maxvar") hide("mgaSection", c("micom", "mga"), "mga_maxvar")
+                    else if (!is.null(micom)) hide("mgaSection", "micom", micom)
+                    several <- vapply(blocks, function(b) length(b$vars) > 1, TRUE)
+                    mgcfa <- .pl_mgcfa_reason(if (any(refl & several)) "syntax", o$indicatorScale)
+                    if (o$mgcfa && !is.null(mgcfa)) hide("mgaSection", "mgcfa", mgcfa)
+                }
+            }
+            if (o$loadingsPlot && !any(refl & vapply(blocks, function(b) length(b$vars) > 1, TRUE)))
+                hide("plotsSection", "loadingsPlot", "na_loadings_plot", "notapply")
+            if (o$htmtPlot && sum(refl) < 2)
+                hide("plotsSection", "htmtPlot", "na_htmt_plot", "notapply")
         },
 
         # Rows of the structural tables: paths, R², f², VIF, effects,
@@ -369,7 +418,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (self$options$ncaBottleneck) {
                     bt <- nsec$ncaBottlenecks$addItem(key = tg)
                     bt$setTitle(sprintf(ptxt("nca_bn_title"), tg, ptxt(paste0("nca_", substr(self$options$ncaCeiling, 1, 2)))))
-                    for (j in seq_along(conds)) bt$addColumn(name = paste0("c", j), title = conds[j], type = "text")
+                    for (j in seq_along(conds)) bt$addColumn(name = paste0("c", j), title = conds[j], type = "number")
                     for (lv in .PL_NCA_STEPS) bt$addRow(rowKey = lv, values = list(level = lv))
                 }
             }
@@ -411,7 +460,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.showIntro(lang, if (length(blocks) < 2) "need_constructs" else "need_paths")
                 return()
             }
-            self$results$intro$setVisible(FALSE)
             private$.notApplyNotices(txt)
 
             # 2-3. Validate, prepare and estimate; 4. the tables of every
@@ -452,6 +500,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (it in items[empty]) it$setVisible(FALSE)
                 if (all(empty)) arr$setVisible(FALSE)
             }
+            plots <- self$results$plotsSection
+            for (nm in c("pathDiagram", "loadingsPlot", "htmtPlot"))
+                if (is.null(plots$get(nm)$state)) plots$get(nm)$setVisible(FALSE)
         },
 
         # ---------------------------------------------------------------------
@@ -901,7 +952,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             seed <- as.integer(self$options$bootSeed)
             level <- as.numeric(self$options$ciLevel)
             status <- self$results$bootStatus
-            status$setVisible(TRUE)
             spec <- .pl_boot_spec(blocks, model, fit, self$options, smodel, paths)
             key <- list("plssem-boot-3", self$options$weightApproach, self$options$resampleMethod, model$syntax, model$modes, smodel$m2$syntax, d, self$options$estimator,
                         self$options$innerScheme, reps, seed, level,
@@ -1196,9 +1246,15 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     bt <- sec$ncaBottlenecks$get(key = tg)
                     for (j in seq_along(conds)) {
                         b <- res$summary[[tg]][[model$cmap[[conds[j]]]]]$bottleneck[[verdict_ceiling]]
-                        for (i in seq_along(.PL_NCA_STEPS))
+                        for (i in seq_along(.PL_NCA_STEPS)) {
+                            # a number, or an empty cell marked NN or NA
+                            # ES: un número, o una celda vacía marcada NN o NA
+                            mark <- .pl_nca_bn_mark(b[i])
                             bt$setCell(rowKey = .PL_NCA_STEPS[i], col = paste0("c", j),
-                                       value = .pl_nca_bn_cell(b[i], lab("nca_nn"), lab("nca_na")))
+                                       value = if (is.null(mark)) b[i] else "")
+                            if (!is.null(mark))
+                                bt$addSymbol(rowKey = .PL_NCA_STEPS[i], col = paste0("c", j), symbol = lab(mark))
+                        }
                     }
                     bt$setNote("read", txt("footnotes", "nca_bn_note"))
                 }
@@ -1490,22 +1546,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             ptab$setNote("drop", txt("footnotes", "compare_paths_note"))
             c(cm, list(drop = paste(drop$from, "\u2192", drop$to, collapse = ", "), changed = unique(drop$to)))
-        },
-
-        # A result item by name, wherever it sits: at the top of the report or
-        # inside one of its sections (Groups that give the report headings).
-        # ES: Un elemento de resultados por nombre, esté arriba o dentro de una
-        # de las secciones del informe.
-        .item = function(name) {
-            r <- self$results
-            top <- r$get(name)
-            if (!is.null(top)) return(top)
-            for (g in c("measurementSection", "structuralSection", "fitSection", "predictSection", "compareSection",
-                        "ipmaSection", "ncaSection", "mgaSection", "plotsSection")) {
-                it <- r$get(g)$get(name)
-                if (!is.null(it)) return(it)
-            }
-            stop("unknown result item: ", name)
         },
 
         # Rows of the multigroup tables: one per group, per pair of groups
@@ -2126,10 +2166,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (self$options$loadingsPlot) {
                 st <- .pl_loadings_state(loadings, sm, model, if (is.null(sm)) txt("labels", "loadings_caption")
                                          else sprintf(txt("labels", paste0("loadings_caption_boot", if (identical(sm$method, "jackknife")) "_jk" else "")), pct))
-                if (is.null(st))
-                    .pl_notice_before(self$results$plotsSection, self$options, "loadingsPlot",
-                                      txt("notapply", "na_loadings_plot"))
-                else {
+                if (!is.null(st)) {
                     self$results$plotsSection$loadingsPlot$setSize(600, max(260, 26 * nrow(st$data) + 30 * length(unique(st$data$construct)) + 70))
                     self$results$plotsSection$loadingsPlot$setState(st)
                 }
@@ -2137,10 +2174,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (self$options$htmtPlot) {
                 st <- .pl_htmt_state(quality, sm, model, if (is.null(sm)) txt("labels", "htmt_caption")
                                      else txt("labels", paste0("htmt_caption_boot", if (identical(sm$method, "jackknife")) "_jk" else "")))
-                if (is.null(st))
-                    .pl_notice_before(self$results$plotsSection, self$options, "htmtPlot",
-                                      txt("notapply", "na_htmt_plot"))
-                else {
+                if (!is.null(st)) {
                     n <- length(st$levels)
                     self$results$plotsSection$htmtPlot$setSize(max(380, 95 * n + 140), max(340, 85 * n + 120))
                     self$results$plotsSection$htmtPlot$setState(st)
@@ -2181,10 +2215,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                 .pl_md_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
                 .pl_md_strong(txt(need)))
             self$results$intro$setContent(html)
-            for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "reliabilityGuide",
-                           "htmtGuide", "vifGuide", "pathsGuide", "structuralGuide", "interpretation", "reproducibility",
-                           "reproducibilityCode"))
-                private$.item(name)$setVisible(FALSE)
         },
 
         .fillModel = function(blocks, paths, txt, hocs = list()) {

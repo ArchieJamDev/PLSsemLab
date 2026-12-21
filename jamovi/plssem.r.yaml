@@ -161,6 +161,7 @@ items:
         rows: 0
         refs:
           - hwang_2004
+          - hwang_2017
           - kettenring_1971
           - tenenhaus_2005
           - hair_2019
@@ -1448,6 +1449,11 @@ items:
           - ipmaRange
           - ipmaMin
           - ipmaMax
+          - bootstrap
+          - bootReps
+          - resampleMethod
+          - bootSeed
+          - ciLevel
         columns:
           - name: target
             title: Target

@@ -894,6 +894,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             rows=0,
                             refs=list(
                                 "hwang_2004",
+                                "hwang_2017",
                                 "kettenring_1971",
                                 "tenenhaus_2005",
                                 "hair_2019"),
@@ -2320,7 +2321,12 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "missing",
                                 "ipmaRange",
                                 "ipmaMin",
-                                "ipmaMax"),
+                                "ipmaMax",
+                                "bootstrap",
+                                "bootReps",
+                                "resampleMethod",
+                                "bootSeed",
+                                "ciLevel"),
                             columns=list(
                                 list(
                                     `name`="target", 

@@ -123,3 +123,11 @@ Hecho en la rama `v1.3-plan`:
 - **Filas fijas:** comprobado. Las tablas con filas conocidas por las opciones ya se crean en `.init()` (medida, fiabilidad, HTMT, Fornell-Larcker, VIF, rutas, R², f², efectos, mediación, ajuste, PLSpredict, CVPAT, comparación, IPMA, NCA). Los grupos del multigrupo salen de los niveles del factor, con la prueba de cabecera vacía que ya existe.
 
 Pendiente de la fase 2: revisar los títulos de las opciones del panel (Title Case y longitud) y `reject()` frente a ocultar en los fallos. Pendiente del equipo: regenerar los envoltorios con el compilador cuando vuelva a ser accesible, y comprobar que coinciden con la edición a mano.
+
+## 12. Observaciones de los módulos hermanos: cierre (2026-12-21)
+
+Se compararon con el código todas las observaciones de la tabla del punto 4. Lo que faltaba está aplicado, con una prueba por observación en `test-audit.R`, y comprobado en jamovi 28.21 (detalle en `NEWS.md`).
+
+- **Envoltorio regenerado con el compilador de jamovi**: coincide con la edición a mano anterior. `es.json` se regeneró desde `es.po`.
+- **Regla de visibilidad**: desde R solo se oculta. `setVisible(TRUE)` sustituye la condición de `plssem.r.yaml`.
+- **Diferido por decisión de Archie**: las observaciones del panel de ayuda, hasta que el panel esté disponible, y las frases traducibles completas.

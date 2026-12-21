@@ -2124,9 +2124,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .showIntro = function(lang, need) {
             txt <- function(key) .pl_text(lang, "intro", key)
+            # What is missing is always said; the welcome text follows Explanations
+            # ES: lo que falta siempre se dice; el texto de bienvenida sigue a Explicaciones
             html <- paste0(
-                .pl_html_block(txt("what")),
-                .pl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE),
+                if (isTRUE(self$options$showExplanations))
+                    paste0(.pl_html_block(txt("what")),
+                           .pl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
                 "<p><strong>", .pl_html_escape(txt(need)), "</strong></p>")
             self$results$intro$setContent(html)
             for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "reliabilityGuide",

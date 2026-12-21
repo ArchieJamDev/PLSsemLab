@@ -25,10 +25,15 @@ modules. The results do not change.
   out, SRMR that cSEM cannot compute) used to hold a dash typed into a numeric
   column. They are empty cells now, and a footnote says why. The dash stays only
   in text columns (the NCA significance and the preferred model).
-* **Visibility in the results definition.** The introduction and the
-  explanation blocks follow their options in `plssem.r.yaml`. Sections that do
-  not apply to the model stay hidden; a section that fails keeps its table and
-  its reason (the rule of ItemSemanticLab 1.7.0).
+* **Visibility in the results definition.** The explanation blocks follow
+  their options in `plssem.r.yaml`. Sections that do not apply to the model
+  stay hidden; a section that fails keeps its table and its reason (the rule of
+  ItemSemanticLab 1.7.0). The introduction does not depend on Explanations: while
+  the model is incomplete it always says what is missing, and Explanations only
+  adds the welcome text.
+* **Shorter option title.** "Measurement invariance of the reflective
+  constructs (MGCFA)" is now "Measurement invariance (MGCFA)"; the table keeps
+  the full name.
 
 # PLSsemLab 1.2.0
 

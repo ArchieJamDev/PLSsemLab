@@ -31,7 +31,6 @@ items:
   - name: intro
     title: PLS-SEM
     type: Html
-    visible: (showExplanations)
 
   - name: keySummary
     title: Key Findings

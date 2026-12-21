@@ -542,7 +542,7 @@ options:
   # ES: Invarianza de medida de los constructos reflectivos como factores
   # comunes (1.1.0): AFC multigrupo con lavaan, junto a MICOM.
   - name: mgcfa
-    title: Measurement invariance of the reflective constructs (MGCFA)
+    title: Measurement invariance (MGCFA)
     type: Bool
     default: false
 

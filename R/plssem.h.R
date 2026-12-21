@@ -728,8 +728,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(jmvcore::Html$new(
                 options=options,
                 name="intro",
-                title="PLS-SEM",
-                visible="(showExplanations)"))
+                title="PLS-SEM"))
             self$add(jmvcore::Html$new(
                 options=options,
                 name="keySummary",

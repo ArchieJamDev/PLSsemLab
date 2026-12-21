@@ -26,7 +26,18 @@ test_that("the introduction and every guide block follow Explanations", {
   n_follow <- lengths(regmatches(r, gregexpr("visible: \\(showExplanations && showGuides", r)))
   expect_equal(n_follow, 16)
   expect_match(r, "visible: \\(showExplanations && showChoicesGuide\\)")
-  expect_match(r, "name: intro\\n    title: PLS-SEM\\n    type: Html\\n    visible: \\(showExplanations\\)")
+  # The introduction says what is missing, so it never depends on Explanations.
+  # ES: la introducción dice qué falta, así que no depende de Explicaciones.
+  expect_match(r, "name: intro\\n    title: PLS-SEM\\n    type: Html\\n\\n")
+})
+
+test_that("an incomplete model is explained even with Explanations off", {
+  b <- paste(readLines(testthat::test_path("..", "..", "R", "plssem.b.R"), warn = FALSE, encoding = "UTF-8"),
+             collapse = "\n")
+  # The welcome text follows Explanations; the sentence of what is missing does not.
+  # ES: el texto de bienvenida sigue a Explicaciones; la frase de lo que falta, no.
+  expect_true(grepl("if (isTRUE(self$options$showExplanations))\n                    paste0(.pl_html_block(txt(\"what\"))", b, fixed = TRUE))
+  expect_true(grepl("\"<p><strong>\", .pl_html_escape(txt(need))", b, fixed = TRUE))
 })
 
 test_that("Explanations is translated to Spanish", {

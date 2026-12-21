@@ -114,3 +114,12 @@ Inventario al inicio de la fase:
 - Hay 31 tablas en `plssem.r.yaml`; hay que comprobar cuáles tienen filas fijas en `.init()` y cuáles tienen columnas numéricas con texto.
 - No existe la opción Explicaciones en `plssem.a.yaml` ni en `plssem.u.yaml`.
 - R no está disponible en este entorno: `apt` no tiene `r-base-core`. Las pruebas se ejecutan en CI (`cross-platform-tests` y `jamovi-check`) después de cada subida.
+
+## 11. Fase 2: estado (2026-12-21)
+
+Hecho en la rama `v1.3-plan`:
+- Opción Explicaciones (activada por defecto) y visibilidad de la introducción y de las guías declarada en `plssem.r.yaml`. Envoltorio `R/plssem.h.R` editado a mano porque el compilador de jamovi no es accesible desde el CI.
+- **Números en columnas numéricas:** la raya escrita en columnas numéricas (semilla y tamaño de bloque del jackknife, Directo de la mediación, columnas del modelo competidor) pasa a celda vacía con nota. La raya queda solo en columnas de texto (significación del NCA, modelo preferido). Traducciones en `es.po` y `es.json`.
+- **Filas fijas:** comprobado. Las tablas con filas conocidas por las opciones ya se crean en `.init()` (medida, fiabilidad, HTMT, Fornell-Larcker, VIF, rutas, R², f², efectos, mediación, ajuste, PLSpredict, CVPAT, comparación, IPMA, NCA). Los grupos del multigrupo salen de los niveles del factor, con la prueba de cabecera vacía que ya existe.
+
+Pendiente de la fase 2: revisar los títulos de las opciones del panel (Title Case y longitud) y `reject()` frente a ocultar en los fallos. Pendiente del equipo: regenerar los envoltorios con el compilador cuando vuelva a ser accesible, y comprobar que coinciden con la edición a mano.

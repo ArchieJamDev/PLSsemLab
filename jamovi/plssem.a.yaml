@@ -715,6 +715,17 @@ options:
     type: Bool
     default: true
 
+  # Explanations: the introduction and the fixed explanation blocks. On by
+  # default; off for a compact report, as in AssumptionsLab. The interpretation
+  # of the user's own results stays either way.
+  # ES: Explicaciones: la introducción y los bloques de explicación fijos.
+  # Activada por defecto; desactivada da un informe compacto, como en
+  # AssumptionsLab. La interpretación de los resultados del usuario se mantiene.
+  - name: showExplanations
+    title: Explanations
+    type: Bool
+    default: true
+
   # Explains every choice currently selected and when another fits better.
   # ES: Explica cada elección seleccionada y cuándo conviene otra.
   - name: showChoicesGuide

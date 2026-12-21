@@ -101,3 +101,16 @@ Fuente: página de novedades para desarrolladores de jamovi (dev.jamovi.org/misc
 
 - **Fase 1 (empaquetado), hecha en la rama `v1.3-plan` sin confirmar:** `icon:` y el PNG eliminados; `minApp` 28.14.0 (antes 1.0.8); versión 1.3.0 en DESCRIPTION, 0000.yaml y plssem.a.yaml; `tools/add_menu_icons.R` añadido; `build_logo.py` ya no genera el PNG; NEWS con la entrada 1.3.0; `tests/testthat/test-packaging.R` añadido.
 - **Pendiente de la fase 1:** ejecutar `test-packaging.R` con R (no disponible en este entorno); compilar el .jmo con jmvtools y comprobar el icono; revisar la fecha `date:` de 0000.yaml; actualizar README, CITATION.cff y .zenodo.json al publicar la 1.3.0 con su DOI.
+
+## 10. Fase 2 (revisión de tablas y visibilidad): inicio
+
+Decisiones tomadas el 2026-12-21:
+- **Secciones que no aplican:** regla ItemSemanticLab. Se ocultan solo las que no aplican al modelo, con la visibilidad declarada en `.r.yaml`. Si un análisis falla de verdad, la tabla se mantiene con el motivo. Esto sustituye la regla de 0.7.7 («nada se oculta»).
+- **Opción «Explicaciones»:** activada por defecto. Desmarcarla oculta la introducción y las guías; la interpretación aplicada a los resultados del usuario siempre se mantiene.
+
+Inventario al inicio de la fase:
+- `enable:` ya existe en `plssem.u.yaml` (10 usos o más). Las opciones de la sección de rutas y de IPMA y NCA ya dependen de su casilla. Corrige el punto anterior: no faltaba `enable:` en general, solo revisar las casillas de gráficos.
+- `setVisible` / `visible` aparece unas 94 veces en `R/plssem.h.R`; hay que revisarlas contra la regla de ocultar solo lo que no aplica.
+- Hay 31 tablas en `plssem.r.yaml`; hay que comprobar cuáles tienen filas fijas en `.init()` y cuáles tienen columnas numéricas con texto.
+- No existe la opción Explicaciones en `plssem.a.yaml` ni en `plssem.u.yaml`.
+- R no está disponible en este entorno: `apt` no tiene `r-base-core`. Las pruebas se ejecutan en CI (`cross-platform-tests` y `jamovi-check`) después de cada subida.

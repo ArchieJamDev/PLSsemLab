@@ -14,6 +14,16 @@ modules. The results do not change.
   in the menu of jamovi 28.21 or later; earlier versions show a generic one.
 * Version 1.3.0 in `DESCRIPTION`, `jamovi/0000.yaml` and `jamovi/plssem.a.yaml`.
 
+## Tables and explanations
+
+* **Explanations option** (on by default, as in AssumptionsLab). Off, it
+  hides the introduction, *About Your Choices* and every *How to read* block,
+  for a compact report. The interpretation of the user's own results stays.
+* **Visibility in the results definition.** The introduction and the
+  explanation blocks follow their options in `plssem.r.yaml`. Sections that do
+  not apply to the model stay hidden; a section that fails keeps its table and
+  its reason (the rule of ItemSemanticLab 1.7.0).
+
 # PLSsemLab 1.2.0
 
 * Fixed: with mean replacement, out-of-sample prediction (PLSpredict and

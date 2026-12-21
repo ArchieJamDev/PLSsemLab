@@ -31,6 +31,7 @@ items:
   - name: intro
     title: PLS-SEM
     type: Html
+    visible: (showExplanations)
 
   - name: keySummary
     title: Key Findings
@@ -96,7 +97,7 @@ items:
   - name: choicesGuide
     title: About Your Choices
     type: Html
-    visible: (showChoicesGuide)
+    visible: (showExplanations && showChoicesGuide)
 
   # Section: Measurement model. Groups give the report headings that tell the reader
   # where each part starts.
@@ -108,7 +109,7 @@ items:
       - name: modelGuide
         title: How to Read the Model Summary
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per construct defined in the boxes (rows laid out in .init()).
       # ES: Una fila por constructo definido en las cajas (filas en .init()).
@@ -151,7 +152,7 @@ items:
       - name: measurementGuide
         title: How to Read Loadings and Weights
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per indicator (rows laid out in .init()).
       # ES: Una fila por indicador (filas en .init()).
@@ -225,7 +226,7 @@ items:
       - name: reliabilityGuide
         title: How to Read Reliability and Convergent Validity
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per reflective construct (rows laid out in .init()).
       # ES: Una fila por constructo reflectivo (filas en .init()).
@@ -342,7 +343,7 @@ items:
       - name: htmtGuide
         title: How to Read Discriminant Validity
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per pair of reflective constructs (rows laid out in .init()).
       # ES: Una fila por par de constructos reflectivos (filas en .init()).
@@ -427,7 +428,7 @@ items:
       - name: vifGuide
         title: How to Read the Collinearity of Formative Indicators
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per indicator of a formative construct (rows laid out in .init()).
       # ES: Una fila por indicador de un constructo formativo.
@@ -485,7 +486,7 @@ items:
       - name: hocGuide
         title: How to Read Higher-Order Constructs
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       - name: hocMeasurement
         title: Higher-Order Constructs (Stage 2)
@@ -690,7 +691,7 @@ items:
       - name: pathsGuide
         title: How to Read the Path Coefficients
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -805,7 +806,7 @@ items:
       - name: structuralGuide
         title: How to Read Effect Sizes, Collinearity and Effects
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -970,7 +971,7 @@ items:
       - name: mediationGuide
         title: How to Read the Mediation Analysis
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       - name: mediation
         title: Mediation (Specific Indirect Effects)
@@ -1032,7 +1033,7 @@ items:
       - name: moderationGuide
         title: How to Read a Moderation
         type: Html
-        visible: (showGuides)
+        visible: (showExplanations && showGuides)
 
       - name: simpleSlopes
         title: Simple Effects (Moderation)
@@ -1131,7 +1132,7 @@ items:
       - name: fitGuide
         title: How to Read the Overall Fit Test
         type: Html
-        visible: (showGuides && fitTest)
+        visible: (showExplanations && showGuides && fitTest)
 
       - name: fit
         title: Overall Model Fit (Bootstrap Test of Exact Fit)
@@ -1195,7 +1196,7 @@ items:
       - name: predictGuide
         title: How to Read PLSpredict and CVPAT
         type: Html
-        visible: (showGuides && predictRun)
+        visible: (showExplanations && showGuides && predictRun)
 
       - name: predict
         title: PLSpredict (Out-of-Sample Prediction of the Endogenous Indicators)
@@ -1332,7 +1333,7 @@ items:
       - name: compareGuide
         title: How to Read the Model Comparison
         type: Html
-        visible: (showGuides && compareRun)
+        visible: (showExplanations && showGuides && compareRun)
 
       - name: compare
         title: Main and Competing Model
@@ -1424,7 +1425,7 @@ items:
       - name: ipmaGuide
         title: How to Read the Importance-Performance Map
         type: Html
-        visible: (showGuides && ipma)
+        visible: (showExplanations && showGuides && ipma)
 
       - name: ipmaTable
         title: Importance-Performance Map (IPMA)
@@ -1508,7 +1509,7 @@ items:
       - name: ncaGuide
         title: How to Read the Necessary Condition Analysis
         type: Html
-        visible: (showGuides && ncaRun)
+        visible: (showExplanations && showGuides && ncaRun)
 
       - name: ncaTable
         title: Necessary Conditions (NCA)
@@ -1697,7 +1698,7 @@ items:
       - name: mgaGuide
         title: How to Read the Multigroup Analysis
         type: Html
-        visible: (showGuides && mgaRun)
+        visible: (showExplanations && showGuides && mgaRun)
 
       - name: mgaGroups
         title: Groups

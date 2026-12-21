@@ -1,0 +1,34 @@
+# The Explanations option (AssumptionsLab's rule): on by default, and every
+# explanation block follows it in plssem.r.yaml.
+# ES: La opción Explicaciones: activada por defecto, y cada bloque de explicación
+# la sigue en plssem.r.yaml.
+
+read_jamovi <- function(file) {
+  readLines(testthat::test_path("..", "..", "jamovi", file), warn = FALSE, encoding = "UTF-8")
+}
+
+test_that("showExplanations exists and is on by default", {
+  a <- read_jamovi("plssem.a.yaml")
+  i <- grep("^  - name: showExplanations$", a)
+  expect_length(i, 1)
+  expect_true(any(grepl("^    default: true$", a[i:(i + 3)])))
+})
+
+test_that("the interface offers the Explanations checkbox", {
+  expect_true(any(grepl("name: showExplanations", read_jamovi("plssem.u.yaml"))))
+})
+
+test_that("the introduction and every guide block follow Explanations", {
+  r <- paste(read_jamovi("plssem.r.yaml"), collapse = "\n")
+  guides <- gregexpr("visible: \\(showGuides", r)[[1]]
+  n_guides <- sum(guides > 0)
+  n_follow <- length(gregexpr("visible: \\(showExplanations && showGuides", r)[[1]])
+  expect_equal(n_follow, n_guides)
+  expect_match(r, "visible: \\(showExplanations && showChoicesGuide\\)")
+  expect_match(r, "name: intro\\n    title: PLS-SEM\\n    type: Html\\n    visible: \\(showExplanations\\)")
+})
+
+test_that("Explanations is translated to Spanish", {
+  po <- paste(read_jamovi(file.path("i18n", "es.po")), collapse = "\n")
+  expect_match(po, 'msgid "Explanations"\nmsgstr "Explicaciones"', fixed = FALSE)
+})

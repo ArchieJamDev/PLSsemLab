@@ -3550,3 +3550,6 @@ msgstr "Q²Predict"
 
 msgid "Measurement invariance of the reflective constructs (MGCFA)"
 msgstr "Invarianza de medida de los constructos reflectivos (MGCFA)"
+
+msgid "Explanations"
+msgstr "Explicaciones"

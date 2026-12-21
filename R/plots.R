@@ -48,7 +48,7 @@
     d <- state$data
     d$construct <- factor(d$construct, levels = unique(d$construct))
     d$item <- factor(d$item, levels = rev(unique(d$item)))
-    d$low <- d$loading < 0.708
+    d$low <- .pl_shown(d$loading) < 0.708
     p <- ggplot2::ggplot(d, ggplot2::aes(x = loading, y = item)) +
         ggplot2::geom_vline(xintercept = 0.708, linetype = "dashed", colour = theme$color[1], alpha = 0.6)
     if (any(is.finite(d$lower)))
@@ -89,7 +89,7 @@
     d$value <- ifelse(is.finite(d$upper), d$upper, d$htmt)
     d$label <- ifelse(is.na(d$htmt), "\u2014",
                       ifelse(is.finite(d$upper), sprintf("%.3f\n(\u2264 %.3f)", d$htmt, d$upper), sprintf("%.3f", d$htmt)))
-    d$band <- ifelse(is.na(d$value), "na", ifelse(d$value < 0.85, "ok", ifelse(d$value < 0.90, "similar", "doubt")))
+    d$band <- ifelse(is.na(d$value), "na", ifelse(.pl_shown(d$value) < 0.85, "ok", ifelse(.pl_shown(d$value) < 0.90, "similar", "doubt")))
     alpha <- c(ok = 0.12, similar = 0.45, doubt = 0.85, na = 0)
     p <- ggplot2::ggplot(d, ggplot2::aes(x = x, y = y)) +
         ggplot2::geom_tile(ggplot2::aes(alpha = band), fill = theme$color[2], colour = theme$color[1], linewidth = 0.3) +

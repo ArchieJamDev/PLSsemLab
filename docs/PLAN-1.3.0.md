@@ -131,3 +131,11 @@ Se compararon con el código todas las observaciones de la tabla del punto 4. Lo
 - **Envoltorio regenerado con el compilador de jamovi**: coincide con la edición a mano anterior. `es.json` se regeneró desde `es.po`.
 - **Regla de visibilidad**: desde R solo se oculta. `setVisible(TRUE)` sustituye la condición de `plssem.r.yaml`.
 - **Diferido por decisión de Archie**: las observaciones del panel de ayuda, hasta que el panel esté disponible, y las frases traducibles completas.
+
+## 13. Fase 4 (interpretación): estado (2026-12-21)
+
+Hecho: lectura inicial, hallazgos, advertencias e incertidumbres con nombres, lectura de la tabla de remuestras, veredicto del NCA con la otra línea de techo y notas de «lectura errónea frecuente» (detalle en `NEWS.md`, funciones en `R/findings.R`, pruebas en `test-findings.R`).
+
+De la fase 5 quedan resueltos con esto: el umbral de la AVE (los umbrales se comparan con el valor de tres decimales que se muestra), el comentario de `calculateRhoT()` (fiabilidad tau-equivalente, es decir, alfa de Cronbach) y el texto sobre el número de réplicas (10000 para informar; el valor por defecto sigue en 2000).
+
+Reglas prácticas propias del módulo, declaradas como tales en el informe: 90 % de réplicas admisibles y 10 valores distintos o menos como «pocos niveles» en el NCA.

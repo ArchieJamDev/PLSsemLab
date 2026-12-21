@@ -338,8 +338,8 @@
             "Bootstrap running: %d of %d resamples done. Changing any option stops it.": [
                 "Bootstrap en curso: %d de %d réplicas hechas. Cambiar cualquier opción lo detiene."
             ],
-            "Bootstrap: %d resamples with seed %d; percentile intervals at %s%%. Each resample redraws the cases with replacement and re-estimates the model, so the spread of the estimates shows their sampling uncertainty. The seed makes the result reproducible: the same seed and resamples give the same intervals. Inadmissible resamples are dropped and counted in the bootstrap note. 2000 or more resamples are recommended for a final report (Hair et al., 2019, see references).": [
-                "Bootstrap: %d réplicas con semilla %d; intervalos percentiles al %s%%. Cada réplica vuelve a extraer los casos con reemplazo y reestima el modelo, así que la dispersión de las estimaciones muestra su incertidumbre muestral. La semilla hace reproducible el resultado: la misma semilla y el mismo número de réplicas dan los mismos intervalos. Las réplicas inadmisibles se descartan y se cuentan en la nota del bootstrap. Para un informe final se recomiendan 2000 réplicas o más (Hair et al., 2019, vea las referencias)."
+            "Bootstrap: %d resamples with seed %d; percentile intervals at %s%%. Each resample redraws the cases with replacement and re-estimates the model, so the spread of the estimates shows their sampling uncertainty. The seed makes the result reproducible: the same seed and resamples give the same intervals. Inadmissible resamples are dropped and counted in the bootstrap note. The default of 2000 resamples is meant for exploring the model; for the results you report, Hair et al. (2021, see references) recommend 10000.": [
+                "Bootstrap: %d réplicas con semilla %d; intervalos percentiles al %s%%. Cada réplica vuelve a extraer los casos con reemplazo y reestima el modelo, así que la dispersión de las estimaciones muestra su incertidumbre muestral. La semilla hace reproducible el resultado: la misma semilla y el mismo número de réplicas dan los mismos intervalos. Las réplicas inadmisibles se descartan y se cuentan en la nota del bootstrap. Las 2000 réplicas por defecto sirven para explorar el modelo; para los resultados que informe, Hair et al. (2021, vea las referencias) recomiendan 10000."
             ],
             "Bootstrap: not run. The tables show estimates without significance; tick Run bootstrap in the Bootstrap box to add intervals, standard errors and p values.": [
                 "Bootstrap: no ejecutado. Las tablas muestran estimaciones sin significación; marque Ejecutar bootstrap en la caja Bootstrap para añadir intervalos, errores estándar y valores p."
@@ -1085,8 +1085,8 @@
             "Interaction below 0.005: no effect": [
                 "Interacción menor de 0.005: sin efecto"
             ],
-            "Intervals from %d admissible of %d bootstrap resamples (seed %d); a path whose interval only just excludes 0 can change with another seed.": [
-                "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d); una ruta cuyo intervalo apenas excluye el 0 puede cambiar con otra semilla."
+            "Intervals from %d admissible of %d bootstrap resamples (seed %d).": [
+                "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d)."
             ],
             "Intervals from %d admissible of %d jackknife estimations (one per case left out); jackknife intervals approximate the bootstrap and can differ from it for skewed statistics.": [
                 "Intervalos a partir de %d estimaciones jackknife admisibles de %d (una por caso dejado fuera); los intervalos jackknife aproximan al bootstrap y pueden diferir de él en estadísticos asimétricos."
@@ -2704,6 +2704,129 @@
             ],
             "Key findings": [
                 "Hallazgos clave"
+            ],
+            "%s%% of the resamples were admissible, and the intervals use only these. Below 90%% (a rule of thumb of this module) the model is unstable with these data and its intervals are in doubt.": [
+                "El %s%% de las réplicas fue admisible y los intervalos usan solo esas. Por debajo del 90%% (regla práctica de este módulo), el modelo es inestable con estos datos y sus intervalos quedan en duda."
+            ],
+            "For the results you report, Hair et al. (2021, see references) recommend %d resamples; fewer are enough to explore the model.": [
+                "Para los resultados que informe, Hair et al. (2021, vea las referencias) recomiendan %d réplicas; con menos basta para explorar el modelo."
+            ],
+            "Common misreading:": [
+                "Lectura errónea frecuente:"
+            ],
+            "taking high reliability as proof of validity. Reliability says that the indicators agree with each other, not that they measure the concept you intended; that rests on their content and on the theory.": [
+                "tomar una fiabilidad alta como prueba de validez. La fiabilidad dice que los indicadores concuerdan entre sí, no que midan el concepto que se pretendía; eso descansa en su contenido y en la teoría."
+            ],
+            "judging formative indicators as if they were reflective. They need not correlate, so a low loading or a low reliability is not a defect in itself; look at their weights, their VIF and the content each one adds.": [
+                "juzgar los indicadores formativos como si fueran reflectivos. No tienen por qué correlacionar, así que una carga baja o una fiabilidad baja no son en sí un defecto; mire sus pesos, su VIF y el contenido que aporta cada uno."
+            ],
+            "taking high loadings of the dimensions as proof that the higher-order construct exists. Dimensions that simply correlate give the same result; the higher-order construct has to be justified by the theory.": [
+                "tomar las cargas altas de las dimensiones como prueba de que el constructo de orden superior existe. Unas dimensiones que simplemente correlacionan dan el mismo resultado; el constructo de orden superior tiene que justificarse con la teoría."
+            ],
+            "equating significant with important, and not significant with zero. Significance also depends on the sample size: judge each path by its size, its interval and its f².": [
+                "igualar significativo con importante, y no significativo con cero. La significación también depende del tamaño de la muestra: valore cada ruta por su tamaño, su intervalo y su f²."
+            ],
+            "reading the coefficient of the predictor as its general effect. With an interaction in the model, it is the effect of the predictor when the moderator is at its mean; the simple effects table gives the others.": [
+                "leer el coeficiente del predictor como su efecto general. Con una interacción en el modelo, es el efecto del predictor cuando el moderador está en su media; la tabla de efectos simples da los demás."
+            ],
+            "concluding that a full mediation leaves no other mechanism. A direct effect that is not significant may still exist and go unnoticed in this sample, or be hidden by mediators that the model leaves out.": [
+                "concluir que una mediación total no deja otro mecanismo. Un efecto directo no significativo puede existir y pasar inadvertido en esta muestra, o quedar oculto por mediadores que el modelo no incluye."
+            ],
+            "taking predictive power for precision. Beating the benchmarks says that the model predicts better than they do; how large its errors are is told by the RMSE or MAE, in the units of each indicator.": [
+                "confundir capacidad predictiva con precisión. Superar las referencias dice que el modelo predice mejor que ellas; el tamaño de sus errores lo da el RMSE o el MAE, en las unidades de cada indicador."
+            ],
+            "taking the preferred model for the true one. The criteria only say which of these two models balances fit and simplicity better; both can be wrong.": [
+                "tomar el modelo preferido por el verdadero. Los criterios solo dicen cuál de estos dos modelos equilibra mejor el ajuste y la sencillez; ambos pueden estar equivocados."
+            ],
+            "choosing what to improve by performance alone. A construct with low performance and little importance barely moves the target, however much it improves.": [
+                "elegir qué mejorar solo por el desempeño. Un constructo con desempeño bajo y poca importancia apenas mueve el objetivo, por mucho que mejore."
+            ],
+            "reading necessary as sufficient. Reaching the minimum level of a condition makes the outcome possible; it does not produce it.": [
+                "leer necesario como suficiente. Alcanzar el nivel mínimo de una condición hace posible el resultado; no lo produce."
+            ],
+            "concluding that two groups differ because a path is significant in one and not in the other. Only the tests of the difference between the groups answer that question.": [
+                "concluir que dos grupos difieren porque una ruta es significativa en uno y no en el otro. Solo las pruebas de la diferencia entre los grupos responden a esa pregunta."
+            ],
+            "taking a model that is not rejected for a correct one. Other models can fit the same data equally well, and a small sample rejects few models.": [
+                "tomar por correcto un modelo que no se rechaza. Otros modelos pueden ajustar igual de bien a los mismos datos, y una muestra pequeña rechaza pocos modelos."
+            ],
+            "The verdicts are the same with the other ceiling line (%s), so they do not depend on that choice.": [
+                "Los veredictos son los mismos con la otra línea de techo (%s), así que no dependen de esa elección."
+            ],
+            "With the other ceiling line (%s) the verdict changes for %s: there, necessity depends on the line chosen. Report both results and justify the choice with the ceiling plot: CR-FDH suits a roughly straight border and scores with many values; CE-FDH, an irregular border or scores with few values.": [
+                "Con la otra línea de techo (%s) el veredicto cambia para %s: ahí la necesidad depende de la línea elegida. Informe ambos resultados y justifique la elección con el gráfico de techo: CR-FDH conviene a un borde más o menos recto y a puntuaciones con muchos valores; CE-FDH, a un borde irregular o a puntuaciones con pocos valores."
+            ],
+            "These scores have few distinct values: %s. With %d or fewer (a rule of thumb of this module), the step line CE-FDH usually describes the border better than the straight line CR-FDH (Dul, 2016): choose it in the NCA box, or report both.": [
+                "Estas puntuaciones tienen pocos valores distintos: %s. Con %d o menos (regla práctica de este módulo), la línea escalonada CE-FDH suele describir el borde mejor que la recta CR-FDH (Dul, 2016): elíjala en la caja del NCA o informe ambas."
+            ],
+            "The scores take many distinct values (%d or more each), a case for which the straight line CR-FDH is the usual choice (Dul, 2016). CE-FDH follows every single case on the border, so it is more sensitive to outliers.": [
+                "Las puntuaciones toman muchos valores distintos (%d o más cada una), un caso para el que la recta CR-FDH es la elección habitual (Dul, 2016). CE-FDH sigue cada caso del borde, así que es más sensible a los valores atípicos."
+            ],
+            "Can the Paths Be Interpreted?": [
+                "¿Se pueden interpretar las rutas?"
+            ],
+            "Not yet. Solve the warnings below first: the paths depend on an admissible solution and on constructs that are well measured and distinct from each other.": [
+                "Todavía no. Resuelva primero las advertencias de abajo: las rutas dependen de una solución admisible y de constructos bien medidos y distintos entre sí."
+            ],
+            "With caution. The model can be read, but some measurement criteria are not fully met: %s. The Applied Interpretation says which constructs and indicators are involved and what to do.": [
+                "Con cautela. El modelo se puede leer, pero algunos criterios de medida no se cumplen del todo: %s. La Interpretación aplicada dice qué constructos e indicadores están implicados y qué hacer."
+            ],
+            "Yes. The measurement model meets the usual criteria.": [
+                "Sí. El modelo de medida cumple los criterios habituales."
+            ],
+            "Without the bootstrap, however, the paths are only descriptive: it is not known which ones differ from 0.": [
+                "Sin el bootstrap, sin embargo, las rutas son solo descriptivas: no se sabe cuáles difieren de 0."
+            ],
+            "loadings": [
+                "cargas"
+            ],
+            "composite reliability": [
+                "fiabilidad compuesta"
+            ],
+            "convergent validity (AVE)": [
+                "validez convergente (AVE)"
+            ],
+            "discriminant validity (HTMT)": [
+                "validez discriminante (HTMT)"
+            ],
+            "collinearity (VIF)": [
+                "colinealidad (VIF)"
+            ],
+            "The strongest is %s (%s, interval [%s; %s]).": [
+                "La más fuerte es %s (%s, intervalo [%s; %s])."
+            ],
+            "%d resamples are too few for stable interval limits: use at least 1000 to explore the model and 10000 for the results you report (Hair et al., 2021).": [
+                "%d réplicas son muy pocas para unos límites de intervalo estables: use al menos 1000 para explorar el modelo y 10000 para los resultados que informe (Hair et al., 2021)."
+            ],
+            "The decision could change with another seed for %s: an interval limit is too close to 0 for this number of resamples. Run more resamples before deciding.": [
+                "La decisión podría cambiar con otra semilla para %s: un límite del intervalo está demasiado cerca de 0 para este número de réplicas. Ejecute más réplicas antes de decidir."
+            ],
+            "Not significant, which does not show that the path is 0: %s. With %d cases, only paths of about %s or larger are detected with a power of 80%% (inverse square root method of Kock & Hadaya, 2018, two-sided at %s%% confidence, see references).": [
+                "No significativas, lo que no demuestra que la ruta sea 0: %s. Con %d casos, solo las rutas de alrededor de %s o mayores se detectan con una potencia del 80%% (método de la raíz cuadrada inversa de Kock y Hadaya, 2018, bilateral al %s%% de confianza, vea las referencias)."
+            ],
+            "Discriminant validity depends on the threshold for %s: the bootstrap upper bound of the HTMT is between 0.85 and 0.90, acceptable only if the constructs are conceptually similar.": [
+                "La validez discriminante depende del umbral para %s: el límite superior bootstrap del HTMT está entre 0.85 y 0.90, aceptable solo si los constructos son conceptualmente similares."
+            ],
+            "Discriminant validity depends on the threshold for %s: the HTMT is between 0.85 and 0.90, acceptable only if the constructs are conceptually similar.": [
+                "La validez discriminante depende del umbral para %s: el HTMT está entre 0.85 y 0.90, aceptable solo si los constructos son conceptualmente similares."
+            ],
+            "The necessity verdict depends on the ceiling line (CR-FDH or CE-FDH) for %s.": [
+                "El veredicto de necesidad depende de la línea de techo (CR-FDH o CE-FDH) para %s."
+            ],
+            "Composite reliability below 0.70: %s. The paths of these constructs are attenuated by measurement error; check their lowest loadings before interpreting them.": [
+                "Fiabilidad compuesta menor de 0.70: %s. El error de medida atenúa las rutas de estos constructos; revise sus cargas más bajas antes de interpretarlas."
+            ],
+            "AVE below 0.50: %s. These constructs explain less than half of the variance of their indicators; review the indicators with the lowest loadings.": [
+                "AVE menor de 0.50: %s. Estos constructos explican menos de la mitad de la varianza de sus indicadores; revise los indicadores con las cargas más bajas."
+            ],
+            "Critical collinearity (VIF of 5 or more): %s. These weights or paths are unstable and can even change sign; merge or remove overlapping variables if the theory allows it.": [
+                "Colinealidad crítica (VIF de 5 o más): %s. Estos pesos o rutas son inestables y hasta pueden cambiar de signo; una o quite variables que se solapan si la teoría lo permite."
+            ],
+            "Only %s%% of the resamples were admissible: the model is unstable with these data. Simplify it or collect more cases before trusting the intervals.": [
+                "Solo el %s%% de las réplicas fue admisible: el modelo es inestable con estos datos. Simplifíquelo o reúna más casos antes de confiar en los intervalos."
+            ],
+            "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
+                "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
             ]
         }
     }

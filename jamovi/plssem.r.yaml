@@ -36,6 +36,8 @@ items:
     title: Key Findings
     type: Text
     visible: (showKeySummary)
+    refs:
+      - kock_2018
 
   # Progress while resampling; hidden once the bootstrap is done, when the
   # record is in bootSummary (the elapsed time is a footnote there).
@@ -56,6 +58,7 @@ items:
     visible: (bootstrap)
     refs:
       - efron_1993
+      - hair_2021
     clearWith:
       - reflective
       - formative

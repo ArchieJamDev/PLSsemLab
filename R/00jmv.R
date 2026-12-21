@@ -445,4 +445,14 @@
         `volume`="52", 
         `issue`="3", 
         `pages`="567-607", 
-        `url`="https://doi.org/10.1111/deci.12329"))
+        `url`="https://doi.org/10.1111/deci.12329"), 
+    `kock_2018`=list(
+        `type`="article", 
+        `author`="Kock, N., & Hadaya, P.", 
+        `year`=2018, 
+        `title`="Minimum sample size estimation in PLS-SEM: The inverse square root and gamma-exponential methods", 
+        `publisher`="Information Systems Journal", 
+        `volume`="28", 
+        `issue`="1", 
+        `pages`="227-261", 
+        `url`="https://doi.org/10.1111/isj.12131"))

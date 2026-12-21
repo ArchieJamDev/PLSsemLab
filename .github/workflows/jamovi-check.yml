@@ -104,6 +104,26 @@ jobs:
           Rscript -e "install.packages('NCA', repos = 'https://cloud.r-project.org')"
           Rscript validation/nca_equivalence.R
 
+      # Draws the path diagram of a model with a higher-order construct and an
+      # interaction, with and without the color of the significant paths, and
+      # keeps the PNG files and the visibility report to look at the real output.
+      # ES: dibuja el diagrama de un modelo con constructo de orden superior e
+      # interacción y guarda los PNG y el informe de visibilidad.
+      - name: Draw the path diagram
+        continue-on-error: true
+        run: |
+          Rscript -e "install.packages('png', repos = 'https://cloud.r-project.org')"
+          Rscript .github/scripts/diagram-preview.R 2>&1 | tee preview.log
+
+      - name: Keep the diagram preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagram-preview
+          path: |
+            diagram_color_*.png
+            preview.log
+
       - name: Keep the validation results
         if: always()
         uses: actions/upload-artifact@v4

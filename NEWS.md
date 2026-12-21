@@ -1,3 +1,19 @@
+# PLSsemLab 1.3.0 (in development)
+
+Packaging, following the lessons of the jamovi reviews of the sibling
+modules. The results do not change.
+
+* **One icon route.** The menu icon is declared only under `menuIcons:` in
+  `jamovi/0000.yaml` (`jamovi/icons/plssemlab.svg`). The `icon:` key and
+  `jamovi/assets/plssemlab-icon.png` are removed, so the PNG no longer
+  travels in the module.
+* **`tools/add_menu_icons.R`** adds the menu icon to a `.jmo` built with
+  `jmvtools`, whose compiler does not yet copy `icons/`. Run it from the
+  repository root after building.
+* **Minimum jamovi version 28.14.0** (`minApp`, was 1.0.8). The icon shows
+  in the menu of jamovi 28.21 or later; earlier versions show a generic one.
+* Version 1.3.0 in `DESCRIPTION`, `jamovi/0000.yaml` and `jamovi/plssem.a.yaml`.
+
 # PLSsemLab 1.2.0
 
 * Fixed: with mean replacement, out-of-sample prediction (PLSpredict and

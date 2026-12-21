@@ -15,15 +15,13 @@ suite. El símbolo es un pequeño modelo de rutas PLS: dos constructos
 (círculos azules) predicen un tercero (círculo ámbar).
 
 Run: python3 docs/logo/build_logo.py   (writes the SVGs next to this file and
-jamovi/assets/plssemlab-icon.png when rsvg-convert is available)
+jamovi/icons/plssemlab.svg; the module draws its menu icon from that SVG)
 """
 import math
-import shutil
 import subprocess
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-ASSETS = OUT.parent.parent / "jamovi" / "assets"
 BLUE, AMBER, GREY = "#6B9DE8", "#E6AC40", "#9F9F9F"
 FONT = "Segoe UI, Helvetica Neue, Arial, sans-serif"
 THEMES = {
@@ -98,6 +96,3 @@ if __name__ == "__main__":
     (OUT.parent.parent / "jamovi" / "icons" / "plssemlab.svg").write_text(ribbon(), encoding="utf-8")
     (OUT / "plssemlab-logo.svg").write_text(logo("light"), encoding="utf-8")
     (OUT / "plssemlab-logo-dark.svg").write_text(logo("dark"), encoding="utf-8")
-    if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "-w", "256", "-h", "256", str(OUT / "plssemlab-icon.svg"),
-                        "-o", str(ASSETS / "plssemlab-icon.png")], check=True)

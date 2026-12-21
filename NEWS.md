@@ -1,7 +1,11 @@
-# PLSsemLab 1.3.0 (in development)
+# PLSsemLab 1.3.0
 
-Packaging, following the lessons of the jamovi reviews of the sibling
-modules. The results do not change.
+Clearer interpretation, a more readable path diagram and no empty tables or
+plots. The estimates do not change. It needs jamovi 28.14 or later.
+
+## Packaging
+
+Following the lessons of the jamovi reviews of the sibling modules.
 
 * **One icon route.** The menu icon is declared only under `menuIcons:` in
   `jamovi/0000.yaml` (`jamovi/icons/plssemlab.svg`). The `icon:` key and
@@ -23,6 +27,33 @@ modules. The results do not change.
   (bold headings, lists, paragraphs), styled by jamovi's theme. The five state
   caches keep `Html` because they hold data, not prose. `jmvcore (>= 28.3)` in
   `DESCRIPTION`; `minApp` was already 28.14.0.
+
+## Interpretation
+
+* **Can the paths be interpreted?** *Key Findings* opens with the answer: not
+  yet (inadmissible solution, reversed items, no discriminant validity on the
+  lenient threshold, or composite reliability below 0.60), with caution (the
+  criteria not fully met are named) or yes.
+* **Uncertainties by name.** They used to be one generic sentence. Now they list
+  the paths that another seed could change (0 within two Monte Carlo standard
+  errors of an interval limit), the non-significant paths with the size of path
+  the sample can detect (inverse square root method; Kock & Hadaya, 2018), the
+  HTMT pairs between 0.85 and 0.90, the NCA verdicts that depend on the ceiling
+  line, too few resamples and small samples for the cross-validation.
+* **More warnings.** Low composite reliability, AVE below 0.50, VIF of 5 or more,
+  an unstable bootstrap, no compositional invariance and Q²predict of 0 or
+  below, next to the three that already existed.
+* **Bootstrap Resamples** says which share of the resamples was admissible, and
+  that Hair et al. (2021) recommend 10000 for reported results. The default stays
+  at 2000. The report used to give 2000 as enough for a final report.
+* **NCA verdict.** The interpretation says whether the verdicts hold with the
+  other ceiling line, and when CE-FDH or CR-FDH suits the scores better.
+* **Common misreading.** Every section of the *Applied Interpretation* ends with
+  its most frequent misreading. The Explanations option hides them.
+* **Thresholds use the value shown.** An AVE of 0.4996, shown as 0.500, was
+  called "below 0.50". Loadings, reliability, AVE, HTMT, VIF, f² and R² are
+  now compared at three decimals. The numbers in the tables do not change.
+* With the jackknife, *Key Findings* no longer calls its intervals bootstrap ones.
 
 ## Path diagram
 

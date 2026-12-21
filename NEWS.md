@@ -82,6 +82,8 @@ modules. The results do not change.
   map (IPMA)" had an entry in `es.po` only with capital letters (the result
   titles), and jamovi translates with the exact string. Each now has its own
   entry, and a test checks that every title and label has one.
+* **One Spanish acronym for the MGCFA.** The option title said MGCFA and the
+  guide AFCMG; the Spanish texts say AFCMG everywhere.
 * **Shorter option title.** "Measurement invariance of the reflective
   constructs (MGCFA)" is now "Measurement invariance (MGCFA)"; the table keeps
   the full name.

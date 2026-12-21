@@ -3561,7 +3561,7 @@ msgid "Q²Predict"
 msgstr "Q²Predict"
 
 msgid "Measurement invariance (MGCFA)"
-msgstr "Invarianza de medida (MGCFA)"
+msgstr "Invarianza de medida (AFCMG)"
 
 msgid "Explanations"
 msgstr "Explicaciones"

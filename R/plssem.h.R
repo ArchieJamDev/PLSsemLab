@@ -67,8 +67,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             sigColorOn = FALSE,
             sigColor = "#d95f02",
             edgeLabels = TRUE,
-            edgeLabelSize = 0.8,
-            edgeDigits = 2,
+            edgeLabelSize = 0.6,
+            edgeDigits = 3,
             omegaCfa = FALSE,
             mardia = FALSE,
             showKeySummary = TRUE,
@@ -460,13 +460,13 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 edgeLabelSize,
                 min=0.3,
                 max=3,
-                default=0.8)
+                default=0.6)
             private$..edgeDigits <- jmvcore::OptionInteger$new(
                 "edgeDigits",
                 edgeDigits,
                 min=0,
                 max=4,
-                default=2)
+                default=3)
             private$..omegaCfa <- jmvcore::OptionBool$new(
                 "omegaCfa",
                 omegaCfa,
@@ -749,7 +749,9 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="keySummary",
                 title="Key Findings",
-                visible="(showKeySummary)"))
+                visible="(showKeySummary)",
+                refs=list(
+                    "kock_2018")))
             self$add(jmvcore::Text$new(
                 options=options,
                 name="bootStatus",
@@ -762,7 +764,8 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=1,
                 visible="(bootstrap)",
                 refs=list(
-                    "efron_1993"),
+                    "efron_1993",
+                    "hair_2021"),
                 clearWith=list(
                     "reflective",
                     "formative",
@@ -894,6 +897,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             rows=0,
                             refs=list(
                                 "hwang_2004",
+                                "hwang_2017",
                                 "kettenring_1971",
                                 "tenenhaus_2005",
                                 "hair_2019"),
@@ -2320,7 +2324,12 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "missing",
                                 "ipmaRange",
                                 "ipmaMin",
-                                "ipmaMax"),
+                                "ipmaMax",
+                                "bootstrap",
+                                "bootReps",
+                                "resampleMethod",
+                                "bootSeed",
+                                "ciLevel"),
                             columns=list(
                                 list(
                                     `name`="target", 
@@ -3346,8 +3355,8 @@ plssem <- function(
     sigColorOn = FALSE,
     sigColor = "#d95f02",
     edgeLabels = TRUE,
-    edgeLabelSize = 0.8,
-    edgeDigits = 2,
+    edgeLabelSize = 0.6,
+    edgeDigits = 3,
     omegaCfa = FALSE,
     mardia = FALSE,
     showKeySummary = TRUE,

@@ -71,7 +71,7 @@ def ribbon():
     # ES: Cinta de análisis de jamovi: 74 x 44, trazos de 2 a 4, sin metadatos.
     body = mark((15, 12), (15, 32), (58, 22), 6.5, 3.5, 3.0, 6.5)
     return ('<svg version="1.1" viewBox="0 0 74 44" xmlns="http://www.w3.org/2000/svg">\n'
-            + body.replace("  <", "<") + '</svg>\n')
+            + body.replace("  <", "<").replace('stroke-width="1.4"', 'stroke-width="2.0"') + '</svg>\n')
 
 
 def logo(theme):
@@ -91,7 +91,6 @@ def logo(theme):
 
 if __name__ == "__main__":
     (OUT / "plssemlab-icon.svg").write_text(icon(), encoding="utf-8")
-    (OUT / "analysis-plssemlab.svg").write_text(ribbon(), encoding="utf-8")
     (OUT.parent.parent / "jamovi" / "icons").mkdir(exist_ok=True)
     (OUT.parent.parent / "jamovi" / "icons" / "plssemlab.svg").write_text(ribbon(), encoding="utf-8")
     (OUT / "plssemlab-logo.svg").write_text(logo("light"), encoding="utf-8")

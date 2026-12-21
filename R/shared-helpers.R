@@ -213,14 +213,14 @@
 # Output: the jmvcore::Notice, inserted just before `before` (appended when
 #   `before` is not in the group).
 #
-# A part of the report that does not apply to the model keeps its table or
-# plot in place and says why with a native jamovi notice, instead of being
-# hidden, so the layout does not jump while the model is built (jamovi's
-# review of EGAnetLab, November 2026). Group$insert() is used only inside
+# A part of the report that does not apply to the model is hidden from
+# .init() on, and a native jamovi notice in its place says why (jamovi's review
+# of ItemSemanticLab, December 2026); one that fails with the data keeps its
+# table and the reason. Group$insert() is used only inside
 # the list: at its end it would duplicate items, so there add() is used.
-# ES: Una parte del informe que no aplica al modelo mantiene su tabla o
-# gráfico en su sitio y explica por qué con un aviso nativo de jamovi, en
-# vez de ocultarse, para que el diseño no salte mientras se arma el modelo.
+# ES: Una parte del informe que no aplica al modelo se oculta desde .init() y
+# un aviso nativo de jamovi en su lugar dice por qué; una que falla con los
+# datos conserva su tabla y el motivo.
 # -----------------------------------------------------------------------------
 # Why a section cannot apply to the model as it is defined, known before any
 # data is read: it depends only on the options and the boxes (an interaction,
@@ -232,6 +232,10 @@
 # conocido antes de leer los datos: depende solo de las opciones y de las
 # cajas. Mismo orden que las comprobaciones al ejecutar; NULL si puede aplicar.
 .pl_static_reason <- function(section, options, nonlinear, has_hoc) {
+    # the multigroup analysis accepts interactions and has its own checks for
+    # the data; only higher-order constructs rule it out
+    # ES: el multigrupo admite interacciones; solo lo descarta el orden superior
+    if (section == "mga") return(if (isTRUE(has_hoc)) "mga_hoc")
     if (section %in% c("ipma", "nca")) {
         if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
         if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))
@@ -240,6 +244,14 @@
     if (isTRUE(has_hoc)) return(paste0(section, "_hoc"))
     NULL
 }
+
+# Every result but the introduction and the internal caches: what stays hidden
+# until the model is complete.
+# ES: Todo resultado salvo la introducción y las cachés internas: lo que queda
+# oculto hasta que el modelo esté completo.
+.PL_REPORT <- c("keySummary", "bootStatus", "bootSummary", "choicesGuide", "measurementSection", "structuralSection",
+                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection", "mgaSection",
+                "plotsSection", "interpretation", "reproducibility", "reproducibilityCode")
 
 .pl_notice_before <- function(group, options, before, content, type = jmvcore::NoticeType$INFO) {
     names_now <- vapply(group$items, function(item) item$name, character(1))

@@ -1,18 +1,13 @@
 {
+    "code": "es",
     "domain": "messages",
     "locale_data": {
         "messages": {
             "": {
                 "domain": "messages",
-                "plural_forms": "nplurals=2; plural=(n!=1);",
-                "lang": "es"
+                "lang": "es",
+                "plural_forms": "nplurals=2; plural=(n!=1);"
             },
-            " × ": [
-                " × "
-            ],
-            "—": [
-                "—"
-            ],
             "An empty cell: the path is left out of the competing model. A path that changes markedly when another is removed signals overlap between the predictors.": [
                 "Celda vacía: la ruta queda fuera del modelo competidor. Una ruta que cambia mucho al quitar otra señala solapamiento entre los predictores."
             ],
@@ -181,7 +176,7 @@
             "5 or more: critical collinearity": [
                 "5 o más: colinealidad crítica"
             ],
-            "5% quantile": [
+            "5% Quantile": [
                 "Cuantil del 5%"
             ],
             "A construct with a single indicator has no collinearity among its indicators.": [
@@ -211,7 +206,7 @@
             "A specific indirect effect is the part of the effect of X on Y that travels through one or more mediators: the product of the path coefficients along the chain (for X → M → Y, a × b). The direct, indirect and total effects table above sums all chains between two constructs; this table separates them. Products of coefficients are not normally distributed, so their significance comes from the percentile bootstrap interval, not from a t test (Preacher & Hayes, 2008; Nitzl et al., 2016, see references). Run the bootstrap to obtain the intervals and the type of mediation.": [
                 "Un efecto indirecto específico es la parte del efecto de X sobre Y que pasa por uno o más mediadores: el producto de los coeficientes de ruta a lo largo de la cadena (para X → M → Y, a × b). La tabla de efectos directos, indirectos y totales de arriba suma todas las cadenas entre dos constructos; esta tabla las separa. Los productos de coeficientes no se distribuyen normalmente, así que su significación viene del intervalo bootstrap percentil, no de una prueba t (Preacher y Hayes, 2008; Nitzl et al., 2016, vea las referencias). Ejecute el bootstrap para obtener los intervalos y el tipo de mediación."
             ],
-            "About your choices": [
+            "About Your Choices": [
                 "Acerca de sus elecciones"
             ],
             "Acceptable fit": [
@@ -235,7 +230,7 @@
             "Admissible": [
                 "Admisibles"
             ],
-            "Admissible estimates": [
+            "Admissible Estimates": [
                 "Estimaciones admisibles"
             ],
             "AIC": [
@@ -265,11 +260,8 @@
             "An interaction X × M asks whether the effect of X on the outcome depends on the moderator M. Its coefficient is the change in that effect when M rises by one standard deviation. The table gives the simple effect of X at three values of M (one standard deviation below the mean, the mean and one above), and the plot draws the same idea twice: the simple slopes (left) and the floodlight analysis (right), the simple effect over the whole observed range of M with its bootstrap interval. The Johnson-Neyman points mark where that interval starts or stops including 0. The first construct of the term is the predictor and the second the moderator, in the order the term was built in the panel. Common misreading: concluding there is moderation because the simple effect is significant at one value of M; moderation is the interaction coefficient itself, and its interval must exclude 0.": [
                 "Una interacción X × M pregunta si el efecto de X sobre el resultado depende del moderador M. Su coeficiente es el cambio en ese efecto cuando M aumenta una desviación estándar. La tabla da el efecto simple de X en tres valores de M (una desviación estándar por debajo de la media, la media y una por encima), y el gráfico dibuja la misma idea dos veces: las pendientes simples (izquierda) y el análisis floodlight (derecha), el efecto simple en todo el rango observado de M con su intervalo bootstrap. Los puntos de Johnson-Neyman marcan dónde ese intervalo empieza o deja de incluir el 0. El primer constructo del término es el predictor y el segundo el moderador, en el orden en que se armó el término en el panel. Lectura errónea frecuente: concluir que hay moderación porque el efecto simple es significativo en un valor de M; la moderación es el coeficiente de la interacción mismo, y su intervalo debe excluir el 0."
             ],
-            "Applied interpretation": [
+            "Applied Interpretation": [
                 "Interpretación aplicada"
-            ],
-            "Arrow color": [
-                "Color de las flechas"
             ],
             "Arrow width": [
                 "Grosor de las flechas"
@@ -319,16 +311,13 @@
             "Benchmark": [
                 "Referencia"
             ],
-            "Benchmark loss": [
+            "Benchmark Loss": [
                 "Pérdida de la referencia"
             ],
             "BIC (recommended)": [
                 "BIC (recomendado)"
             ],
-            "Black": [
-                "Negro"
-            ],
-            "Block size": [
+            "Block Size": [
                 "Tamaño de bloque"
             ],
             "Bonferroni": [
@@ -340,7 +329,7 @@
             "Bootstrap (percentile intervals)": [
                 "Bootstrap (intervalos percentiles)"
             ],
-            "Bootstrap resamples": [
+            "Bootstrap Resamples": [
                 "Remuestras bootstrap"
             ],
             "Bootstrap resamples per group (PLS-MGA)": [
@@ -349,11 +338,8 @@
             "Bootstrap running: %d of %d resamples done. Changing any option stops it.": [
                 "Bootstrap en curso: %d de %d réplicas hechas. Cambiar cualquier opción lo detiene."
             ],
-            "Bootstrap: %d resamples drawn, %d admissible and used; seed %d; drawn in blocks of %d (block k uses the seed + k - 1); %d s. Intervals are percentile intervals at %s%%.": [
-                "Bootstrap: %d réplicas extraídas, %d admisibles y usadas; semilla %d; extraídas en bloques de %d (el bloque k usa la semilla + k - 1); %d s. Los intervalos son percentiles al %s%%."
-            ],
-            "Bootstrap: %d resamples with seed %d; percentile intervals at %s%%. Each resample redraws the cases with replacement and re-estimates the model, so the spread of the estimates shows their sampling uncertainty. The seed makes the result reproducible: the same seed and resamples give the same intervals. Inadmissible resamples are dropped and counted in the bootstrap note. 2000 or more resamples are recommended for a final report (Hair et al., 2019, see references).": [
-                "Bootstrap: %d réplicas con semilla %d; intervalos percentiles al %s%%. Cada réplica vuelve a extraer los casos con reemplazo y reestima el modelo, así que la dispersión de las estimaciones muestra su incertidumbre muestral. La semilla hace reproducible el resultado: la misma semilla y el mismo número de réplicas dan los mismos intervalos. Las réplicas inadmisibles se descartan y se cuentan en la nota del bootstrap. Para un informe final se recomiendan 2000 réplicas o más (Hair et al., 2019, vea las referencias)."
+            "Bootstrap: %d resamples with seed %d; percentile intervals at %s%%. Each resample redraws the cases with replacement and re-estimates the model, so the spread of the estimates shows their sampling uncertainty. The seed makes the result reproducible: the same seed and resamples give the same intervals. Inadmissible resamples are dropped and counted in the bootstrap note. The default of 2000 resamples is meant for exploring the model; for the results you report, Hair et al. (2021, see references) recommend 10000.": [
+                "Bootstrap: %d réplicas con semilla %d; intervalos percentiles al %s%%. Cada réplica vuelve a extraer los casos con reemplazo y reestima el modelo, así que la dispersión de las estimaciones muestra su incertidumbre muestral. La semilla hace reproducible el resultado: la misma semilla y el mismo número de réplicas dan los mismos intervalos. Las réplicas inadmisibles se descartan y se cuentan en la nota del bootstrap. Las 2000 réplicas por defecto sirven para explorar el modelo; para los resultados que informe, Hair et al. (2021, vea las referencias) recomiendan 10000."
             ],
             "Bootstrap: not run. The tables show estimates without significance; tick Run bootstrap in the Bootstrap box to add intervals, standard errors and p values.": [
                 "Bootstrap: no ejecutado. Las tablas muestran estimaciones sin significación; marque Ejecutar bootstrap en la caja Bootstrap para añadir intervalos, errores estándar y valores p."
@@ -361,10 +347,10 @@
             "both tests": [
                 "ambas pruebas"
             ],
-            "Bottleneck tables": [
+            "Bottleneck Tables": [
                 "Tablas de cuellos de botella"
             ],
-            "Bottlenecks for %s (%s, percentage of the range)": [
+            "Bottlenecks for %s (%s, Percentage of the Range)": [
                 "Cuellos de botella para %s (%s, porcentaje del rango)"
             ],
             "c": [
@@ -388,10 +374,10 @@
             "Ceiling line for the verdict": [
                 "Línea de techo para el veredicto"
             ],
-            "Ceiling lines: %s → %s": [
+            "Ceiling Lines: %s → %s": [
                 "Líneas de techo: %s → %s"
             ],
-            "Ceiling plots": [
+            "Ceiling Plots": [
                 "Gráficos de techo"
             ],
             "Centroid": [
@@ -427,7 +413,7 @@
             "Coefficients on the arrows": [
                 "Coeficientes sobre las flechas"
             ],
-            "Collinearity of formative indicators": [
+            "Collinearity of Formative Indicators": [
                 "Colinealidad de los indicadores formativos"
             ],
             "Collinearity of formative indicators: every VIF is below 3.": [
@@ -436,7 +422,7 @@
             "Collinearity of formative indicators: VIF of 3 or more for %s. Their weights may be unstable; interpret them with care.": [
                 "Colinealidad de los indicadores formativos: VIF de 3 o más en %s. Sus pesos pueden ser inestables; interprételos con cuidado."
             ],
-            "Collinearity of predictors (structural VIF)": [
+            "Collinearity of Predictors (Structural VIF)": [
                 "Colinealidad de los predictores (VIF estructural)"
             ],
             "Collinearity of predictors: every structural VIF is below 3.": [
@@ -454,7 +440,7 @@
             "Competing": [
                 "Competidor"
             ],
-            "Competing model": [
+            "Competing Model": [
                 "Modelo competidor"
             ],
             "Competing model: the main model without %s, estimated with the same data and settings. An outcome whose equation keeps all its predictors changes only slightly, through the weights. R² and adjusted R²: higher is better; AIC, AICu, BIC, GM and HQ of each structural equation: lower is better; SRMR: lower is better. Sharma et al. (2019, 2021) found BIC and GM the most reliable for choosing among PLS-SEM models; R² always favors the model with more paths.": [
@@ -484,7 +470,7 @@
             "Condition": [
                 "Condición"
             ],
-            "Confidence level": [
+            "Confidence Level": [
                 "Nivel de confianza"
             ],
             "Configural": [
@@ -505,10 +491,7 @@
             "Construct 1": [
                 "Construct 1"
             ],
-            "Construct fill": [
-                "Relleno de los constructos"
-            ],
-            "Construct scores": [
+            "Construct Scores": [
                 "Puntuaciones de los constructos"
             ],
             "Construct size": [
@@ -550,7 +533,7 @@
             "Criterion": [
                 "Criterio"
             ],
-            "Critical value": [
+            "Critical Value": [
                 "Valor crítico"
             ],
             "Critical value (%s%%)": [
@@ -577,7 +560,7 @@
             "Customer satisfaction index ECSI (n=250)": [
                 "Índice de satisfacción del cliente ECSI (n=250)"
             ],
-            "CVPAT (does the model predict better than the benchmarks?)": [
+            "CVPAT (Does the Model Predict Better Than the Benchmarks?)": [
                 "CVPAT (¿predice el modelo mejor que las referencias?)"
             ],
             "CVPAT against the competing model without %s: no significant difference (loss difference %s, t = %s, p %s). With equal predictive ability, Liengaard et al. (2021) recommend the more parsimonious model, if the theory allows it.": [
@@ -609,9 +592,6 @@
             ],
             "d": [
                 "d"
-            ],
-            "Dark gray": [
-                "Gris oscuro"
             ],
             "Dashed lines: mean importance and mean performance of the constructs shown.": [
                 "Líneas discontinuas: importancia media y desempeño medio de los constructos mostrados."
@@ -658,13 +638,13 @@
             "Direct-only: there is no mediation through this chain; the effect is direct.": [
                 "Solo directo: no hay mediación por esta cadena; el efecto es directo."
             ],
-            "Direct, indirect and total effects": [
+            "Direct, Indirect and Total Effects": [
                 "Efectos directos, indirectos y totales"
             ],
             "Discrepancy": [
                 "Discrepancia"
             ],
-            "Discriminant validity (HTMT)": [
+            "Discriminant Validity (HTMT)": [
                 "Validez discriminante (HTMT)"
             ],
             "Discriminant validity (HTMT) compares pairs of reflective constructs; the model has only one.": [
@@ -676,7 +656,7 @@
             "Discriminant validity in stage 2: HTMT of 0.85 or more in %s. The data barely distinguish the higher-order construct from these constructs.": [
                 "Validez discriminante en la etapa 2: HTMT de 0.85 o más en %s. Los datos apenas distinguen el constructo de orden superior de estos constructos."
             ],
-            "Discriminant validity of higher-order constructs (HTMT, stage 2)": [
+            "Discriminant Validity of Higher-Order Constructs (HTMT, Stage 2)": [
                 "Validez discriminante de los constructos de orden superior (HTMT, etapa 2)"
             ],
             "Discriminant validity: %d of %d pair(s) of reflective constructs have HTMT below 0.85.": [
@@ -709,8 +689,8 @@
             "Drawn": [
                 "Extraídas"
             ],
-            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). NN: not necessary at that level. NA: the ceiling line asks for more than the highest observed level of the condition.": [
-                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). NN: no es necesaria en ese nivel. NA: la línea de techo pide más que el nivel más alto observado de la condición."
+            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition.": [
+                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición."
             ],
             "Each coefficient is the change in the outcome construct, in standard deviations, when the predictor increases by one standard deviation and the other predictors of the same outcome stay constant. R² is the share of the outcome's variance explained by its predictors. Common misreading: treating a large coefficient as significant. Significance needs the bootstrap (Bootstrap box): a path is significant at the chosen level when its interval excludes 0.": [
                 "Cada coeficiente es el cambio del constructo resultado, en desviaciones estándar, cuando el predictor aumenta una desviación estándar y los demás predictores del mismo resultado se mantienen constantes. El R² es la proporción de la varianza del resultado explicada por sus predictores. Lectura errónea frecuente: tratar un coeficiente grande como significativo. La significación requiere el bootstrap (caja Bootstrap): una ruta es significativa al nivel elegido cuando su intervalo excluye el 0."
@@ -727,10 +707,10 @@
             "Effect of %s on %s": [
                 "Efecto de %s sobre %s"
             ],
-            "Effect size": [
+            "Effect Size": [
                 "Tamaño del efecto"
             ],
-            "Effect size (f²)": [
+            "Effect Size (f²)": [
                 "Tamaño del efecto (f²)"
             ],
             "Effect sizes: f² below 0.02 for %s: removing these predictors barely changes the R² of their outcome.": [
@@ -745,10 +725,10 @@
             "Equal": [
                 "Igual"
             ],
-            "Equivalent R code": [
+            "Equivalent R Code": [
                 "Código R equivalente"
             ],
-            "Error skewness": [
+            "Error Skewness": [
                 "Asimetría del error"
             ],
             "Estimated": [
@@ -781,7 +761,7 @@
             "Every weight of the formative constructs is significant.": [
                 "Todos los pesos de los constructos formativos son significativos."
             ],
-            "Exact fit": [
+            "Exact Fit": [
                 "Ajuste exacto"
             ],
             "Exclude cases listwise": [
@@ -790,7 +770,7 @@
             "Exogenous": [
                 "Exógeno"
             ],
-            "Explained variance": [
+            "Explained Variance": [
                 "Varianza explicada"
             ],
             "Extra benchmark": [
@@ -805,7 +785,7 @@
             "Factorial": [
                 "Factorial"
             ],
-            "First group": [
+            "First Group": [
                 "Primer grupo"
             ],
             "First-Order Constructs": [
@@ -862,7 +842,7 @@
             "Formative indicators: the largest VIF is %s (%s).": [
                 "Indicadores formativos: el VIF más alto es %s (%s)."
             ],
-            "Fornell-Larcker criterion": [
+            "Fornell-Larcker Criterion": [
                 "Criterio de Fornell-Larcker"
             ],
             "From the data (observed minimum and maximum)": [
@@ -898,7 +878,7 @@
             "Higher-order 2": [
                 "Higher-order 2"
             ],
-            "Higher-order construct": [
+            "Higher-Order Construct": [
                 "Constructo de orden superior"
             ],
             "Higher-Order Constructs": [
@@ -907,13 +887,13 @@
             "Higher-order constructs": [
                 "Constructos de orden superior"
             ],
-            "Higher-order constructs (%s): cSEM's second-order routine (calculate2ndStage). It differs from the disjoint two-stage approach in three ways: in stage 1 the lower-order constructs also get structural paths among themselves; in stage 2 the other constructs are measured by their stage-1 scores instead of their own indicators; and in stage 2 a reflective higher-order construct is a common factor corrected by consistent PLS (cSEM sets .PLS_modes = NULL and .disattenuate = TRUE there), even when PLS was chosen. Choose the disjoint approach to follow Sarstedt et al. (2019) and Hair et al. (2021).": [
-                "Constructos de orden superior (%s): rutina de segundo orden de cSEM (calculate2ndStage). Difiere del enfoque disjunto de dos etapas en tres aspectos: en la etapa 1 los constructos de orden inferior reciben además rutas estructurales entre sí; en la etapa 2 los demás constructos se miden con su puntuación de la etapa 1 en lugar de sus propios indicadores; y en la etapa 2 un constructo de orden superior reflectivo es un factor común corregido por PLS consistente (cSEM fija allí .PLS_modes = NULL y .disattenuate = TRUE), aunque se haya elegido PLS. Elija el enfoque disjunto para seguir a Sarstedt et al. (2019) y Hair et al. (2021)."
+            "Higher-order constructs (%s): cSEM's second-order routine. It differs from the disjoint two-stage approach in three ways: in stage 1 the lower-order constructs also get structural paths among themselves; in stage 2 the other constructs are measured by their stage-1 scores instead of their own indicators; and in stage 2 a reflective higher-order construct is a common factor corrected by consistent PLS (cSEM's routine always applies that correction), even when PLS was chosen. Choose the disjoint approach to follow Sarstedt et al. (2019) and Hair et al. (2021).": [
+                "Constructos de orden superior (%s): rutina de segundo orden de cSEM. Difiere del enfoque disjunto de dos etapas en tres aspectos: en la etapa 1 los constructos de orden inferior reciben además rutas estructurales entre sí; en la etapa 2 los demás constructos se miden con su puntuación de la etapa 1 en lugar de sus propios indicadores; y en la etapa 2 un constructo de orden superior reflectivo es un factor común corregido por PLS consistente (la rutina de cSEM aplica siempre esa corrección), aunque se haya elegido PLS. Elija el enfoque disjunto para seguir a Sarstedt et al. (2019) y Hair et al. (2021)."
             ],
             "Higher-order constructs (%s): disjoint two-stage approach (Sarstedt et al., 2019). Stage 1 estimates every first-order construct, with each higher-order construct replaced in the structural model by its lower-order constructs; in stage 2 the stage-1 scores of the dimensions measure the higher-order construct, and every other construct keeps its own indicators. The measurement tables of first-order constructs come from stage 1; the structural model and the higher-order constructs from stage 2. With the bootstrap, both stages are resampled together.": [
                 "Constructos de orden superior (%s): enfoque disjunto en dos etapas (Sarstedt et al., 2019). La etapa 1 estima cada constructo de primer orden, con cada constructo de orden superior reemplazado en el modelo estructural por sus constructos de orden inferior; en la etapa 2 las puntuaciones de la etapa 1 de las dimensiones miden el constructo de orden superior, y cada uno de los demás constructos conserva sus propios indicadores. Las tablas de medida de los constructos de primer orden vienen de la etapa 1; el modelo estructural y los constructos de orden superior, de la etapa 2. Con el bootstrap, ambas etapas se remuestrean juntas."
             ],
-            "Higher-order constructs (stage 2)": [
+            "Higher-Order Constructs (Stage 2)": [
                 "Constructos de orden superior (etapa 2)"
             ],
             "Higher-order constructs are estimated with PLS in two stages; consistent PLS with higher-order constructs is not available in this version. Choose PLS as the estimator.": [
@@ -931,55 +911,55 @@
             "Holm": [
                 "Holm"
             ],
-            "How to read a moderation": [
+            "How to Read a Moderation": [
                 "Cómo leer una moderación"
             ],
-            "How to read discriminant validity": [
+            "How to Read Discriminant Validity": [
                 "Cómo leer la validez discriminante"
             ],
             "How to read each table": [
                 "Cómo leer cada tabla"
             ],
-            "How to read effect sizes, collinearity and effects": [
+            "How to Read Effect Sizes, Collinearity and Effects": [
                 "Cómo leer los tamaños del efecto, la colinealidad y los efectos"
             ],
-            "How to read higher-order constructs": [
+            "How to Read Higher-Order Constructs": [
                 "Cómo leer los constructos de orden superior"
             ],
-            "How to read loadings and weights": [
+            "How to Read Loadings and Weights": [
                 "Cómo leer las cargas y los pesos"
             ],
-            "How to read PLSpredict and CVPAT": [
+            "How to Read PLSpredict and CVPAT": [
                 "Cómo leer PLSpredict y CVPAT"
             ],
-            "How to read reliability and convergent validity": [
+            "How to Read Reliability and Convergent Validity": [
                 "Cómo leer la fiabilidad y la validez convergente"
             ],
-            "How to read the collinearity of formative indicators": [
+            "How to Read the Collinearity of Formative Indicators": [
                 "Cómo leer la colinealidad de los indicadores formativos"
             ],
-            "How to read the importance-performance map": [
+            "How to Read the Importance-Performance Map": [
                 "Cómo leer el mapa importancia-desempeño"
             ],
-            "How to read the mediation analysis": [
+            "How to Read the Mediation Analysis": [
                 "Cómo leer el análisis de mediación"
             ],
-            "How to read the model comparison": [
+            "How to Read the Model Comparison": [
                 "Cómo leer la comparación de modelos"
             ],
-            "How to read the model summary": [
+            "How to Read the Model Summary": [
                 "Cómo leer el resumen del modelo"
             ],
-            "How to read the multigroup analysis": [
+            "How to Read the Multigroup Analysis": [
                 "Cómo leer el análisis multigrupo"
             ],
-            "How to read the necessary condition analysis": [
+            "How to Read the Necessary Condition Analysis": [
                 "Cómo leer el análisis de condición necesaria"
             ],
-            "How to read the overall fit test": [
+            "How to Read the Overall Fit Test": [
                 "Cómo leer la prueba de ajuste global"
             ],
-            "How to read the path coefficients": [
+            "How to Read the Path Coefficients": [
                 "Cómo leer los coeficientes de ruta"
             ],
             "HQ": [
@@ -1018,13 +998,13 @@
             "Importance-Performance Map": [
                 "Mapa Importancia-Desempeño"
             ],
-            "Importance-performance map (IPMA)": [
+            "Importance-Performance Map (IPMA)": [
                 "Mapa importancia-desempeño (IPMA)"
             ],
-            "Importance-performance map for %s": [
+            "Importance-Performance Map for %s": [
                 "Mapa importancia-desempeño de %s"
             ],
-            "Importance-performance maps": [
+            "Importance-Performance Maps": [
                 "Mapas importancia-desempeño"
             ],
             "Importance: unstandardized total effect on the target (the change in the target, on its scale, when the construct rises by one point). Performance: mean of the construct's unstandardized scores rescaled to 0-100 with a scale range of %s to %s (%s).": [
@@ -1038,9 +1018,6 @@
             ],
             "Indicator": [
                 "Indicador"
-            ],
-            "Indicator fill": [
-                "Relleno de los indicadores"
             ],
             "Indicator size": [
                 "Tamaño de los indicadores"
@@ -1069,7 +1046,7 @@
             "Indirect CI": [
                 "IC del indirecto"
             ],
-            "Indirect path": [
+            "Indirect Path": [
                 "Ruta indirecta"
             ],
             "Indirect-only (full)": [
@@ -1108,8 +1085,8 @@
             "Interaction below 0.005: no effect": [
                 "Interacción menor de 0.005: sin efecto"
             ],
-            "Intervals from %d admissible of %d bootstrap resamples (seed %d); a path whose interval only just excludes 0 can change with another seed.": [
-                "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d); una ruta cuyo intervalo apenas excluye el 0 puede cambiar con otra semilla."
+            "Intervals from %d admissible of %d bootstrap resamples (seed %d).": [
+                "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d)."
             ],
             "Intervals from %d admissible of %d jackknife estimations (one per case left out); jackknife intervals approximate the bootstrap and can differ from it for skewed statistics.": [
                 "Intervalos a partir de %d estimaciones jackknife admisibles de %d (una por caso dejado fuera); los intervalos jackknife aproximan al bootstrap y pueden diferir de él en estadísticos asimétricos."
@@ -1138,14 +1115,8 @@
             "Jackknife (t intervals)": [
                 "Jackknife (intervalos t)"
             ],
-            "Jackknife: %d leave-one-out estimations, %d admissible and used; %d s. Intervals are jackknife t intervals at %s%% (estimate ± t × jackknife standard error).": [
-                "Jackknife: %d estimaciones dejando un caso fuera, %d admisibles y usadas; %d s. Los intervalos son intervalos t jackknife al %s%% (estimación ± t × error estándar jackknife)."
-            ],
             "Jackknife: one estimation per case left out, so the number of estimations is the sample size; no seed and no blocks are needed, and their cells stay empty.": [
                 "Jackknife: una estimación por cada caso dejado fuera, así que el número de estimaciones es el tamaño de la muestra; no hacen falta semilla ni bloques, y sus celdas quedan vacías."
-            ],
-            "jamovi theme": [
-                "Tema de jamovi"
             ],
             "Keep up (important, high performance)": [
                 "Mantener (importante, desempeño alto)"
@@ -1153,7 +1124,7 @@
             "Keep up (important, high performance); total effect not significant": [
                 "Mantener (importante, desempeño alto); efecto total no significativo"
             ],
-            "Key findings": [
+            "Key Findings": [
                 "Hallazgos clave"
             ],
             "Kurtosis (b2)": [
@@ -1195,15 +1166,6 @@
             "Level of the critical value": [
                 "Nivel del valor crítico"
             ],
-            "Light blue": [
-                "Azul claro"
-            ],
-            "Light gray": [
-                "Gris claro"
-            ],
-            "Light yellow": [
-                "Amarillo claro"
-            ],
             "LM": [
                 "LM"
             ],
@@ -1219,13 +1181,13 @@
             "Loadings": [
                 "Cargas"
             ],
-            "Loadings and weights": [
+            "Loadings and Weights": [
                 "Cargas y pesos"
             ],
             "Loadings are the correlations between each indicator and its construct; weights are the contribution of each indicator to the construct score. For reflective constructs read the loadings: values of 0.708 or more mean the construct explains at least half of the indicator's variance (Hair et al., 2019, see references). For formative constructs read the weights: they show the relative contribution of each indicator, and a small or negative weight is not by itself a reason to remove an indicator. Common misreading: judging formative indicators by their loadings as if they were reflective.": [
                 "Las cargas son las correlaciones entre cada indicador y su constructo; los pesos son la contribución de cada indicador a la puntuación del constructo. En los constructos reflectivos lea las cargas: valores de 0.708 o más significan que el constructo explica al menos la mitad de la varianza del indicador (Hair et al., 2019, ver referencias). En los formativos lea los pesos: muestran la contribución relativa de cada indicador, y un peso pequeño o negativo no es por sí solo motivo para quitar un indicador. Lectura errónea frecuente: juzgar los indicadores formativos por sus cargas como si fueran reflectivos."
             ],
-            "Loadings of reflective indicators": [
+            "Loadings of Reflective Indicators": [
                 "Cargas de los indicadores reflectivos"
             ],
             "Loadings of reflective indicators with their %s%% bootstrap interval; dashed line at 0.708. Triangles: below 0.708.": [
@@ -1237,10 +1199,10 @@
             "Loadings of reflective indicators; dashed line at 0.708. Triangles: below 0.708.": [
                 "Cargas de los indicadores reflectivos; línea discontinua en 0.708. Triángulos: menores de 0.708."
             ],
-            "Log variance ratio": [
+            "Log Variance Ratio": [
                 "Log. de la razón de varianzas"
             ],
-            "Loss difference": [
+            "Loss Difference": [
                 "Diferencia de pérdida"
             ],
             "Loss: squared prediction error of each case, averaged over the indicators and the repetitions. Loss difference = PLS loss - benchmark loss (negative: PLS predicts better). One-sided paired t test (H1: PLS predicts better); PLS predicts better when p < .05 and the difference is negative.": [
@@ -1255,10 +1217,10 @@
             "Lower": [
                 "Inferior"
             ],
-            "Lower error": [
+            "Lower Error": [
                 "Menor error"
             ],
-            "Lower-order construct": [
+            "Lower-Order Construct": [
                 "Constructo de orden inferior"
             ],
             "MAE": [
@@ -1267,13 +1229,13 @@
             "Main": [
                 "Principal"
             ],
-            "Main and competing model": [
+            "Main and Competing Model": [
                 "Modelo principal y competidor"
             ],
             "Main findings": [
                 "Hallazgos principales"
             ],
-            "Main model": [
+            "Main Model": [
                 "Modelo principal"
             ],
             "Mardia (1970): multivariate skewness b1 (statistic n b1 / 6, chi-square) and kurtosis b2 (statistic z; expected value under normality p(p + 2) = %3$d) of the %1$d indicators, n = %2$d. PLS-SEM does not assume normality and its percentile bootstrap does not need it; the measures matter for maximum-likelihood steps such as the multigroup CFA and for judging skewed bootstrap distributions (Cain et al., 2017).": [
@@ -1303,10 +1265,10 @@
             "Mean": [
                 "Media"
             ],
-            "Mean (scale)": [
+            "Mean (Scale)": [
                 "Media (escala)"
             ],
-            "Mean difference": [
+            "Mean Difference": [
                 "Diferencia de medias"
             ],
             "Mean of %s": [
@@ -1318,11 +1280,11 @@
             "Measure": [
                 "Medida"
             ],
-            "Measurement invariance of composites (MICOM)": [
+            "Measurement Invariance of Composites (MICOM)": [
                 "Invarianza de medida de los compuestos (MICOM)"
             ],
-            "Measurement invariance (MGCFA)": [
-                "Invarianza de medida (MGCFA)"
+            "Measurement Invariance of the Reflective Constructs (MGCFA)": [
+                "Invarianza de medida de los constructos reflectivos (AFCMG)"
             ],
             "Measurement model": [
                 "Modelo de medida"
@@ -1336,7 +1298,7 @@
             "Mediation": [
                 "Mediación"
             ],
-            "Mediation (specific indirect effects)": [
+            "Mediation (Specific Indirect Effects)": [
                 "Mediación (efectos indirectos específicos)"
             ],
             "Mediation: %d of %d specific indirect effects are significant (bootstrap interval excludes 0).": [
@@ -1387,7 +1349,7 @@
             "Model": [
                 "Modelo"
             ],
-            "Model comparison": [
+            "Model Comparison": [
                 "Comparación de modelos"
             ],
             "Model comparison: for the %2$d outcome(s) that lose a path (without %3$s), BIC and GM prefer the main model for %1$d and the competing model for %4$d.": [
@@ -1396,7 +1358,7 @@
             "Model Fit": [
                 "Ajuste del Modelo"
             ],
-            "Model summary": [
+            "Model Summary": [
                 "Resumen del modelo"
             ],
             "Model: %d construct(s) (%d reflective, %d formative), %d indicator(s), %d structural path(s), %d case(s), estimated with %s.": [
@@ -1453,7 +1415,7 @@
             "Multivariate normality (Mardia): skewness b1 = %s (p %s), kurtosis b2 = %s (z = %s, p %s); the indicators depart from multivariate normality. This does not affect the PLS estimates or the resampling intervals, but it is a reason to prefer robust ML (MLR) in the multigroup CFA and to read intervals of skewed statistics with care. Report it, as Cain et al. (2017) recommend.": [
                 "Normalidad multivariada (Mardia): asimetría b1 = %s (p %s), curtosis b2 = %s (z = %s, p %s); los indicadores se alejan de la normalidad multivariada. Esto no afecta a las estimaciones PLS ni a los intervalos de remuestreo, pero es una razón para preferir ML robusta (MLR) en el AFC multigrupo y para leer con cuidado los intervalos de estadísticos asimétricos. Infórmelo, como recomiendan Cain et al. (2017)."
             ],
-            "Multivariate normality of the indicators (Mardia)": [
+            "Multivariate Normality of the Indicators (Mardia)": [
                 "Normalidad multivariada de los indicadores (Mardia)"
             ],
             "Must-have (path not tested)": [
@@ -1476,9 +1438,6 @@
             ],
             "NA": [
                 "NA"
-            ],
-            "Navy": [
-                "Azul marino"
             ],
             "NCA d": [
                 "d del NCA"
@@ -1513,7 +1472,7 @@
             "Necessary conditions (NCA, %3$s): %1$d of %2$d condition-outcome pairs (%4$s).": [
                 "Condiciones necesarias (NCA, %3$s): %1$d de %2$d pares condición-resultado (%4$s)."
             ],
-            "Necessary conditions (NCA)": [
+            "Necessary Conditions (NCA)": [
                 "Condiciones necesarias (NCA)"
             ],
             "Necessity, like the paths, rests on the model and on cross-sectional data: it describes which combinations of scores occur, not a causal mechanism. Outliers in the upper-left corner can create or remove a ceiling; check the ceiling plots.": [
@@ -1588,6 +1547,12 @@
             "Non-significant paths dashed": [
                 "Rutas no significativas discontinuas"
             ],
+            "Significant paths in color": [
+                "Rutas significativas en color"
+            ],
+            "Color of significant paths": [
+                "Color de las rutas significativas"
+            ],
             "None": [
                 "Ninguna"
             ],
@@ -1627,8 +1592,8 @@
             "Not computable with MAXVAR: its weights are fixed only up to a common sign, which can differ between groups, so MICOM and the path differences would compare composites of opposite sign. Choose another weighting approach (the multigroup CFA does not depend on it).": [
                 "No calculable con MAXVAR: sus pesos se fijan solo hasta un signo común, que puede diferir entre grupos, así que MICOM y las diferencias de rutas compararían compuestos de signo opuesto. Elija otro enfoque de ponderación (el AFC multigrupo no depende de él)."
             ],
-            "Not computable with ordinal indicators: cSEM's testMICOM() builds the scores from the raw category codes and stops. The path differences are still computed.": [
-                "No calculable con indicadores ordinales: testMICOM() de cSEM forma las puntuaciones con los códigos brutos de las categorías y se detiene. Las diferencias de rutas sí se calculan."
+            "Not computable with ordinal indicators: cSEM's MICOM test builds the scores from the raw category codes and stops. The path differences are still computed.": [
+                "No calculable con indicadores ordinales: la prueba MICOM de cSEM forma las puntuaciones con los códigos brutos de las categorías y se detiene. Las diferencias de rutas sí se calculan."
             ],
             "Not computable with this weighting approach: cSEM computes the importance-performance map only with PLS-PM weights. Choose PLS-PM in the Estimation box.": [
                 "No calculable con este enfoque de ponderación: cSEM calcula el mapa importancia-desempeño solo con pesos de PLS-PM. Elija PLS-PM en la caja Estimación."
@@ -1648,17 +1613,17 @@
             "Not computable: cSEM stopped with: %s": [
                 "No calculable: cSEM se detuvo con: %s"
             ],
-            "Not computable: cSEM's doIPMA() stopped with: %s": [
-                "No calculable: doIPMA() de cSEM se detuvo con: %s"
+            "Not computable: cSEM's importance-performance analysis stopped with: %s": [
+                "No calculable: el análisis de importancia-desempeño de cSEM se detuvo con: %s"
             ],
             "Not computable: cSEM's second-order routine measures the other constructs by a single score in stage 2, so their HTMT with the higher-order construct is not defined. Choose the disjoint approach to assess it.": [
                 "No calculable: la rutina de segundo orden de cSEM mide los demás constructos con una sola puntuación en la etapa 2, así que su HTMT con el constructo de orden superior no está definido. Elija el enfoque disjunto para evaluarlo."
             ],
-            "Not computable: cSEM's testMICOM() stopped with: %s": [
-                "No calculable: testMICOM() de cSEM se detuvo con: %s"
+            "Not computable: cSEM's MICOM test stopped with: %s": [
+                "No calculable: la prueba MICOM de cSEM se detuvo con: %s"
             ],
-            "Not computable: cSEM's testOMF() stopped with: %s": [
-                "No calculable: testOMF() de cSEM se detuvo con: %s"
+            "Not computable: cSEM's overall fit test stopped with: %s": [
+                "No calculable: la prueba de ajuste global de cSEM se detuvo con: %s"
             ],
             "Not computable: lavaan stopped with: %s": [
                 "No calculable: lavaan se detuvo con: %s"
@@ -1771,13 +1736,13 @@
             "Ordinal (polychoric correlations)": [
                 "Ordinales (correlaciones policóricas)"
             ],
-            "Out-of-sample prediction": [
+            "Out-of-Sample Prediction": [
                 "Predicción fuera de la muestra"
             ],
             "Outcome": [
                 "Resultado"
             ],
-            "Outcome level (%)": [
+            "Outcome Level (%)": [
                 "Nivel del resultado (%)"
             ],
             "Overall fit: %d of 4 discrepancies reject exact fit of the estimated model (critical values at %s%%; SRMR %s).": [
@@ -1786,25 +1751,25 @@
             "Overall fit: no discrepancy rejects exact fit of the estimated model (critical values at %s%%; SRMR %s).": [
                 "Ajuste global: ninguna discrepancia rechaza el ajuste exacto del modelo estimado (valores críticos al %s%%; SRMR %s)."
             ],
-            "Overall model fit": [
+            "Overall Model Fit": [
                 "Ajuste global del modelo"
             ],
-            "Overall model fit (bootstrap test of exact fit)": [
+            "Overall Model Fit (Bootstrap Test of Exact Fit)": [
                 "Ajuste global del modelo (prueba bootstrap de ajuste exacto)"
             ],
             "p": [
                 "p"
             ],
-            "p (bootstrap)": [
+            "p (Bootstrap)": [
                 "p (bootstrap)"
             ],
-            "p (permutation)": [
+            "p (Permutation)": [
                 "p (permutación)"
             ],
-            "p (two-sided)": [
+            "p (Two-Sided)": [
                 "p (bilateral)"
             ],
-            "p (weight)": [
+            "p (Weight)": [
                 "p (peso)"
             ],
             "p values come from cSEM: t = estimate / bootstrap standard error.": [
@@ -1825,10 +1790,10 @@
             "Path": [
                 "Path"
             ],
-            "Path coefficients": [
+            "Path Coefficients": [
                 "Coeficientes de ruta"
             ],
-            "Path coefficients of both models": [
+            "Path Coefficients of Both Models": [
                 "Coeficientes de ruta de ambos modelos"
             ],
             "Path coefficients; * the %s%% bootstrap interval excludes 0 (solid line); dashed line: not significant.": [
@@ -1846,10 +1811,10 @@
             "Path Diagram": [
                 "Diagrama de rutas"
             ],
-            "Path differences between groups": [
+            "Path Differences Between Groups": [
                 "Diferencias de rutas entre grupos"
             ],
-            "Path significant": [
+            "Path Significant": [
                 "Ruta significativa"
             ],
             "Paths left out of the competing model": [
@@ -1900,10 +1865,10 @@
             "PLS has a lower prediction error than LM (RMSE, or MAE where the errors are asymmetric) for %d of %d indicators: the model lacks predictive power compared with a linear regression (Shmueli et al., 2019).": [
                 "PLS tiene un error de predicción menor que LM (RMSE, o MAE donde los errores son asimétricos) en %d de %d indicadores: el modelo carece de capacidad predictiva frente a una regresión lineal (Shmueli et al., 2019)."
             ],
-            "PLS loss": [
+            "PLS Loss": [
                 "Pérdida de PLS"
             ],
-            "PLS predicts better": [
+            "PLS Predicts Better": [
                 "PLS predice mejor"
             ],
             "PLS-MGA": [
@@ -1924,7 +1889,7 @@
             "PLS-SEM Lab": [
                 "PLS-SEM Lab"
             ],
-            "PLSpredict (out-of-sample prediction of the endogenous indicators)": [
+            "PLSpredict (Out-of-Sample Prediction of the Endogenous Indicators)": [
                 "PLSpredict (predicción fuera de la muestra de los indicadores endógenos)"
             ],
             "PLSpredict and CVPAT could not be run: %s": [
@@ -2035,7 +2000,7 @@
             "reliability acceptable only in exploratory research": [
                 "fiabilidad aceptable solo en investigación exploratoria"
             ],
-            "Reliability and convergent validity": [
+            "Reliability and Convergent Validity": [
                 "Fiabilidad y validez convergente"
             ],
             "Reliability and convergent validity: %d of %d reflective construct(s) have composite reliability between 0.70 and 0.95, and %d of %d have AVE of 0.50 or more.": [
@@ -2044,7 +2009,7 @@
             "Reliability of a higher-order construct applies to reflective higher-order constructs; the ones in this model are formative, and their quality is read from the weights and VIF of their dimensions in the table above.": [
                 "La fiabilidad de un constructo de orden superior se aplica a los de tipo reflectivo; los de este modelo son formativos, y su calidad se lee en los pesos y el VIF de sus dimensiones, en la tabla anterior."
             ],
-            "Reliability of reflective higher-order constructs": [
+            "Reliability of Reflective Higher-Order Constructs": [
                 "Fiabilidad de los constructos reflectivos de orden superior"
             ],
             "reliability satisfactory": [
@@ -2161,7 +2126,7 @@
             "SE": [
                 "EE"
             ],
-            "Second group": [
+            "Second Group": [
                 "Segundo grupo"
             ],
             "Seconds": [
@@ -2185,7 +2150,7 @@
             "Should-have only: %s. Raising these constructs raises the outcome on average, but none is a bottleneck.": [
                 "Solo convenientes: %s. Elevar estos constructos eleva el resultado en promedio, pero ninguno es un cuello de botella."
             ],
-            "Simple effect": [
+            "Simple Effect": [
                 "Efecto simple"
             ],
             "Simple effect CI": [
@@ -2200,10 +2165,10 @@
             "Simple effect of the predictor at each value of the moderator: b(X) + b(X × M) × M, with M in standard deviations. Run the bootstrap for intervals.": [
                 "Efecto simple del predictor en cada valor del moderador: b(X) + b(X × M) × M, con M en desviaciones estándar. Ejecute el bootstrap para obtener intervalos."
             ],
-            "Simple effects (moderation)": [
+            "Simple Effects (Moderation)": [
                 "Efectos simples (moderación)"
             ],
-            "Simple slopes": [
+            "Simple Slopes": [
                 "Pendientes simples"
             ],
             "Simulated employees with a known population model, to try every option: reflective and formative constructs, a higher-order construct (work engagement), a moderation, a mediation, a difference between sectors for the multigroup analysis and missing answers; CC0 - see data/README.md": [
@@ -2275,7 +2240,7 @@
             "substantial": [
                 "sustancial"
             ],
-            "Sufficiency (PLS-SEM) and necessity (NCA)": [
+            "Sufficiency (PLS-SEM) and Necessity (NCA)": [
                 "Suficiencia (PLS-SEM) y necesidad (NCA)"
             ],
             "SUMCORR": [
@@ -2344,6 +2309,9 @@
             "The higher-order construct '%s' needs at least two lower-order constructs. Drag two or more first-order constructs into it.": [
                 "El constructo de orden superior '%s' necesita al menos dos constructos de orden inferior. Arrastre a él dos o más constructos de primer orden."
             ],
+            "The multigroup analysis needs a variable that says which group each case belongs to. Choose it in Grouping Variable (Multigroup Analysis box).": [
+                "El análisis multigrupo necesita una variable que indique a qué grupo pertenece cada caso. Elíjala en Variable de agrupación (caja Análisis multigrupo)."
+            ],
             "The HTMT plot needs at least two reflective constructs.": [
                 "El gráfico de HTMT necesita al menos dos constructos reflectivos."
             ],
@@ -2400,18 +2368,6 @@
             ],
             "The model has interaction terms: chains through them (conditional indirect effects, moderated mediation) are not listed in this version.": [
                 "El modelo tiene términos de interacción: las cadenas que pasan por ellos (efectos indirectos condicionales, mediación moderada) no se listan en esta versión."
-            ],
-            "The model has no chain X → M → Y (a construct that is predicted and also predicts another), so there are no specific indirect effects.": [
-                "El modelo no tiene ninguna cadena X → M → Y (un constructo que es predicho y a la vez predice a otro), así que no hay efectos indirectos específicos."
-            ],
-            "The model has no formative construct, so there are no indicator VIFs: collinearity among indicators is a problem only for formative constructs.": [
-                "El modelo no tiene constructos formativos, así que no hay VIF de indicadores: la colinealidad entre indicadores es un problema solo en los constructos formativos."
-            ],
-            "The model has no interaction term, so there are no simple slopes. To test a moderation, add Predictor × Moderator to the predictors of a construct in the Structural Model box.": [
-                "El modelo no tiene ningún término de interacción, así que no hay pendientes simples. Para probar una moderación, añada Predictor × Moderador a los predictores de un constructo en la caja Modelo estructural."
-            ],
-            "The model has no reflective construct. Reliability, convergent validity and the Fornell-Larcker criterion apply only to reflective constructs; formative constructs are judged by their weights and VIF.": [
-                "El modelo no tiene constructos reflectivos. La fiabilidad, la validez convergente y el criterio de Fornell-Larcker se aplican solo a constructos reflectivos; los formativos se valoran por sus pesos y su VIF."
             ],
             "The model has no reflective constructs, so loadings are not used to judge indicator quality.": [
                 "El modelo no tiene constructos reflectivos, así que las cargas no se usan para juzgar la calidad de los indicadores."
@@ -2476,12 +2432,6 @@
             "The saturated model is the same model here (your structural model relates every pair of constructs), so its test says the same.": [
                 "Aquí el modelo saturado es el mismo modelo (su modelo estructural relaciona cada par de constructos), así que su prueba dice lo mismo."
             ],
-            "The seed is the one in the Bootstrap box; the range of the scale, the one in Importance-Performance Map.": [
-                "La semilla es la de la caja Bootstrap; el rango de la escala, el de Mapa Importancia-Desempeño."
-            ],
-            "The seed is the one in the Bootstrap box.": [
-                "La semilla es la de la caja Bootstrap."
-            ],
             "The smallest group has %d cases: with groups of this size only large differences reach significance, so a path that does not differ significantly is not shown to be equal.": [
                 "El grupo más pequeño tiene %d casos: con grupos de este tamaño solo las diferencias grandes alcanzan significación, así que una ruta que no difiere significativamente no queda demostrada como igual."
             ],
@@ -2509,9 +2459,6 @@
             "These priorities are untested: without the bootstrap a construct can look important while its total effect does not differ from 0. Run the bootstrap before acting on them.": [
                 "Estas prioridades no están probadas: sin el bootstrap un constructo puede parecer importante aunque su efecto total no difiera de 0. Ejecute el bootstrap antes de actuar sobre ellas."
             ],
-            "This model has no higher-order constructs, so the higher-order tables stay empty. To model one, add it in a Higher-Order Constructs box (reflective or formative) and move its dimensions into it.": [
-                "Este modelo no tiene constructos de orden superior, así que las tablas de orden superior quedan vacías. Para modelar uno, añádalo en una caja de constructos de orden superior (reflectivos o formativos) y mueva a ella sus dimensiones."
-            ],
             "Total": [
                 "Total"
             ],
@@ -2530,7 +2477,7 @@
             "Two-stage approach": [
                 "Enfoque de dos etapas"
             ],
-            "Type of mediation": [
+            "Type of Mediation": [
                 "Tipo de mediación"
             ],
             "Uncertainties": [
@@ -2548,7 +2495,7 @@
             "Upper": [
                 "Superior"
             ],
-            "Upper bound": [
+            "Upper Bound": [
                 "Límite superior"
             ],
             "Upper bound 0.85 to 0.90: acceptable only for conceptually similar constructs": [
@@ -2611,11 +2558,8 @@
             "Weighting approach: unit weights. Each composite is the standardized sum of its standardized indicators (sum scores), so all indicators count the same. It is the benchmark that tells whether estimating weights is worth it: if PLS-PM gives the same paths, the indicators are close to interchangeable. The IPMA, the NCA, ρA and higher-order constructs need PLS-PM.": [
                 "Enfoque de ponderación: pesos unitarios. Cada compuesto es la suma estandarizada de sus indicadores estandarizados (puntuaciones suma), así que todos los indicadores cuentan lo mismo. Es la referencia que indica si vale la pena estimar pesos: si PLS-PM da las mismas rutas, los indicadores son casi intercambiables. El IPMA, el NCA, ρA y los constructos de orden superior necesitan PLS-PM."
             ],
-            "What to do now": [
+            "What to Do Now": [
                 "Qué hacer ahora"
-            ],
-            "White": [
-                "Blanco"
             ],
             "Why there is no chi-square test, CFI or RMSEA: the ML chi-square test and the indices built on it (CFI, NFI, NNFI, IFI, RMSEA, GFI) belong to covariance-based SEM, where the model is estimated by maximum likelihood and the statistic follows a chi-square distribution under multivariate normality. PLS estimates are not maximum likelihood estimates, so the statistic does not follow that distribution, and its p-value and the indices derived from it have no known meaning here; the bootstrap test above needs neither normality nor a known distribution (Dijkstra & Henseler, 2015; Schuberth et al., 2023).": [
                 "Por qué no hay prueba chi-cuadrado, CFI ni RMSEA: la prueba chi-cuadrado ML y los índices construidos sobre ella (CFI, NFI, NNFI, IFI, RMSEA, GFI) pertenecen al SEM basado en covarianzas, donde el modelo se estima por máxima verosimilitud y el estadístico sigue una distribución chi-cuadrado bajo normalidad multivariante. Las estimaciones de PLS no son de máxima verosimilitud, así que el estadístico no sigue esa distribución, y su p y los índices derivados no tienen aquí un significado conocido; la prueba bootstrap de arriba no necesita normalidad ni una distribución conocida (Dijkstra y Henseler, 2015; Schuberth et al., 2023)."
@@ -2713,13 +2657,177 @@
             "ω (CFA)": [
                 "ω (AFC)"
             ],
-            "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain.": [
-                "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."
+            "Random Seed": [
+                "Semilla aleatoria"
+            ],
+            "Seed for every random draw (the reproducibility code shows where).": [
+                "Semilla de todos los sorteos (ver código de reproducibilidad)."
+            ],
+            "The range of the scores is the one of the Importance-Performance Map.": [
+                "El rango de las puntuaciones es el del mapa de importancia-desempeño."
+            ],
+            "Elapsed time of this run: {seconds} s. It changes from one run to another and is not part of the result.": [
+                "Tiempo de esta ejecución: {seconds} s. Cambia de una ejecución a otra y no forma parte del resultado."
+            ],
+            "Q²Predict": [
+                "Q²Predict"
+            ],
+            "Measurement invariance (MGCFA)": [
+                "Invarianza de medida (AFCMG)"
             ],
             "Explanations": [
                 "Explicaciones"
+            ],
+            "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain.": [
+                "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."
+            ],
+            "About your choices": [
+                "Acerca de sus elecciones"
+            ],
+            "Bottleneck tables": [
+                "Tablas de cuellos de botella"
+            ],
+            "Ceiling plots": [
+                "Gráficos de techo"
+            ],
+            "Confidence level": [
+                "Nivel de confianza"
+            ],
+            "Construct scores": [
+                "Puntuaciones de los constructos"
+            ],
+            "Fornell-Larcker criterion": [
+                "Criterio de Fornell-Larcker"
+            ],
+            "Importance-performance map (IPMA)": [
+                "Mapa importancia-desempeño (IPMA)"
+            ],
+            "Key findings": [
+                "Hallazgos clave"
+            ],
+            "%s%% of the resamples were admissible, and the intervals use only these. Below 90%% (a rule of thumb of this module) the model is unstable with these data and its intervals are in doubt.": [
+                "El %s%% de las réplicas fue admisible y los intervalos usan solo esas. Por debajo del 90%% (regla práctica de este módulo), el modelo es inestable con estos datos y sus intervalos quedan en duda."
+            ],
+            "For the results you report, Hair et al. (2021, see references) recommend %d resamples; fewer are enough to explore the model.": [
+                "Para los resultados que informe, Hair et al. (2021, vea las referencias) recomiendan %d réplicas; con menos basta para explorar el modelo."
+            ],
+            "Common misreading:": [
+                "Lectura errónea frecuente:"
+            ],
+            "taking high reliability as proof of validity. Reliability says that the indicators agree with each other, not that they measure the concept you intended; that rests on their content and on the theory.": [
+                "tomar una fiabilidad alta como prueba de validez. La fiabilidad dice que los indicadores concuerdan entre sí, no que midan el concepto que se pretendía; eso descansa en su contenido y en la teoría."
+            ],
+            "judging formative indicators as if they were reflective. They need not correlate, so a low loading or a low reliability is not a defect in itself; look at their weights, their VIF and the content each one adds.": [
+                "juzgar los indicadores formativos como si fueran reflectivos. No tienen por qué correlacionar, así que una carga baja o una fiabilidad baja no son en sí un defecto; mire sus pesos, su VIF y el contenido que aporta cada uno."
+            ],
+            "taking high loadings of the dimensions as proof that the higher-order construct exists. Dimensions that simply correlate give the same result; the higher-order construct has to be justified by the theory.": [
+                "tomar las cargas altas de las dimensiones como prueba de que el constructo de orden superior existe. Unas dimensiones que simplemente correlacionan dan el mismo resultado; el constructo de orden superior tiene que justificarse con la teoría."
+            ],
+            "equating significant with important, and not significant with zero. Significance also depends on the sample size: judge each path by its size, its interval and its f².": [
+                "igualar significativo con importante, y no significativo con cero. La significación también depende del tamaño de la muestra: valore cada ruta por su tamaño, su intervalo y su f²."
+            ],
+            "reading the coefficient of the predictor as its general effect. With an interaction in the model, it is the effect of the predictor when the moderator is at its mean; the simple effects table gives the others.": [
+                "leer el coeficiente del predictor como su efecto general. Con una interacción en el modelo, es el efecto del predictor cuando el moderador está en su media; la tabla de efectos simples da los demás."
+            ],
+            "concluding that a full mediation leaves no other mechanism. A direct effect that is not significant may still exist and go unnoticed in this sample, or be hidden by mediators that the model leaves out.": [
+                "concluir que una mediación total no deja otro mecanismo. Un efecto directo no significativo puede existir y pasar inadvertido en esta muestra, o quedar oculto por mediadores que el modelo no incluye."
+            ],
+            "taking predictive power for precision. Beating the benchmarks says that the model predicts better than they do; how large its errors are is told by the RMSE or MAE, in the units of each indicator.": [
+                "confundir capacidad predictiva con precisión. Superar las referencias dice que el modelo predice mejor que ellas; el tamaño de sus errores lo da el RMSE o el MAE, en las unidades de cada indicador."
+            ],
+            "taking the preferred model for the true one. The criteria only say which of these two models balances fit and simplicity better; both can be wrong.": [
+                "tomar el modelo preferido por el verdadero. Los criterios solo dicen cuál de estos dos modelos equilibra mejor el ajuste y la sencillez; ambos pueden estar equivocados."
+            ],
+            "choosing what to improve by performance alone. A construct with low performance and little importance barely moves the target, however much it improves.": [
+                "elegir qué mejorar solo por el desempeño. Un constructo con desempeño bajo y poca importancia apenas mueve el objetivo, por mucho que mejore."
+            ],
+            "reading necessary as sufficient. Reaching the minimum level of a condition makes the outcome possible; it does not produce it.": [
+                "leer necesario como suficiente. Alcanzar el nivel mínimo de una condición hace posible el resultado; no lo produce."
+            ],
+            "concluding that two groups differ because a path is significant in one and not in the other. Only the tests of the difference between the groups answer that question.": [
+                "concluir que dos grupos difieren porque una ruta es significativa en uno y no en el otro. Solo las pruebas de la diferencia entre los grupos responden a esa pregunta."
+            ],
+            "taking a model that is not rejected for a correct one. Other models can fit the same data equally well, and a small sample rejects few models.": [
+                "tomar por correcto un modelo que no se rechaza. Otros modelos pueden ajustar igual de bien a los mismos datos, y una muestra pequeña rechaza pocos modelos."
+            ],
+            "The verdicts are the same with the other ceiling line (%s), so they do not depend on that choice.": [
+                "Los veredictos son los mismos con la otra línea de techo (%s), así que no dependen de esa elección."
+            ],
+            "With the other ceiling line (%s) the verdict changes for %s: there, necessity depends on the line chosen. Report both results and justify the choice with the ceiling plot: CR-FDH suits a roughly straight border and scores with many values; CE-FDH, an irregular border or scores with few values.": [
+                "Con la otra línea de techo (%s) el veredicto cambia para %s: ahí la necesidad depende de la línea elegida. Informe ambos resultados y justifique la elección con el gráfico de techo: CR-FDH conviene a un borde más o menos recto y a puntuaciones con muchos valores; CE-FDH, a un borde irregular o a puntuaciones con pocos valores."
+            ],
+            "These scores have few distinct values: %s. With %d or fewer (a rule of thumb of this module), the step line CE-FDH usually describes the border better than the straight line CR-FDH (Dul, 2016): choose it in the NCA box, or report both.": [
+                "Estas puntuaciones tienen pocos valores distintos: %s. Con %d o menos (regla práctica de este módulo), la línea escalonada CE-FDH suele describir el borde mejor que la recta CR-FDH (Dul, 2016): elíjala en la caja del NCA o informe ambas."
+            ],
+            "The scores take many distinct values (%d or more each), a case for which the straight line CR-FDH is the usual choice (Dul, 2016). CE-FDH follows every single case on the border, so it is more sensitive to outliers.": [
+                "Las puntuaciones toman muchos valores distintos (%d o más cada una), un caso para el que la recta CR-FDH es la elección habitual (Dul, 2016). CE-FDH sigue cada caso del borde, así que es más sensible a los valores atípicos."
+            ],
+            "Can the Paths Be Interpreted?": [
+                "¿Se pueden interpretar las rutas?"
+            ],
+            "Not yet. Solve the warnings below first: the paths depend on an admissible solution and on constructs that are well measured and distinct from each other.": [
+                "Todavía no. Resuelva primero las advertencias de abajo: las rutas dependen de una solución admisible y de constructos bien medidos y distintos entre sí."
+            ],
+            "With caution. The model can be read, but some measurement criteria are not fully met: %s. The Applied Interpretation says which constructs and indicators are involved and what to do.": [
+                "Con cautela. El modelo se puede leer, pero algunos criterios de medida no se cumplen del todo: %s. La Interpretación aplicada dice qué constructos e indicadores están implicados y qué hacer."
+            ],
+            "Yes. The measurement model meets the usual criteria.": [
+                "Sí. El modelo de medida cumple los criterios habituales."
+            ],
+            "Without the bootstrap, however, the paths are only descriptive: it is not known which ones differ from 0.": [
+                "Sin el bootstrap, sin embargo, las rutas son solo descriptivas: no se sabe cuáles difieren de 0."
+            ],
+            "loadings": [
+                "cargas"
+            ],
+            "composite reliability": [
+                "fiabilidad compuesta"
+            ],
+            "convergent validity (AVE)": [
+                "validez convergente (AVE)"
+            ],
+            "discriminant validity (HTMT)": [
+                "validez discriminante (HTMT)"
+            ],
+            "collinearity (VIF)": [
+                "colinealidad (VIF)"
+            ],
+            "The strongest is %s (%s, interval [%s; %s]).": [
+                "La más fuerte es %s (%s, intervalo [%s; %s])."
+            ],
+            "%d resamples are too few for stable interval limits: use at least 1000 to explore the model and 10000 for the results you report (Hair et al., 2021).": [
+                "%d réplicas son muy pocas para unos límites de intervalo estables: use al menos 1000 para explorar el modelo y 10000 para los resultados que informe (Hair et al., 2021)."
+            ],
+            "The decision could change with another seed for %s: an interval limit is too close to 0 for this number of resamples. Run more resamples before deciding.": [
+                "La decisión podría cambiar con otra semilla para %s: un límite del intervalo está demasiado cerca de 0 para este número de réplicas. Ejecute más réplicas antes de decidir."
+            ],
+            "Not significant, which does not show that the path is 0: %s. With %d cases, only paths of about %s or larger are detected with a power of 80%% (inverse square root method of Kock & Hadaya, 2018, two-sided at %s%% confidence, see references).": [
+                "No significativas, lo que no demuestra que la ruta sea 0: %s. Con %d casos, solo las rutas de alrededor de %s o mayores se detectan con una potencia del 80%% (método de la raíz cuadrada inversa de Kock y Hadaya, 2018, bilateral al %s%% de confianza, vea las referencias)."
+            ],
+            "Discriminant validity depends on the threshold for %s: the bootstrap upper bound of the HTMT is between 0.85 and 0.90, acceptable only if the constructs are conceptually similar.": [
+                "La validez discriminante depende del umbral para %s: el límite superior bootstrap del HTMT está entre 0.85 y 0.90, aceptable solo si los constructos son conceptualmente similares."
+            ],
+            "Discriminant validity depends on the threshold for %s: the HTMT is between 0.85 and 0.90, acceptable only if the constructs are conceptually similar.": [
+                "La validez discriminante depende del umbral para %s: el HTMT está entre 0.85 y 0.90, aceptable solo si los constructos son conceptualmente similares."
+            ],
+            "The necessity verdict depends on the ceiling line (CR-FDH or CE-FDH) for %s.": [
+                "El veredicto de necesidad depende de la línea de techo (CR-FDH o CE-FDH) para %s."
+            ],
+            "Composite reliability below 0.70: %s. The paths of these constructs are attenuated by measurement error; check their lowest loadings before interpreting them.": [
+                "Fiabilidad compuesta menor de 0.70: %s. El error de medida atenúa las rutas de estos constructos; revise sus cargas más bajas antes de interpretarlas."
+            ],
+            "AVE below 0.50: %s. These constructs explain less than half of the variance of their indicators; review the indicators with the lowest loadings.": [
+                "AVE menor de 0.50: %s. Estos constructos explican menos de la mitad de la varianza de sus indicadores; revise los indicadores con las cargas más bajas."
+            ],
+            "Critical collinearity (VIF of 5 or more): %s. These weights or paths are unstable and can even change sign; merge or remove overlapping variables if the theory allows it.": [
+                "Colinealidad crítica (VIF de 5 o más): %s. Estos pesos o rutas son inestables y hasta pueden cambiar de signo; una o quite variables que se solapan si la teoría lo permite."
+            ],
+            "Only %s%% of the resamples were admissible: the model is unstable with these data. Simplify it or collect more cases before trusting the intervals.": [
+                "Solo el %s%% de las réplicas fue admisible: el modelo es inestable con estos datos. Simplifíquelo o reúna más casos antes de confiar en los intervalos."
+            ],
+            "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
+                "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
             ]
         }
-    },
-    "code": "es"
+    }
 }

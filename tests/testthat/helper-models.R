@@ -128,7 +128,15 @@ notApplyNotice <- function(a, section, item) {
 
 # A result item by name, wherever it sits in the report's sections.
 # ES: Un elemento de resultados por nombre, en cualquier sección.
-res <- function(a, name) a$.__enclos_env__$private$.item(name)
+res <- function(a, name) {
+    it <- a$results$get(name)
+    if (!is.null(it)) return(it)
+    for (g in a$results$items) {
+        it <- if (inherits(g, "Group")) g$get(name)
+        if (!is.null(it)) return(it)
+    }
+    stop("unknown result item: ", name)
+}
 
 # Learning-data blocks (data/README.md): reflective first-order constructs
 # and the formative job resources.

@@ -13,13 +13,13 @@ on:
   workflow_dispatch:
     inputs:
       r_version:
-        description: 'R version of the target jamovi (jamovi 2.7.x uses 4.5.0)'
+        description: 'R version of the target jamovi (jamovi 28.x uses 4.6.0; jamovi 2.7.x uses 4.5.0)'
         required: false
-        default: '4.5.0'
+        default: '4.6.0'
       app_version:
-        description: 'jamovi version to declare'
+        description: 'jamovi version to declare (the module needs 28.14.0 or newer)'
         required: false
-        default: '2.7.27'
+        default: '28.19.0'
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
       - name: Set up R
         uses: r-lib/actions/setup-r@v2
         with:
-          r-version: ${{ inputs.r_version || '4.5.0' }}
+          r-version: ${{ inputs.r_version || '4.6.0' }}
           use-public-rspm: false
 
       - name: Set up Node
@@ -73,7 +73,7 @@ jobs:
       # se sube como parche para revisar y confirmar en local; el flujo no envía nada.
       - name: Regenerate the wrappers
         run: |
-          node "$RUNNER_TEMP/jmc/index.js" --prepare . --home 'C:\fakejam' --assume-app-version "${{ inputs.app_version || '2.7.41' }}"
+          node "$RUNNER_TEMP/jmc/index.js" --prepare . --home 'C:\fakejam' --assume-app-version "${{ inputs.app_version || '28.19.0' }}"
           git status --short
           mkdir -p out && cp R/plssem.h.R R/00jmv.R out/
           # commit the regenerated wrappers to the branch only when they change

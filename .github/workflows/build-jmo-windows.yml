@@ -1,11 +1,13 @@
-# Builds the PLSsemLab .jmo for jamovi on Windows (jamovi 2.7.x: R 4.5.0-x64)
+# Builds the PLSsemLab .jmo for jamovi on Windows (jamovi 28.x: R 4.6.0-x64;
+# jamovi 2.7.x: R 4.5.0-x64, pass r_version and app_version by hand)
 # and runs the engine probe with it in that R. The Linux .jmo carries Linux
 # shared objects (expm, RcppArmadillo, ...) that a Windows jamovi cannot
 # load: cSEM's overall fit test needs expm. The compiler finds a stand-in
 # jamovi home whose Frameworks/R points at the runner's R. The .jmo is
 # attached to the "dev-build-windows" pre-release.
-# ES: Construye el .jmo de PLSsemLab para jamovi en Windows (jamovi 2.7.x:
-# R 4.5.0-x64) y corre la sonda del motor con él en ese R. El .jmo de Linux
+# ES: Construye el .jmo de PLSsemLab para jamovi en Windows (jamovi 28.x:
+# R 4.6.0-x64; jamovi 2.7.x: R 4.5.0-x64, con r_version y app_version a mano)
+# y corre la sonda del motor con él en ese R. El .jmo de Linux
 # lleva objetos compartidos de Linux que un jamovi de Windows no puede
 # cargar: la prueba de ajuste global de cSEM necesita expm. El compilador
 # encuentra un jamovi sustituto cuyo Frameworks/R apunta al R del runner.
@@ -15,13 +17,13 @@ on:
   workflow_dispatch:
     inputs:
       r_version:
-        description: 'R version of the target jamovi (jamovi 2.7.x uses 4.5.0)'
+        description: 'R version of the target jamovi (jamovi 28.x uses 4.6.0; jamovi 2.7.x uses 4.5.0)'
         required: false
-        default: '4.5.0'
+        default: '4.6.0'
       app_version:
-        description: 'jamovi version to declare'
+        description: 'jamovi version to declare (the module needs 28.14.0 or newer)'
         required: false
-        default: '2.7.27'
+        default: '28.19.0'
       tag:
         description: 'Pre-release tag to attach the .jmo to'
         required: false

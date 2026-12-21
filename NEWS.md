@@ -1,4 +1,4 @@
-# PLSsemLab 1.3.0 (in development)
+# PLSsemLab 1.3.0
 
 Clearer interpretation, a more readable path diagram and no empty tables or
 plots. The estimates do not change. It needs jamovi 28.14 or later.

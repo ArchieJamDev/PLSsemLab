@@ -9,9 +9,9 @@ benchmarks, model comparison, NCA and MGCFA, and jamovi's review of 1.0.0);
 1.1.0 (NCA, MGCFA) released 2026-11-23, DOI 10.5281/zenodo.24471195; all
 versions: 10.5281/zenodo.24259622. 1.2.0 is published in the official jamovi
 library (checked at library.jamovi.org on 2026-11-30); the reviewed version
-was 1.0.0. 1.3.0 is in development (branch v1.3-plan and the pull requests
-stacked on it): README and NEWS describe it as not released. At release, update
-CITATION.cff, .zenodo.json and the README (version, date, DOI, Library).
+was 1.0.0. 1.3.0 (interpretation block, diagram, hidden sections, minApp 28.14.0) is the
+latest version, prepared for release on 2026-12-21; its .jmo comes from
+the pre-release dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
 
 ## Goal of v1
 

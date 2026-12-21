@@ -159,3 +159,26 @@ test_that("the SEM diagram renders with semPlot", {
     expect_true(ok)
     expect_gt(file.size(f), 5000)
 })
+
+test_that("significant paths take the chosen color only when the option is on", {
+    fun <- get(".pl_sig_color", envir = asNamespace("PLSsemLab"))
+    expect_null(fun(list(sigColorOn = FALSE, sigColor = "#d95f02")))
+    expect_null(fun(list(sigColorOn = TRUE, sigColor = "orange")))
+    expect_identical(fun(list(sigColorOn = TRUE, sigColor = "#1F77B4")), "#1F77B4")
+    o <- get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()
+    expect_false(o$sigColorOn)
+    expect_identical(o$sigColor, "#d95f02")
+})
+
+test_that("the SEM diagram renders with colored significant paths", {
+    skip_if_not_installed("semPlot", minimum_version = "1.0")
+    a <- runPlssem(corpRepData(), extendedModel(), bootstrap = TRUE, bootReps = 100,
+                   sigColorOn = TRUE, sigColor = "#1f77b4")
+    theme <- list(color = c("#333333", "#6B9DE8"), fill = c("#FFFFFF", "#E6E6E6"))
+    f <- tempfile(fileext = ".png")
+    grDevices::png(f, 900, 600)
+    ok <- get(".pl_plot_sem", envir = asNamespace("PLSsemLab"))(a$results$plotsSection$pathDiagram$state, a$options, theme)
+    grDevices::dev.off()
+    expect_true(ok)
+    expect_gt(file.size(f), 5000)
+})

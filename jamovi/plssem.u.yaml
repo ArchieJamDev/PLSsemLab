@@ -542,6 +542,13 @@ children:
                   - type: CheckBox
                     name: nonsigDashed
                     enable: (pathDiagram && bootstrap)
+                  - type: CheckBox
+                    name: sigColorOn
+                    enable: (pathDiagram && bootstrap)
+                    children:
+                      - type: ColorPicker
+                        name: sigColor
+                        enable: (pathDiagram && bootstrap && sigColorOn)
           - type: LayoutBox
             margin: large
             stretchFactor: 1

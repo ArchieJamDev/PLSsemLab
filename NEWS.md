@@ -14,6 +14,14 @@ modules. The results do not change.
   in the menu of jamovi 28.21 or later; earlier versions show a generic one.
 * Version 1.3.0 in `DESCRIPTION`, `jamovi/0000.yaml` and `jamovi/plssem.a.yaml`.
 
+## Path diagram
+
+* **Color of significant paths.** *Significant paths in color* (off by default,
+  needs the bootstrap) draws the significant structural paths and moderation
+  arrows in the color chosen with the picker; weights and loadings keep the
+  theme's ink, and non-significant paths stay dashed. Off, the diagram follows
+  jamovi's theme as before.
+
 ## Tables and explanations
 
 * **Explanations option** (on by default, as in AssumptionsLab). Off, it

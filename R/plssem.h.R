@@ -64,6 +64,10 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             nodeLabelSize = 1,
             edgeWidth = "estimate",
             nonsigDashed = TRUE,
+    sigColorOn = FALSE,
+    sigColor = "#d95f02",
+            sigColorOn = FALSE,
+            sigColor = "#d95f02",
             edgeLabels = TRUE,
             edgeLabelSize = 0.8,
             edgeDigits = 2,
@@ -441,6 +445,14 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "nonsigDashed",
                 nonsigDashed,
                 default=TRUE)
+            private$..sigColorOn <- jmvcore::OptionBool$new(
+                "sigColorOn",
+                sigColorOn,
+                default=FALSE)
+            private$..sigColor <- jmvcore::OptionColor$new(
+                "sigColor",
+                sigColor,
+                default="#d95f02")
             private$..edgeLabels <- jmvcore::OptionBool$new(
                 "edgeLabels",
                 edgeLabels,
@@ -543,6 +555,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..nodeLabelSize)
             self$.addOption(private$..edgeWidth)
             self$.addOption(private$..nonsigDashed)
+            self$.addOption(private$..sigColorOn)
+            self$.addOption(private$..sigColor)
             self$.addOption(private$..edgeLabels)
             self$.addOption(private$..edgeLabelSize)
             self$.addOption(private$..edgeDigits)
@@ -611,6 +625,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         nodeLabelSize = function() private$..nodeLabelSize$value,
         edgeWidth = function() private$..edgeWidth$value,
         nonsigDashed = function() private$..nonsigDashed$value,
+        sigColorOn = function() private$..sigColorOn$value,
+        sigColor = function() private$..sigColor$value,
         edgeLabels = function() private$..edgeLabels$value,
         edgeLabelSize = function() private$..edgeLabelSize$value,
         edgeDigits = function() private$..edgeDigits$value,
@@ -678,6 +694,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..nodeLabelSize = NA,
         ..edgeWidth = NA,
         ..nonsigDashed = NA,
+        ..sigColorOn = NA,
+        ..sigColor = NA,
         ..edgeLabels = NA,
         ..edgeLabelSize = NA,
         ..edgeDigits = NA,
@@ -2899,6 +2917,8 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "nodeLabelSize",
                                 "edgeWidth",
                                 "nonsigDashed",
+                                "sigColorOn",
+                                "sigColor",
                                 "edgeLabels",
                                 "edgeLabelSize",
                                 "edgeDigits",
@@ -3176,6 +3196,8 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param nodeLabelSize .
 #' @param edgeWidth .
 #' @param nonsigDashed .
+#' @param sigColorOn .
+#' @param sigColor .
 #' @param edgeLabels .
 #' @param edgeLabelSize .
 #' @param edgeDigits .
@@ -3402,6 +3424,8 @@ plssem <- function(
         nodeLabelSize = nodeLabelSize,
         edgeWidth = edgeWidth,
         nonsigDashed = nonsigDashed,
+        sigColorOn = sigColorOn,
+        sigColor = sigColor,
         edgeLabels = edgeLabels,
         edgeLabelSize = edgeLabelSize,
         edgeDigits = edgeDigits,

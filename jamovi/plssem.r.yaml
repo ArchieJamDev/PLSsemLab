@@ -1969,6 +1969,8 @@ items:
           - nodeLabelSize
           - edgeWidth
           - nonsigDashed
+          - sigColorOn
+          - sigColor
           - edgeLabels
           - edgeLabelSize
           - edgeDigits

@@ -2061,6 +2061,14 @@ msgstr "Nodos y Etiquetas"
 msgid "Non-significant paths dashed"
 msgstr "Rutas no significativas discontinuas"
 
+#: plssem/options/sigColorOn.title
+msgid "Significant paths in color"
+msgstr "Rutas significativas en color"
+
+#: plssem/options/sigColor.title
+msgid "Color of significant paths"
+msgstr "Color de las rutas significativas"
+
 #: R/texts.R plssem/options/predictBenchmark/none.title plssem/options/mgaAdjust/none.title
 msgid "None"
 msgstr "Ninguna"

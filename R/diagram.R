@@ -342,6 +342,16 @@
     do.call(methods::new, args)
 }
 
+# Colour for the significant paths, or NULL when the option is off or the
+# value is not a #rrggbb string.
+# ES: color de las rutas significativas, o NULL si la opción está apagada
+.pl_sig_color <- function(opts) {
+    v <- opts$sigColor
+    if (!isTRUE(opts$sigColorOn) || !is.character(v) || length(v) != 1 ||
+        !grepl("^#[0-9a-fA-F]{6}$", v)) return(NULL)
+    v
+}
+
 # Draws the diagram (base graphics, through qgraph). opts: the analysis
 # options; theme: jamovi's theme (color[1] ink, fill[1] background, fill[2]
 # soft fill).
@@ -467,7 +477,6 @@
     ink <- theme$color[1]
     soft <- theme$fill[2]
     back <- theme$fill[1]
-    edge_col <- ink
     m <- .pl_sem_model(state)
     digits <- if (is.null(opts$edgeDigits)) 2 else as.integer(opts$edgeDigits)
     labels <- formatC(p$est, format = "f", digits = digits)
@@ -480,6 +489,12 @@
     # ES: Rutas y pesos no significativos van discontinuos.
     dashed <- !is.na(p$sig) & !p$sig & !isFALSE(opts$nonsigDashed)
     m@Pars$fixed <- dashed
+    # Significant structural paths take the colour the user picked; with the
+    # option off they keep the theme's ink. Weights and loadings keep the ink.
+    # ES: las rutas estructurales significativas toman el color elegido
+    sig_col <- .pl_sig_color(opts)
+    edge_col <- rep(ink, nrow(p))
+    if (!is.null(sig_col)) edge_col[p$kind == "path" & !is.na(p$sig) & p$sig] <- sig_col
     xy <- cbind(state$x, state$y)
     layout <- switch(if (is.null(opts$diagramLayout)) "treeLR" else opts$diagramLayout,
                      treeLR = list(xy, 1), treeTB = list(cbind(state$x_tb, state$y_tb), 1),
@@ -510,7 +525,7 @@
                       bg = back, DoNotPlot = FALSE)
     if (nrow(mods))
         .pl_draw_moderation(g, mods, state$vars$name, labels = !isFALSE(opts$edgeLabels), digits = digits,
-                            dashed = !isFALSE(opts$nonsigDashed), col = edge_col, ink = ink, back = back,
+                            dashed = !isFALSE(opts$nonsigDashed), col = ink, sig_col = sig_col, ink = ink, back = back,
                             lwd_max = if (by_est) max(abs(c(p$est[p$kind == "path"], mods$est))) else NA,
                             lat_w = lat_w, lat_h = lat_h,
                             cex = if (is.null(opts$edgeLabelSize)) 0.8 else opts$edgeLabelSize)
@@ -533,7 +548,7 @@
 # elipse del moderador a un punto al 60% de la ruta moderada, con el
 # coeficiente de la interacción en el medio de la flecha.
 .pl_draw_moderation <- function(g, mods, names, labels, digits, dashed, col, ink, back, lwd_max,
-                                lat_w, lat_h, cex) {
+                                lat_w, lat_h, cex, sig_col = NULL) {
     xy <- tryCatch(g$layout, error = function(e) NULL)
     if (is.null(xy) || nrow(xy) != length(names)) return(invisible(FALSE))
     at <- function(n) xy[match(n, names), ]
@@ -551,7 +566,8 @@
         start <- m + u * min(r, 0.8 * len)
         nonsig <- !is.na(mods$sig[j]) && !mods$sig[j]
         lwd <- if (is.na(lwd_max) || lwd_max <= 0) 1.6 else max(1.4, 6 * abs(mods$est[j]) / lwd_max)
-        graphics::arrows(start[1], start[2], end[1], end[2], length = 0.13, angle = 25, col = col,
+        arrow_col <- if (!is.null(sig_col) && !is.na(mods$sig[j]) && mods$sig[j]) sig_col else col
+        graphics::arrows(start[1], start[2], end[1], end[2], length = 0.13, angle = 25, col = arrow_col,
                          lwd = lwd, lty = if (dashed && nonsig) 2 else 1)
         if (labels) {
             lab <- formatC(mods$est[j], format = "f", digits = digits)

@@ -658,6 +658,20 @@ options:
     type: Bool
     default: true
 
+  # Colour of the significant structural paths (1.3.0). Off by default: the
+  # paths then follow jamovi's theme ink like every other plot; on, the user
+  # picks the colour. ES: color de las rutas estructurales significativas;
+  # desactivado por defecto (siguen la tinta del tema de jamovi).
+  - name: sigColorOn
+    title: Significant paths in color
+    type: Bool
+    default: false
+
+  - name: sigColor
+    title: Color of significant paths
+    type: Color
+    default: '#d95f02'
+
   - name: edgeLabels
     title: Coefficients on the arrows
     type: Bool

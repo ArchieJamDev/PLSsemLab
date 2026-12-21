@@ -1,0 +1,46 @@
+# Draws the path diagram of a model with a higher-order construct and an
+# interaction, with and without the color of the significant paths, and
+# keeps the PNG files, so the drawing can be looked at without jamovi.
+# ES: Dibuja el diagrama de un modelo con constructo de orden superior e
+# interacción, con y sin color, y guarda los PNG para verlos sin jamovi.
+name: Diagram preview
+
+on:
+  workflow_dispatch:
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: 'release'
+          use-public-rspm: true
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libcurl4-openssl-dev libssl-dev libxml2-dev libglpk-dev libgmp3-dev libfontconfig1-dev libharfbuzz-dev libfribidi-dev libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+      - name: Install dependencies and PLSsemLab
+        run: |
+          Rscript -e "install.packages(c('remotes', 'png'), repos = 'https://cloud.r-project.org')"
+          Rscript -e "remotes::install_deps(dependencies = TRUE, upgrade = 'never')"
+          R CMD INSTALL --no-multiarch .
+      - name: Draw the diagram
+        run: Rscript .github/scripts/diagram-preview.R 2>&1 | tee preview.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagram-preview
+          path: |
+            diagram_color_*.png
+            preview.log

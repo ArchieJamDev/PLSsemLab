@@ -31,6 +31,8 @@ cat("ipma plots:", length(arr$items), "visible array:", arr$visible,
     "items visible:", paste(vapply(arr$items, function(i) i$visible, TRUE), collapse = ","), "\n")
 img <- a$results$plotsSection$pathDiagram
 cat("size:", img$width, img$height, "\n")
+g <- get(".pl_sem_geometry", envir = ns)(a$results$plotsSection$pathDiagram$state, a$options, img$width, img$height)
+cat("geometry: ppx", round(g$ppx, 1), "man_w", round(g$man_w), "lat_w", round(g$lat_w), "gap px", round(3.3 * g$ppx - g$man_w / 2 - g$lat_w / 2), "\n")
 theme <- list(color = c("#333333", "#6B9DE8"), fill = c("#FFFFFF", "#E6E6E6"))
 for (on in c(FALSE, TRUE)) {
     b <- mk(sigColorOn = on, sigColor = "#d95f02")

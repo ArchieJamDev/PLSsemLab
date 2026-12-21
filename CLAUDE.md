@@ -9,7 +9,9 @@ benchmarks, model comparison, NCA and MGCFA, and jamovi's review of 1.0.0);
 1.1.0 (NCA, MGCFA) released 2026-11-23, DOI 10.5281/zenodo.24471195; all
 versions: 10.5281/zenodo.24259622. 1.2.0 is published in the official jamovi
 library (checked at library.jamovi.org on 2026-11-30); the reviewed version
-was 1.0.0.
+was 1.0.0. 1.3.0 (interpretation block, diagram, hidden sections, minApp 28.14.0) is the
+latest version, prepared for release on 2026-12-21; its .jmo comes from
+the pre-release dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
 
 ## Goal of v1
 
@@ -49,8 +51,13 @@ carry every rule below in full.
 - Category A failures -> `jmvcore::reject()` with the real reason; Category B
   -> the row stays, "Not computable" + specific footnote. Never drop rows.
 - Tables keep their shape: rows/columns known from options are declared in
-  `.r.yaml` or `.init()`; optional sections that fail keep their place and
-  explain why with a jamovi notice.
+  `.r.yaml` or `.init()`; a section whose data fail keeps its place and
+  explains why. What cannot apply by definition (settings, model) is hidden
+  with a jamovi notice (ItemSemanticLab 1.7.0).
+- From R only hide: `setVisible(TRUE)` replaces the `visible:` expression of
+  `.r.yaml` and shows guides or plots nobody ticked. jamovi restores a table
+  with its notes unless a `clearWith` option changed: list every option its
+  notes depend on.
 - Package warnings become jamovi notices, not an end-of-report block.
 - Numeric table columns follow jamovi's decimal and p-value settings.
 - Long computations: explicit "Run" checkbox off by default, strict
@@ -130,6 +137,11 @@ carry every rule below in full.
 - The .jmo must match the user's jamovi R version exactly (`rVersion` in
   jamovi.yaml vs jamovi's `JAMOVI_R_VERSION`), else "Installed version
   needs to be updated".
+- Installing a .jmo over one already used in the session updates the options
+  panel but not the R code: jamovi 28.21 does not restart its engines
+  (`modules.py`, `install()`), so even a new analysis runs the old code
+  (reproduced with the jamovi/jamovi:28.21 Docker image). Press F9 (restart
+  engines) or restart jamovi after installing, before judging a change.
 - Archie uses jamovi on Windows: build with `build-jmo-windows.yml`
   (PLSsemLab_<v>_win64.jmo, release dev-build-windows), which also runs the
   engine probe in that R. The Linux .jmo bundles Linux .so files (expm,

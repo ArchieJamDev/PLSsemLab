@@ -118,8 +118,6 @@ PLSsemLab/
 
 ├── jamovi/
 
-│   └── assets/
-
 ├── inst/
 
 │   └── assets/
@@ -165,8 +163,8 @@ Statistical algorithms.
 
 **jamovi/**
 
-User interface definitions, plus the module's own icon and bundled example
-dataset under `jamovi/assets/`.
+User interface definitions and the menu icon under `jamovi/icons/` (declared in
+`menuIcons:`).
 
 **inst/**
 

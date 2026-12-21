@@ -226,6 +226,7 @@
 # y Henseler et al. (2015). Una función por tabla, para que la interpretación
 # y los hallazgos clave cuenten exactamente lo que dicen las tablas.
 .pl_band_reliability <- function(rhoC) {
+    rhoC <- .pl_shown(rhoC)
     ifelse(is.na(rhoC), NA_character_,
     ifelse(rhoC < 0.60, "rel_too_low",
     ifelse(rhoC < 0.70, "rel_exploratory",
@@ -233,11 +234,13 @@
 }
 
 .pl_band_htmt <- function(h) {
+    h <- .pl_shown(h)
     ifelse(is.na(h), NA_character_,
     ifelse(h < 0.85, "htmt_ok", ifelse(h < 0.90, "htmt_similar", "htmt_doubt")))
 }
 
 .pl_band_vif <- function(v) {
+    v <- .pl_shown(v)
     ifelse(is.na(v), NA_character_,
     ifelse(v < 3, "vif_ok", ifelse(v < 5, "vif_possible", "vif_critical")))
 }

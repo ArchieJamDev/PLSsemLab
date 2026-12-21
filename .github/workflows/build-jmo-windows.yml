@@ -1,11 +1,13 @@
-# Builds the PLSsemLab .jmo for jamovi on Windows (jamovi 2.7.x: R 4.5.0-x64)
+# Builds the PLSsemLab .jmo for jamovi on Windows (jamovi 28.x: R 4.6.0-x64;
+# jamovi 2.7.x: R 4.5.0-x64, pass r_version and app_version by hand)
 # and runs the engine probe with it in that R. The Linux .jmo carries Linux
 # shared objects (expm, RcppArmadillo, ...) that a Windows jamovi cannot
 # load: cSEM's overall fit test needs expm. The compiler finds a stand-in
 # jamovi home whose Frameworks/R points at the runner's R. The .jmo is
 # attached to the "dev-build-windows" pre-release.
-# ES: Construye el .jmo de PLSsemLab para jamovi en Windows (jamovi 2.7.x:
-# R 4.5.0-x64) y corre la sonda del motor con él en ese R. El .jmo de Linux
+# ES: Construye el .jmo de PLSsemLab para jamovi en Windows (jamovi 28.x:
+# R 4.6.0-x64; jamovi 2.7.x: R 4.5.0-x64, con r_version y app_version a mano)
+# y corre la sonda del motor con él en ese R. El .jmo de Linux
 # lleva objetos compartidos de Linux que un jamovi de Windows no puede
 # cargar: la prueba de ajuste global de cSEM necesita expm. El compilador
 # encuentra un jamovi sustituto cuyo Frameworks/R apunta al R del runner.
@@ -15,13 +17,13 @@ on:
   workflow_dispatch:
     inputs:
       r_version:
-        description: 'R version of the target jamovi (jamovi 2.7.x uses 4.5.0)'
+        description: 'R version of the target jamovi (jamovi 28.x uses 4.6.0; jamovi 2.7.x uses 4.5.0)'
         required: false
-        default: '4.5.0'
+        default: '4.6.0'
       app_version:
-        description: 'jamovi version to declare'
+        description: 'jamovi version to declare (the module needs 28.14.0 or newer)'
         required: false
-        default: '2.7.27'
+        default: '28.19.0'
       tag:
         description: 'Pre-release tag to attach the .jmo to'
         required: false
@@ -59,7 +61,18 @@ jobs:
       - name: Install jamovi's base packages and the compiler
         run: |
           Rscript -e "install.packages(c('jmvcore', 'R6', 'lavaan', 'ggplot2', 'rlang', 'semPlot', 'patchwork', 'testthat'), repos = c('https://repo.jamovi.org', 'https://cloud.r-project.org'), type = 'binary')"
-          git clone --depth 1 https://github.com/jamovi/jamovi-compiler.git "$RUNNER_TEMP/jmc"
+          # jmvcore with the Color option (jamovi 28.14) is not on CRAN (it has 28.3):
+          # the one from jamovi's own repository, as jamovi ships it.
+          # ES: jmvcore con la opcion Color no esta en CRAN: el del repositorio de jamovi.
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+          # The compiler is no longer cloned from jamovi/jamovi-compiler (not
+          # readable without credentials): jmvtools bundles the same one.
+          # ES: el compilador ya no se clona de jamovi/jamovi-compiler (pide
+          # credenciales): jmvtools trae el mismo empaquetado.
+          git clone --depth 1 https://github.com/jamovi/jmvtools.git "$RUNNER_TEMP/jmvtools"
+          cp -r "$RUNNER_TEMP/jmvtools/inst/node_modules/jamovi-compiler" "$RUNNER_TEMP/jmc"
           cd "$RUNNER_TEMP/jmc" && npm install --omit=dev --silent
 
       - name: Stand-in jamovi home

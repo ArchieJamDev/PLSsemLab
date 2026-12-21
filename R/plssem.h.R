@@ -64,12 +64,15 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             nodeLabelSize = 1,
             edgeWidth = "estimate",
             nonsigDashed = TRUE,
+            sigColorOn = FALSE,
+            sigColor = "#d95f02",
             edgeLabels = TRUE,
-            edgeLabelSize = 0.8,
-            edgeDigits = 2,
+            edgeLabelSize = 0.6,
+            edgeDigits = 3,
             omegaCfa = FALSE,
             mardia = FALSE,
             showKeySummary = TRUE,
+            showExplanations = TRUE,
             showChoicesGuide = TRUE,
             showGuides = FALSE,
             showRepro = TRUE, ...) {
@@ -440,6 +443,14 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "nonsigDashed",
                 nonsigDashed,
                 default=TRUE)
+            private$..sigColorOn <- jmvcore::OptionBool$new(
+                "sigColorOn",
+                sigColorOn,
+                default=FALSE)
+            private$..sigColor <- jmvcore::OptionColor$new(
+                "sigColor",
+                sigColor,
+                default="#d95f02")
             private$..edgeLabels <- jmvcore::OptionBool$new(
                 "edgeLabels",
                 edgeLabels,
@@ -449,13 +460,13 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 edgeLabelSize,
                 min=0.3,
                 max=3,
-                default=0.8)
+                default=0.6)
             private$..edgeDigits <- jmvcore::OptionInteger$new(
                 "edgeDigits",
                 edgeDigits,
                 min=0,
                 max=4,
-                default=2)
+                default=3)
             private$..omegaCfa <- jmvcore::OptionBool$new(
                 "omegaCfa",
                 omegaCfa,
@@ -469,6 +480,10 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
+                default=TRUE)
+            private$..showExplanations <- jmvcore::OptionBool$new(
+                "showExplanations",
+                showExplanations,
                 default=TRUE)
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
@@ -538,6 +553,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..nodeLabelSize)
             self$.addOption(private$..edgeWidth)
             self$.addOption(private$..nonsigDashed)
+            self$.addOption(private$..sigColorOn)
+            self$.addOption(private$..sigColor)
             self$.addOption(private$..edgeLabels)
             self$.addOption(private$..edgeLabelSize)
             self$.addOption(private$..edgeDigits)
@@ -545,6 +562,7 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..mardia)
             self$.addOption(private$..scoresOut)
             self$.addOption(private$..showKeySummary)
+            self$.addOption(private$..showExplanations)
             self$.addOption(private$..showChoicesGuide)
             self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
@@ -605,6 +623,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         nodeLabelSize = function() private$..nodeLabelSize$value,
         edgeWidth = function() private$..edgeWidth$value,
         nonsigDashed = function() private$..nonsigDashed$value,
+        sigColorOn = function() private$..sigColorOn$value,
+        sigColor = function() private$..sigColor$value,
         edgeLabels = function() private$..edgeLabels$value,
         edgeLabelSize = function() private$..edgeLabelSize$value,
         edgeDigits = function() private$..edgeDigits$value,
@@ -612,6 +632,7 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         mardia = function() private$..mardia$value,
         scoresOut = function() private$..scoresOut$value,
         showKeySummary = function() private$..showKeySummary$value,
+        showExplanations = function() private$..showExplanations$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
         showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value),
@@ -671,6 +692,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..nodeLabelSize = NA,
         ..edgeWidth = NA,
         ..nonsigDashed = NA,
+        ..sigColorOn = NA,
+        ..sigColor = NA,
         ..edgeLabels = NA,
         ..edgeLabelSize = NA,
         ..edgeDigits = NA,
@@ -678,6 +701,7 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..mardia = NA,
         ..scoresOut = NA,
         ..showKeySummary = NA,
+        ..showExplanations = NA,
         ..showChoicesGuide = NA,
         ..showGuides = NA,
         ..showRepro = NA)
@@ -717,16 +741,18 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="",
                 title="PLS-SEM")
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="intro",
                 title="PLS-SEM"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="keySummary",
                 title="Key Findings",
-                visible="(showKeySummary)"))
-            self$add(jmvcore::Html$new(
+                visible="(showKeySummary)",
+                refs=list(
+                    "kock_2018")))
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="bootStatus",
                 title="Bootstrap",
@@ -738,7 +764,8 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 rows=1,
                 visible="(bootstrap)",
                 refs=list(
-                    "efron_1993"),
+                    "efron_1993",
+                    "hair_2021"),
                 clearWith=list(
                     "reflective",
                     "formative",
@@ -781,11 +808,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                         `title`="Confidence Level", 
                         `type`="number", 
                         `format`="pc"))))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="choicesGuide",
                 title="About Your Choices",
-                visible="(showChoicesGuide)"))
+                visible="(showExplanations && showChoicesGuide)"))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
@@ -812,11 +839,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="measurementSection",
                             title="Measurement Model")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="modelGuide",
                             title="How to Read the Model Summary",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="model",
@@ -858,11 +885,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="predictors", 
                                     `title`="Predicted by", 
                                     `type`="text"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="measurementGuide",
                             title="How to Read Loadings and Weights",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="measurement",
@@ -870,6 +897,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             rows=0,
                             refs=list(
                                 "hwang_2004",
+                                "hwang_2017",
                                 "kettenring_1971",
                                 "tenenhaus_2005",
                                 "hair_2019"),
@@ -938,11 +966,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `type`="number", 
                                     `format`="zto,pvalue", 
                                     `visible`="(bootstrap)"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="reliabilityGuide",
                             title="How to Read Reliability and Convergent Validity",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="reliability",
@@ -1070,11 +1098,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="reading", 
                                     `title`="Reading", 
                                     `type`="text"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="htmtGuide",
                             title="How to Read Discriminant Validity",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="htmt",
@@ -1158,11 +1186,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="construct", 
                                     `title`="", 
                                     `type`="text"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="vifGuide",
                             title="How to Read the Collinearity of Formative Indicators",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="vif",
@@ -1217,11 +1245,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="assessment", 
                                     `title`="Assessment", 
                                     `type`="text"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="hocGuide",
                             title="How to Read Higher-Order Constructs",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="hocMeasurement",
@@ -1462,11 +1490,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="structuralSection",
                             title="Structural Model")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="pathsGuide",
                             title="How to Read the Path Coefficients",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="paths",
@@ -1586,11 +1614,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="r2adj", 
                                     `title`="Adjusted R\u00B2", 
                                     `type`="number"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="structuralGuide",
                             title="How to Read Effect Sizes, Collinearity and Effects",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="f2",
@@ -1761,11 +1789,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `type`="number", 
                                     `superTitle`="Total CI", 
                                     `visible`="(bootstrap)"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="mediationGuide",
                             title="How to Read the Mediation Analysis",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="mediation",
@@ -1826,11 +1854,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `name`="type", 
                                     `title`="Type of Mediation", 
                                     `type`="text"))))
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="moderationGuide",
                             title="How to Read a Moderation",
-                            visible="(showGuides)"))
+                            visible="(showExplanations && showGuides)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="simpleSlopes",
@@ -1933,11 +1961,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="fitSection",
                             title="Overall Model Fit")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="fitGuide",
                             title="How to Read the Overall Fit Test",
-                            visible="(showGuides && fitTest)"))
+                            visible="(showExplanations && showGuides && fitTest)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="fit",
@@ -2004,11 +2032,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="predictSection",
                             title="Out-of-Sample Prediction")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="predictGuide",
                             title="How to Read PLSpredict and CVPAT",
-                            visible="(showGuides && predictRun)"))
+                            visible="(showExplanations && showGuides && predictRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="predict",
@@ -2167,11 +2195,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="compareSection",
                             title="Model Comparison")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="compareGuide",
                             title="How to Read the Model Comparison",
-                            visible="(showGuides && compareRun)"))
+                            visible="(showExplanations && showGuides && compareRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="compare",
@@ -2269,11 +2297,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="ipmaSection",
                             title="Importance-Performance Map")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="ipmaGuide",
                             title="How to Read the Importance-Performance Map",
-                            visible="(showGuides && ipma)"))
+                            visible="(showExplanations && showGuides && ipma)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="ipmaTable",
@@ -2296,7 +2324,12 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "missing",
                                 "ipmaRange",
                                 "ipmaMin",
-                                "ipmaMax"),
+                                "ipmaMax",
+                                "bootstrap",
+                                "bootReps",
+                                "resampleMethod",
+                                "bootSeed",
+                                "ciLevel"),
                             columns=list(
                                 list(
                                     `name`="target", 
@@ -2365,11 +2398,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="ncaSection",
                             title="Necessary Condition Analysis")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="ncaGuide",
                             title="How to Read the Necessary Condition Analysis",
-                            visible="(showGuides && ncaRun)"))
+                            visible="(showExplanations && showGuides && ncaRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="ncaTable",
@@ -2572,11 +2605,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="mgaSection",
                             title="Multigroup Analysis")
-                        self$add(jmvcore::Html$new(
+                        self$add(jmvcore::Text$new(
                             options=options,
                             name="mgaGuide",
                             title="How to Read the Multigroup Analysis",
-                            visible="(showGuides && mgaRun)"))
+                            visible="(showExplanations && showGuides && mgaRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="mgaGroups",
@@ -2891,6 +2924,8 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                 "nodeLabelSize",
                                 "edgeWidth",
                                 "nonsigDashed",
+                                "sigColorOn",
+                                "sigColor",
                                 "edgeLabels",
                                 "edgeLabelSize",
                                 "edgeDigits",
@@ -3066,11 +3101,11 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                     "mgaPerm",
                     "mgaBoot",
                     "bootSeed")))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="interpretation",
                 title="Applied Interpretation"))
-            self$add(jmvcore::Html$new(
+            self$add(jmvcore::Text$new(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",
@@ -3089,7 +3124,7 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "PLSsemLab",
                 name = "plssem",
-                version = c(1,2,0),
+                version = c(1,3,0),
                 options = options,
                 results = plssemResults$new(options=options),
                 data = data,
@@ -3168,67 +3203,70 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param nodeLabelSize .
 #' @param edgeWidth .
 #' @param nonsigDashed .
+#' @param sigColorOn .
+#' @param sigColor .
 #' @param edgeLabels .
 #' @param edgeLabelSize .
 #' @param edgeDigits .
 #' @param omegaCfa .
 #' @param mardia .
 #' @param showKeySummary .
+#' @param showExplanations .
 #' @param showChoicesGuide .
 #' @param showGuides .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
-#'   \code{results$intro} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$keySummary} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$bootStatus} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$intro} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$keySummary} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$bootStatus} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$bootSummary} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$measurementSection$modelGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$choicesGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$measurementSection$modelGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$model} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$measurementSection$measurementGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$measurementSection$measurementGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$measurement} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$measurementSection$reliabilityGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$measurementSection$reliabilityGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$reliability} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$measurementSection$mardia} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$measurementSection$htmtGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$measurementSection$htmtGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$htmt} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$measurementSection$fornell} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$measurementSection$vifGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$measurementSection$vifGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$vif} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$measurementSection$hocGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$measurementSection$hocGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$measurementSection$hocMeasurement} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$measurementSection$hocReliability} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$measurementSection$hocHtmt} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$structuralSection$pathsGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$structuralSection$pathsGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$structuralSection$paths} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$structuralSection$r2} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$structuralSection$structuralGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$structuralSection$structuralGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$structuralSection$f2} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$structuralSection$vifStruct} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$structuralSection$effects} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$structuralSection$mediationGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$structuralSection$mediationGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$structuralSection$mediation} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$structuralSection$moderationGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$structuralSection$moderationGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$structuralSection$simpleSlopes} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$structuralSection$moderationPlots} \tab \tab \tab \tab \tab an array \cr
-#'   \code{results$fitSection$fitGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$fitSection$fitGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$fitSection$fit} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$predictSection$predictGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$predictSection$predictGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$predictSection$predict} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$predictSection$cvpat} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$compareSection$compareGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$compareSection$compareGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$compareSection$compare} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$compareSection$comparePaths} \tab \tab \tab \tab \tab a table \cr
-#'   \code{results$ipmaSection$ipmaGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$ipmaSection$ipmaGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$ipmaSection$ipmaTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ipmaSection$ipmaPlots} \tab \tab \tab \tab \tab an array \cr
-#'   \code{results$ncaSection$ncaGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$ncaSection$ncaGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$ncaSection$ncaTable} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ncaSection$ncaCombined} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ncaSection$ncaBottlenecks} \tab \tab \tab \tab \tab an array \cr
 #'   \code{results$ncaSection$ncaPlots} \tab \tab \tab \tab \tab an array \cr
-#'   \code{results$mgaSection$mgaGuide} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$mgaSection$mgaGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$mgaSection$mgaGroups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$mgaSection$micom} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$mgaSection$mgcfa} \tab \tab \tab \tab \tab a table \cr
@@ -3242,8 +3280,8 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$predictCacheStore} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$ncaCacheStore} \tab \tab \tab \tab \tab a html \cr
 #'   \code{results$mgaCacheStore} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$interpretation} \tab \tab \tab \tab \tab a html \cr
-#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a html \cr
+#'   \code{results$interpretation} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$reproducibility} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$reproducibilityCode} \tab \tab \tab \tab \tab a preformatted \cr
 #' }
 #'
@@ -3314,12 +3352,15 @@ plssem <- function(
     nodeLabelSize = 1,
     edgeWidth = "estimate",
     nonsigDashed = TRUE,
+    sigColorOn = FALSE,
+    sigColor = "#d95f02",
     edgeLabels = TRUE,
-    edgeLabelSize = 0.8,
-    edgeDigits = 2,
+    edgeLabelSize = 0.6,
+    edgeDigits = 3,
     omegaCfa = FALSE,
     mardia = FALSE,
     showKeySummary = TRUE,
+    showExplanations = TRUE,
     showChoicesGuide = TRUE,
     showGuides = FALSE,
     showRepro = TRUE) {
@@ -3392,12 +3433,15 @@ plssem <- function(
         nodeLabelSize = nodeLabelSize,
         edgeWidth = edgeWidth,
         nonsigDashed = nonsigDashed,
+        sigColorOn = sigColorOn,
+        sigColor = sigColor,
         edgeLabels = edgeLabels,
         edgeLabelSize = edgeLabelSize,
         edgeDigits = edgeDigits,
         omegaCfa = omegaCfa,
         mardia = mardia,
         showKeySummary = showKeySummary,
+        showExplanations = showExplanations,
         showChoicesGuide = showChoicesGuide,
         showGuides = showGuides,
         showRepro = showRepro)

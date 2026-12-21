@@ -78,28 +78,39 @@
 }
 
 # -----------------------------------------------------------------------------
-# .pl_html_escape() / .pl_html_block() / .pl_html_list()
+# .pl_md_escape() / .pl_md_strong() / .pl_md_block() / .pl_md_list() / .pl_md_join()
 #
-# Small HTML builders for the Html results.
-# ES: Constructores HTML pequeños para los resultados Html.
+# Markdown builders for the Text results (jamovi 28.3). The prose is plain
+# Markdown: no HTML and no inline styles, so jamovi's theme styles it.
+# Characters that Markdown would read as formatting are escaped.
+# ES: Constructores de Markdown para los resultados Text (jamovi 28.3). La
+# prosa es Markdown simple, sin HTML ni estilos en línea.
 # -----------------------------------------------------------------------------
-.pl_html_escape <- function(x) {
-    x <- gsub("&", "&amp;", x, fixed = TRUE)
+.pl_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
     x <- gsub("<", "&lt;", x, fixed = TRUE)
-    gsub(">", "&gt;", x, fixed = TRUE)
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-.pl_html_block <- function(paragraphs, title = NULL) {
-    body <- paste0("<p>", .pl_html_escape(paragraphs), "</p>", collapse = "")
-    if (!is.null(title))
-        body <- paste0("<h3>", .pl_html_escape(title), "</h3>", body)
-    paste0("<div>", body, "</div>")
+.pl_md_strong <- function(x) paste0("**", .pl_md_escape(x), "**")
+
+# Paragraphs, with an optional bold title line first.
+.pl_md_block <- function(paragraphs, title = NULL) {
+    body <- paste0(.pl_md_escape(paragraphs), collapse = "\n\n")
+    if (!is.null(title)) body <- paste0(.pl_md_strong(title), "\n\n", body)
+    body
 }
 
-.pl_html_list <- function(items, ordered = FALSE) {
-    tag <- if (ordered) "ol" else "ul"
-    paste0("<", tag, ">", paste0("<li>", .pl_html_escape(items), "</li>", collapse = ""), "</", tag, ">")
+.pl_md_list <- function(items, ordered = FALSE) {
+    items <- .pl_md_escape(items)
+    paste0(if (ordered) paste0(seq_along(items), ". ") else "- ", items, collapse = "\n")
 }
+
+# Blocks of Markdown joined by a blank line; empty ones are left out.
+.pl_md_join <- function(...) paste(Filter(nzchar, c(...)), collapse = "\n\n")
 
 # -----------------------------------------------------------------------------
 # .pl_capture()
@@ -202,15 +213,46 @@
 # Output: the jmvcore::Notice, inserted just before `before` (appended when
 #   `before` is not in the group).
 #
-# A part of the report that does not apply to the model keeps its table or
-# plot in place and says why with a native jamovi notice, instead of being
-# hidden, so the layout does not jump while the model is built (jamovi's
-# review of EGAnetLab, November 2026). Group$insert() is used only inside
+# A part of the report that does not apply to the model is hidden from
+# .init() on, and a native jamovi notice in its place says why (jamovi's review
+# of ItemSemanticLab, December 2026); one that fails with the data keeps its
+# table and the reason. Group$insert() is used only inside
 # the list: at its end it would duplicate items, so there add() is used.
-# ES: Una parte del informe que no aplica al modelo mantiene su tabla o
-# gráfico en su sitio y explica por qué con un aviso nativo de jamovi, en
-# vez de ocultarse, para que el diseño no salte mientras se arma el modelo.
+# ES: Una parte del informe que no aplica al modelo se oculta desde .init() y
+# un aviso nativo de jamovi en su lugar dice por qué; una que falla con los
+# datos conserva su tabla y el motivo.
 # -----------------------------------------------------------------------------
+# Why a section cannot apply to the model as it is defined, known before any
+# data is read: it depends only on the options and the boxes (an interaction,
+# higher-order constructs, PLSc, another weighting approach). Same order as the
+# checks made while running (.pl_ipma_reason() and its siblings); NULL when
+# the section can apply. Whether the estimates are admissible is a failure of
+# the data, not of the definition, and is not decided here.
+# ES: Por qué una sección no puede aplicar al modelo tal como está definido,
+# conocido antes de leer los datos: depende solo de las opciones y de las
+# cajas. Mismo orden que las comprobaciones al ejecutar; NULL si puede aplicar.
+.pl_static_reason <- function(section, options, nonlinear, has_hoc) {
+    # the multigroup analysis accepts interactions and has its own checks for
+    # the data; only higher-order constructs rule it out
+    # ES: el multigrupo admite interacciones; solo lo descarta el orden superior
+    if (section == "mga") return(if (isTRUE(has_hoc)) "mga_hoc")
+    if (section %in% c("ipma", "nca")) {
+        if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
+        if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))
+    }
+    if (isTRUE(nonlinear)) return(paste0(section, "_nonlinear"))
+    if (isTRUE(has_hoc)) return(paste0(section, "_hoc"))
+    NULL
+}
+
+# Every result but the introduction and the internal caches: what stays hidden
+# until the model is complete.
+# ES: Todo resultado salvo la introducción y las cachés internas: lo que queda
+# oculto hasta que el modelo esté completo.
+.PL_REPORT <- c("keySummary", "bootStatus", "bootSummary", "choicesGuide", "measurementSection", "structuralSection",
+                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection", "mgaSection",
+                "plotsSection", "interpretation", "reproducibility", "reproducibilityCode")
+
 .pl_notice_before <- function(group, options, before, content, type = jmvcore::NoticeType$INFO) {
     names_now <- vapply(group$items, function(item) item$name, character(1))
     name <- paste0(before, "Notice")

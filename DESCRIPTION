@@ -1,6 +1,6 @@
 Package: PLSsemLab
 Title: Partial Least Squares Structural Equation Modeling Lab for jamovi
-Version: 1.2.0
+Version: 1.3.0
 Authors@R: person("Arquímedes De León", "Chacón Chacón", email = "arquimedeschacon@gmail.com", role = c("aut", "cre"), comment = c(affiliation = "Universidad Católica Andrés Bello (UCAB), Caracas, Venezuela"))
 Description: A jamovi module for partial least squares
     structural equation modeling (PLS-SEM) with the cSEM package. Models are
@@ -11,7 +11,7 @@ License: GPL (>= 3)
 Depends:
     R (>= 4.3.0)
 Imports:
-    jmvcore,
+    jmvcore (>= 28.3),
     R6,
     cSEM (>= 0.7.1),
     lavaan,

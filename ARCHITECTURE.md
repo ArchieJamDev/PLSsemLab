@@ -183,8 +183,6 @@ PLSsemLab/
 
 ├── jamovi/
 
-│   └── assets/
-
 ├── inst/
 
 │   └── assets/
@@ -234,8 +232,8 @@ DEVELOPER_GUIDE.md §13.
 
 ### jamovi/
 
-Defines analysis options and user interfaces. Also holds `jamovi/assets/`,
-the module's own icon.
+Defines analysis options and user interfaces. The menu icon is in
+`jamovi/icons/`, declared under `menuIcons:` in `0000.yaml`.
 
 ### inst/
 

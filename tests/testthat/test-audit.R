@@ -204,3 +204,169 @@ test_that("every reference the module cites is in docs/Bibliography.md", {
     expect_true(all(vapply(doi, function(d) grepl(d, bib, fixed = TRUE), TRUE)),
                 info = paste(names(doi)[!vapply(doi, function(d) grepl(d, bib, fixed = TRUE), TRUE)], collapse = ", "))
 })
+
+# -----------------------------------------------------------------------------
+# 1.3.0: the findings of jamovi's reviews of AssumptionsLab, EGAnetLab,
+# MokkenLab, FiabilityLab and ItemSemanticLab that applied here, one test each.
+# ES: 1.3.0: los hallazgos de las revisiones de jamovi a los módulos hermanos
+# que aplicaban aquí, una prueba por hallazgo.
+# -----------------------------------------------------------------------------
+
+repoFile <- function(...) testthat::test_path("..", "..", ...)
+rSources <- function() {
+    files <- setdiff(list.files(repoFile("R"), pattern = "\\.R$", full.names = TRUE),
+                     c(repoFile("R", "plssem.h.R"), repoFile("R", "00jmv.R")))
+    unlist(lapply(files, readLines, encoding = "UTF-8", warn = FALSE))
+}
+# Every result declared in plssem.r.yaml, nested ones included.
+# ES: Cada resultado declarado en plssem.r.yaml, también los anidados.
+flatResults <- function(items) {
+    out <- list()
+    for (it in items) out <- c(out, list(it), if (is.list(it$items)) flatResults(it$items))
+    out
+}
+# Name of every visible element that is not a notice. jamovi hides a Group that
+# was switched off, but its `visible` field in R only looks at its children.
+# ES: Nombre de cada elemento visible que no es un aviso. jamovi oculta un Group
+# apagado, pero su campo `visible` en R solo mira a sus hijos.
+off <- function(it) identical(it$.__enclos_env__$private$.visibleExpr, "FALSE")
+shown <- function(group) {
+    out <- character(0)
+    for (it in group$items) {
+        if (!isTRUE(it$visible) || off(it) || inherits(it, "Notice")) next
+        out <- c(out, it$name, if (inherits(it, "Group")) shown(it))
+    }
+    out
+}
+
+test_that("before the model is complete only the introduction shows (EGAnetLab, ItemSemanticLab 1.7.0)", {
+    one <- list(reflective = list(block("COMP", paste0("comp_", 1:3))), formative = list(), structural = list())
+    two <- list(reflective = list(block("COMP", paste0("comp_", 1:3)), block("LIKE", paste0("like_", 1:3))),
+                formative = list(), structural = list())
+    for (m in list(one, two)) {
+        a <- runPlssem(corpRepData(), m, bootstrap = TRUE, ipma = TRUE, pathDiagram = TRUE, showGuides = TRUE, showRepro = TRUE)
+        expect_equal(setdiff(shown(a$results), "scoresOut"), "intro")
+    }
+})
+
+test_that("visibility is only ever switched off from R, so nobody sees a guide they did not ask for (AssumptionsLab 1.8.1)", {
+    code <- grep("^\\s*#", rSources(), value = TRUE, invert = TRUE)
+    on <- grep("setVisible\\((TRUE|has_|any\\()", code, value = TRUE)
+    expect_length(on, 0)
+    a <- runPlssem(corpRepData(), extendedModel())
+    expect_false(any(grepl("Guide$", setdiff(shown(a$results), "choicesGuide"))))
+    b <- runPlssem(corpRepData(), extendedModel(), showGuides = TRUE)
+    expect_true(all(c("reliabilityGuide", "htmtGuide", "vifGuide", "mediationGuide") %in% shown(b$results)))
+    c <- runPlssem(corpRepData(), extendedModel(), showGuides = TRUE, showExplanations = FALSE)
+    expect_false(any(grepl("Guide$", shown(c$results))))
+})
+
+test_that("a section that lacks a choice, or a table the settings rule out, is hidden with its reason (ItemSemanticLab 1.7.0)", {
+    d <- corpRepData()
+    d$servicetype <- factor(d$servicetype)
+    a <- runPlssem(d, simpleModel(), missing = "mean", mgaRun = TRUE, mgcfa = TRUE, compareRun = TRUE)
+    s <- shown(a$results)
+    expect_false(any(c("mgaGroups", "micom", "mgcfa", "mga", "compare", "comparePaths") %in% s))
+    # the headings stay, over the notice
+    # ES: los títulos quedan, sobre el aviso
+    expect_true(all(c("mgaSection", "compareSection") %in% s))
+    expect_match(notApplyNotice(a, "mgaSection", "mgaGuide"), "Grouping Variable")
+    expect_match(notApplyNotice(a, "compareSection", "compareGuide"), "two different models")
+    b <- runPlssem(d, simpleModel(), missing = "mean", weightApproach = "maxvar", groupVar = "servicetype",
+                   mgaRun = TRUE, mgcfa = TRUE)
+    s <- shown(b$results)
+    expect_false(any(c("micom", "mga") %in% s))
+    expect_true(all(c("mgaGroups", "mgcfa") %in% s))
+    expect_match(notApplyNotice(b, "mgaSection", "micom"), "MAXVAR")
+})
+
+test_that("every table and plot is cleared by all it depends on (ItemSemanticLab 1.3.0, AssumptionsLab 1.8.1)", {
+    skip_if_not_installed("yaml")
+    model <- c("reflective", "formative", "reflectiveHoc", "formativeHoc", "hocApproach", "structural",
+               "estimator", "innerScheme", "weightApproach", "indicatorScale", "missing")
+    flat <- flatResults(yaml::read_yaml(repoFile("jamovi", "plssem.r.yaml"))$items)
+    names(flat) <- vapply(flat, `[[`, "", "name")
+    cw <- function(it) unlist(if (is.null(it$template)) it$clearWith else it$template$clearWith)
+    # Mardia's measures use the data only, not the estimation settings
+    # ES: las medidas de Mardia usan solo los datos
+    for (it in Filter(function(x) x$type %in% c("Table", "Image", "Array") && x$name != "mardia", flat))
+        expect_true(all(model %in% cw(it)), info = it$name)
+    # the reading of the IPMA says whether the total effect is significant
+    # ES: la lectura del IPMA dice si el efecto total es significativo
+    expect_true(all(c("bootstrap", "bootReps", "resampleMethod", "bootSeed", "ciLevel") %in% cw(flat$ipmaTable)))
+})
+
+test_that("bottleneck tables hold numbers; NN and NA are marks of empty cells (AssumptionsLab 1.7.1, EGAnetLab 1.0.1)", {
+    a <- runPlssem(corpRepData(), simpleModel(), ncaRun = TRUE, ncaPerm = 99, ncaBottleneck = TRUE)
+    t <- a$results$ncaSection$ncaBottlenecks$items[[2]]
+    expect_equal(t$getColumn("c1")$type, "number")
+    cells <- lapply(seq_len(t$rowCount), function(i) t$getCell(rowNo = i, col = "c1"))
+    marked <- vapply(cells, function(x) length(x$symbols) > 0, TRUE)
+    expect_true(any(marked) && any(!marked))
+    for (x in cells[marked]) { expect_equal(x$value, ""); expect_true(x$symbols %in% c("NN", "NA")) }
+    for (x in cells[!marked]) expect_true(is.numeric(x$value) && is.finite(x$value))
+})
+
+test_that("no text for the user names an R function or argument (MokkenLab 1.0.4)", {
+    po <- readLines(repoFile("jamovi", "i18n", "es.po"), encoding = "UTF-8", warn = FALSE)
+    texts <- c(grep("^msg(id|str) ", po, value = TRUE), grep("\\.\\(\"", readLines(repoFile("R", "texts.R"), encoding = "UTF-8"), value = TRUE))
+    expect_length(grep("[A-Za-z0-9_.]+\\(\\)|calculate[A-Z0-9]|\\.PLS_modes|\\.disattenuate", texts, value = TRUE), 0)
+})
+
+test_that("no translatable text carries HTML and no package of Imports is checked at run time (AssumptionsLab 1.8.1)", {
+    src <- rSources()
+    literals <- unlist(regmatches(src, gregexpr("\\.\\(\"([^\"\\\\]|\\\\.)*\"\\)", src)))
+    expect_gt(length(literals), 500)
+    expect_length(grep("<[a-zA-Z/][^>]*>", literals, value = TRUE), 0)
+    checks <- grep("requireNamespace\\(", src, value = TRUE)
+    expect_true(all(grepl("jmvcore", checks)), info = paste(checks, collapse = "\n"))
+})
+
+test_that("the compiled catalogue is the one of es.po, with nothing untranslated (AssumptionsLab 1.7.0)", {
+    skip_if_not_installed("jsonlite")
+    js <- jsonlite::fromJSON(repoFile("inst", "i18n", "es.json"), simplifyVector = FALSE)$locale_data$messages
+    js <- js[names(js) != ""]
+    po <- readLines(repoFile("jamovi", "i18n", "es.po"), encoding = "UTF-8", warn = FALSE)
+    text <- function(key) {
+        x <- grep(paste0("^", key, " "), po, value = TRUE)
+        vapply(sub(paste0("^", key, " "), "", x), function(s) jsonlite::fromJSON(paste0("[", s, "]"), simplifyVector = FALSE)[[1]], "", USE.NAMES = FALSE)
+    }
+    id <- text("msgid"); str <- text("msgstr")
+    keep <- nzchar(id)
+    expect_true(all(nzchar(str[keep])))
+    expect_setequal(names(js), id[keep])
+    expect_equal(unname(vapply(js[id[keep]], function(x) x[[1]], "")), str[keep])
+})
+
+test_that("citation() gives the installed version (EGAnetLab 1.0.8, AssumptionsLab 1.8.1)", {
+    v <- as.character(utils::packageVersion("PLSsemLab"))
+    cit <- utils::citation("PLSsemLab")
+    expect_match(cit$note, v, fixed = TRUE)
+    expect_match(format(cit, style = "text"), "10.5281/zenodo.24259622", fixed = TRUE)
+    expect_match(cit$textVersion, v, fixed = TRUE)
+})
+
+test_that("every reference declared is attached to a result (AssumptionsLab 1.8.0)", {
+    skip_if_not_installed("yaml")
+    keys <- names(yaml::read_yaml(repoFile("jamovi", "00refs.yaml"))$refs)
+    flat <- flatResults(yaml::read_yaml(repoFile("jamovi", "plssem.r.yaml"))$items)
+    used <- unique(unlist(lapply(flat, function(x) c(x$refs, x$template$refs))))
+    expect_equal(sort(setdiff(keys, used)), character(0))
+    expect_equal(sort(setdiff(used, keys)), character(0))
+})
+
+test_that("the menu icon has one source and clean strokes of 2 to 4 (MokkenLab 1.0.5)", {
+    expect_false(file.exists(repoFile("docs", "logo", "analysis-plssemlab.svg")))
+    svg <- paste(readLines(repoFile("jamovi", "icons", "plssemlab.svg"), warn = FALSE), collapse = "\n")
+    expect_false(grepl("metadata|c2pa|inkscape|sodipodi", svg))
+    w <- as.numeric(regmatches(svg, gregexpr("(?<=stroke-width=\")[0-9.]+", svg, perl = TRUE))[[1]])
+    expect_true(all(w >= 2 & w <= 4))
+})
+
+test_that("no method of the analysis is very long (EGAnetLab and MokkenLab audits)", {
+    src <- readLines(repoFile("R", "plssem.b.R"), encoding = "UTF-8", warn = FALSE)
+    starts <- grep("^        \\.[A-Za-z]+ = function", src)
+    len <- diff(c(starts, length(src)))
+    names(len) <- sub("^\\s+(\\.[A-Za-z]+) = function.*", "\\1", src[starts])
+    expect_true(all(len <= 200), info = paste(names(len)[len > 200], collapse = ", "))
+})

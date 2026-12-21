@@ -1,3 +1,150 @@
+# PLSsemLab 1.3.0
+
+Clearer interpretation, a more readable path diagram and no empty tables or
+plots. The estimates do not change. It needs jamovi 28.14 or later.
+
+## Packaging
+
+Following the lessons of the jamovi reviews of the sibling modules.
+
+* **One icon route.** The menu icon is declared only under `menuIcons:` in
+  `jamovi/0000.yaml` (`jamovi/icons/plssemlab.svg`). The `icon:` key and
+  `jamovi/assets/plssemlab-icon.png` are removed, so the PNG no longer
+  travels in the module.
+* **`tools/add_menu_icons.R`** adds the menu icon to a `.jmo` built with
+  `jmvtools`, whose compiler does not yet copy `icons/`. Run it from the
+  repository root after building.
+* **Minimum jamovi version 28.14.0** (`minApp`, was 1.0.8). The icon shows
+  in the menu of jamovi 28.21 or later; earlier versions show a generic one.
+* Version 1.3.0 in `DESCRIPTION`, `jamovi/0000.yaml` and `jamovi/plssem.a.yaml`.
+
+## Text results
+
+* **Prose in native `Text` elements** (jamovi 28.3). The introduction, the
+  key findings, the *About Your Choices* and *How to read* guides, the
+  bootstrap status, the interpretation and the reproducibility note were
+  `Html` blocks with tags; they are `Text` elements with plain Markdown now
+  (bold headings, lists, paragraphs), styled by jamovi's theme. The five state
+  caches keep `Html` because they hold data, not prose. `jmvcore (>= 28.3)` in
+  `DESCRIPTION`; `minApp` was already 28.14.0.
+
+## Interpretation
+
+* **Can the paths be interpreted?** *Key Findings* opens with the answer: not
+  yet (inadmissible solution, reversed items, no discriminant validity on the
+  lenient threshold, or composite reliability below 0.60), with caution (the
+  criteria not fully met are named) or yes.
+* **Uncertainties by name.** They used to be one generic sentence. Now they list
+  the paths that another seed could change (0 within two Monte Carlo standard
+  errors of an interval limit), the non-significant paths with the size of path
+  the sample can detect (inverse square root method; Kock & Hadaya, 2018), the
+  HTMT pairs between 0.85 and 0.90, the NCA verdicts that depend on the ceiling
+  line, too few resamples and small samples for the cross-validation.
+* **More warnings.** Low composite reliability, AVE below 0.50, VIF of 5 or more,
+  an unstable bootstrap, no compositional invariance and Q²predict of 0 or
+  below, next to the three that already existed.
+* **Bootstrap Resamples** says which share of the resamples was admissible, and
+  that Hair et al. (2021) recommend 10000 for reported results. The default stays
+  at 2000. The report used to give 2000 as enough for a final report.
+* **NCA verdict.** The interpretation says whether the verdicts hold with the
+  other ceiling line, and when CE-FDH or CR-FDH suits the scores better.
+* **Common misreading.** Every section of the *Applied Interpretation* ends with
+  its most frequent misreading. The Explanations option hides them.
+* **Thresholds use the value shown.** An AVE of 0.4996, shown as 0.500, was
+  called "below 0.50". Loadings, reliability, AVE, HTMT, VIF, f² and R² are
+  now compared at three decimals. The numbers in the tables do not change.
+* With the jackknife, *Key Findings* no longer calls its intervals bootstrap ones.
+
+## Path diagram
+
+* **Color of significant paths.** *Significant paths in color* (off by default,
+  needs the bootstrap) draws every arrow marked with * in the color chosen with
+  the picker: structural paths, moderations, weights and the links between a
+  higher-order construct and its dimensions. First-order loadings are not
+  tested and keep the theme's ink; non-significant arrows stay dashed. Off, the
+  diagram follows jamovi's theme as before.
+* **Line width follows the coefficient.** All arrows share one scale, from 0 to
+  1 in absolute value. With more than 20 arrows, qgraph's default drew the lower
+  three quarters of the coefficients at one width, so 0.87 looked much thinner
+  than 0.92.
+* **Rows of indicators clear the paths.** A row moves away from its construct
+  until no path crosses its boxes or its coefficients.
+* **Three decimals by default** (was two) in the coefficients and the R² of the
+  diagram, whose *Decimals* option now covers both, and in the HTMT plot. The
+  coefficients are smaller by default (0.6, was 0.8), and the moderation
+  coefficient is drawn at the same size as the others.
+* **More room between the indicators and their construct.** The visible part of
+  a measurement arrow keeps at least 100 px in the left-to-right diagram, also
+  in wide models (the image can reach 1500 px), and the rows of indicators
+  above or below a construct stand farther from it, so arrows and coefficients
+  can be read.
+
+## Tables and explanations
+
+* **Multigroup analysis with higher-order constructs.** Its tables, which could
+  only say *Not computable*, are hidden and a notice says why, as in IPMA, NCA,
+  prediction and overall fit.
+* **Explanations option** (on by default, as in AssumptionsLab). Off, it
+  hides the introduction, *About Your Choices* and every *How to read* block,
+  for a compact report. The interpretation of the user's own results stays.
+* **Numbers stay numbers.** The jackknife row of the bootstrap table (seed,
+  block size), the Direct column of the mediation table (a chain with no
+  direct path) and the competing columns of the model comparison (a path left
+  out, SRMR that cSEM cannot compute) used to hold a dash typed into a numeric
+  column. They are empty cells now, and a footnote says why. The dash stays only
+  in text columns (the NCA significance and the preferred model).
+* **Visibility in the results definition.** The explanation blocks follow
+  their options in `plssem.r.yaml`. Sections that do not apply to the model
+  stay hidden; a section that fails keeps its table and its reason (the rule of
+  ItemSemanticLab 1.7.0). The introduction does not depend on Explanations: while
+  the model is incomplete it always says what is missing, and Explanations only
+  adds the welcome text.
+* **No empty tables or plots.** With an interaction, higher-order constructs,
+  PLSc or another weighting approach, the IPMA, the NCA, PLSpredict with CVPAT
+  and the overall fit test cannot apply to the model as it is defined. They
+  used to show rows of "Not computable" and, for the IPMA and the NCA, frames
+  for maps and curves that never received data. They are now hidden and a
+  notice says why and what to change. A failure of the data still keeps its
+  table with the reason, and a plot without its data is hidden (moderation,
+  IPMA, NCA), the rule of ItemSemanticLab 1.7.0.
+* **Eight option titles were left in English.** "Key findings", "About your
+  choices", "Bottleneck tables", "Ceiling plots", "Confidence level",
+  "Construct scores", "Fornell-Larcker criterion" and "Importance-performance
+  map (IPMA)" had an entry in `es.po` only with capital letters (the result
+  titles), and jamovi translates with the exact string. Each now has its own
+  entry, and a test checks that every title and label has one.
+* **One Spanish acronym for the MGCFA.** The option title said MGCFA and the
+  guide AFCMG; the Spanish texts say AFCMG everywhere.
+* **Shorter option title.** "Measurement invariance of the reflective
+  constructs (MGCFA)" is now "Measurement invariance (MGCFA)"; the table keeps
+  the full name.
+
+## Findings of jamovi's reviews of the sibling modules
+
+Every finding of the reviews of AssumptionsLab, EGAnetLab, MokkenLab,
+FiabilityLab and ItemSemanticLab was checked here. The ones that still applied,
+each with a regression test in `test-audit.R` (the help panel is left for when
+it exists):
+
+* **Only the introduction shows until the model is complete.** The empty tables
+  of the report no longer appear next to it.
+* **Nothing nobody asked for.** Visibility was switched on from R in some
+  sections, which replaces the condition of `plssem.r.yaml` and could show a
+  guide or a plot whose box is off. R only hides now.
+* **More sections that cannot apply are hidden, with a notice**: the multigroup
+  analysis without a grouping variable, MICOM with PLSc, ordinal indicators or
+  MAXVAR, the MGCFA without a reflective construct of two or more indicators,
+  the model comparison without a path left out, and the loadings and HTMT plots
+  when the model has none to draw.
+* **Bottleneck tables are numeric.** NN and NA are marks of empty cells, not
+  text in a number column, so the column follows jamovi's decimals.
+* **IPMA table cleared by the bootstrap settings**, on which its reading
+  depends: an old reading could stay after changing them.
+* **No R function names in the notes and notices** (six texts reworded).
+* **`citation()` reads the version from `DESCRIPTION`** (it said 1.2.0).
+* One declared reference was attached to no result, the compiled Spanish
+  catalogue was behind `es.po`, and the menu icon had a second draft in `docs/`.
+
 # PLSsemLab 1.2.0
 
 * Fixed: with mean replacement, out-of-sample prediction (PLSpredict and

@@ -159,3 +159,108 @@ test_that("the SEM diagram renders with semPlot", {
     expect_true(ok)
     expect_gt(file.size(f), 5000)
 })
+
+test_that("significant paths take the chosen color only when the option is on", {
+    fun <- get(".pl_sig_color", envir = asNamespace("PLSsemLab"))
+    expect_null(fun(list(sigColorOn = FALSE, sigColor = "#d95f02")))
+    expect_null(fun(list(sigColorOn = TRUE, sigColor = "orange")))
+    expect_identical(fun(list(sigColorOn = TRUE, sigColor = "#1F77B4")), "#1F77B4")
+    o <- get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()
+    expect_false(o$sigColorOn)
+    expect_identical(o$sigColor, "#d95f02")
+})
+
+test_that("the SEM diagram renders with colored significant paths", {
+    skip_if_not_installed("semPlot", minimum_version = "1.0")
+    a <- runPlssem(corpRepData(), extendedModel(), bootstrap = TRUE, bootReps = 100,
+                   sigColorOn = TRUE, sigColor = "#1f77b4")
+    theme <- list(color = c("#333333", "#6B9DE8"), fill = c("#FFFFFF", "#E6E6E6"))
+    f <- tempfile(fileext = ".png")
+    grDevices::png(f, 900, 600)
+    ok <- get(".pl_plot_sem", envir = asNamespace("PLSsemLab"))(a$results$plotsSection$pathDiagram$state, a$options, theme)
+    grDevices::dev.off()
+    expect_true(ok)
+    expect_gt(file.size(f), 5000)
+})
+
+# The visible part of the arrow between an indicator column and its construct
+# is wide enough for the coefficient (about 50 px) and the arrow around it.
+# ES: El tramo visible entre la columna de indicadores y su constructo deja
+# sitio para el coeficiente (unos 50 px) y la flecha a sus lados.
+test_that("the diagram leaves room between the indicators and their construct", {
+    for (m in list(simpleModel(), extendedModel())) {
+        a <- runPlssem(corpRepData(), m)
+        img <- a$results$plotsSection$pathDiagram
+        g <- PLSsemLab:::.pl_sem_geometry(img$state, a$options, img$width, img$height)
+        expect_gte(g$gap_px, 100)
+        expect_equal(g$meas_cex, 0.9)
+    }
+})
+
+# Every arrow with * takes the color: the links of a higher-order construct
+# with its dimensions too (they are not structural paths).
+# ES: Toda flecha con * toma el color, también los vínculos de un constructo de
+# orden superior con sus dimensiones.
+test_that("significant higher-order links are colored and the diagram shows three decimals", {
+    skip_if_not_installed("semPlot", minimum_version = "1.0")
+    draw <- function(kind_sig) {
+        st <- list(vars = data.frame(name = c("A", "B"), manifest = FALSE, exogenous = c(TRUE, FALSE)),
+                   pars = data.frame(lhs = "A", rhs = "B", est = 0.9, kind = "hoc", sig = kind_sig),
+                   mods = NULL, caption = "", x = c(0, 4), y = c(0, 0), x_tb = c(0, 4), y_tb = c(0, 0))
+        f <- tempfile(fileext = ".png")
+        grDevices::png(f, 600, 400)
+        on.exit(grDevices::dev.off())
+        cols <- NULL
+        testthat::with_mocked_bindings(
+            PLSsemLab:::.pl_plot_sem(st, list(sigColorOn = TRUE, sigColor = "#1f77b4"),
+                                     list(color = "#333333", fill = c("#FFFFFF", "#E6E6E6")), 600, 400),
+            semPaths = function(..., edge.color) { cols <<- edge.color; graphics::plot.new(); list() },
+            .package = "semPlot")
+        cols
+    }
+    expect_identical(draw(TRUE), "#1f77b4")
+    expect_identical(draw(FALSE), "#333333")
+    o <- get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()
+    expect_equal(o$edgeDigits, 3)
+    dg <- runPlssem(corpRepData(), simpleModel())$results$plotsSection$pathDiagram$state
+    expect_match(grep("^CUSL\n", dg$vars$name, value = TRUE), "R\u00b2 = 0\\.[0-9]{3}$")
+})
+
+# With more than 20 arrows the widths still grow with the coefficient.
+# ES: Con más de 20 flechas el grosor sigue creciendo con el coeficiente.
+test_that("the width of every arrow is proportional to its coefficient", {
+    skip_if_not_installed("semPlot", minimum_version = "1.0")
+    a <- runPlssem(corpRepData(), extendedModel())
+    st <- a$results$plotsSection$pathDiagram$state
+    expect_gt(nrow(st$pars), 20)
+    g <- NULL
+    draw <- semPlot::semPaths
+    f <- tempfile(fileext = ".png")
+    grDevices::png(f, 900, 600)
+    testthat::with_mocked_bindings(
+        PLSsemLab:::.pl_plot_sem(st, a$options, list(color = "#333333", fill = c("#FFFFFF", "#E6E6E6"))),
+        semPaths = function(...) g <<- draw(...), .package = "semPlot")
+    grDevices::dev.off()
+    w <- g$graphAttributes$Edges$width
+    est <- abs(g$Edgelist$weight)
+    expect_equal(unname(w), 1 + (PLSsemLab:::.PL_EDGE_MAX - 1) * unname(est) / max(1, est), tolerance = 1e-6)
+    expect_equal(sort(unname(est)), sort(unname(abs(st$pars$est))), tolerance = 1e-6)
+})
+
+# In the bank model Comp -> Loy passes under Qual: Qual's row goes below it.
+# ES: En el modelo del banco Comp -> Loy pasa bajo Qual: su fila baja más.
+test_that("a row of indicators moves away from a path that crosses its coefficients", {
+    x <- c(A = 0, Q = 8, L = 16, q1 = 7.3, q2 = 8.7)
+    y <- c(A = -3, Q = 1, L = 3, q1 = -1.1, q2 = -1.1)
+    nodes <- data.frame(label = c("A", "Q", "L"))
+    node <- c(A = "A", Q = "Q", L = "L")
+    none <- list(top = character(0))
+    sides <- list(A = none, Q = list(top = c("q1", "q2")), L = none)
+    simple <- data.frame(from = c("A", "A", "Q"), to = c("L", "Q", "L"))
+    out <- PLSsemLab:::.pl_sem_push_rows(x, y, node, nodes, sides, simple, 1.4)
+    line <- function(at) -3 + 6 * at / 16
+    expect_true(all(out[c("q1", "q2")] + 0.9 < line(x[c("q1", "q2")])))
+    expect_equal(out[c("A", "Q", "L")], y[c("A", "Q", "L")])
+    # nothing in the way: the row stays / sin estorbos la fila se queda
+    expect_equal(PLSsemLab:::.pl_sem_push_rows(x, y, node, nodes, sides, simple[3, ], 1.4), y)
+})

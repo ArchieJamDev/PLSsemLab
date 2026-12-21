@@ -109,3 +109,25 @@ test_that("simple effects and floodlight equal doNonlinearEffectsAnalysis()", {
     expect_equal(dg$mods$est, pp$estimate[pp$from == term], tolerance = 1e-12)
     expect_match(dg$caption, "moderation")
 })
+
+# A section that the model's own definition rules out is hidden and a notice
+# says why; the plots of the interaction, which do apply, stay.
+# ES: Una sección que la propia definición del modelo descarta se oculta y un
+# aviso dice por qué; los gráficos de la interacción, que sí aplican, quedan.
+test_that("with an interaction, IPMA, overall fit and prediction are hidden and explained", {
+    a <- runPlssem(satData(), interactionModel(), ipma = TRUE, fitTest = TRUE, predictRun = TRUE)
+    expect_false(a$results$ipmaSection$ipmaTable$visible)
+    expect_false(a$results$ipmaSection$ipmaPlots$visible)
+    expect_false(a$results$fitSection$fit$visible)
+    expect_false(a$results$predictSection$predict$visible)
+    expect_false(a$results$predictSection$cvpat$visible)
+    notice <- function(sec) {
+        items <- a$results[[sec]]$items
+        hit <- Filter(function(i) grepl("Notice", i$name), items)
+        if (length(hit)) hit[[1]]$content else ""
+    }
+    expect_match(notice("ipmaSection"), "total effects are not constant")
+    expect_match(notice("fitSection"), "interaction term")
+    expect_match(notice("predictSection"), "only from linear models")
+    expect_true(a$results$structuralSection$moderationPlots$visible)
+})

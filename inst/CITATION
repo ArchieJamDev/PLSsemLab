@@ -1,10 +1,19 @@
+# R provides `meta` (the parsed DESCRIPTION) when it reads this file, so the
+# version always matches the installed package. The DOI is Zenodo's concept DOI:
+# it covers all versions and resolves to the latest one.
+# ES: R entrega `meta` (el DESCRIPTION) al leer este archivo: la versión citada
+# es siempre la instalada. El DOI de Zenodo cubre todas las versiones.
+version <- if (!is.null(meta$Version)) meta$Version else "unknown"
+
 bibentry(
     bibtype = "Manual",
     title = "PLSsemLab: A jamovi Module for Partial Least Squares Structural Equation Modeling",
     author = person("Arquímedes De León", "Chacón Chacón"),
     year = "2026",
-    note = "Version 1.2.0 [jamovi module]",
+    note = paste0("Version ", version, " [jamovi module]"),
     doi = "10.5281/zenodo.24259622",
     url = "https://github.com/ArchieJamDev/PLSsemLab",
-    textVersion = "Chacón Chacón, A. D. L. (2026). PLSsemLab: A jamovi module for partial least squares structural equation modeling (Version 1.2.0) [jamovi module]. https://doi.org/10.5281/zenodo.24259622"
+    textVersion = paste0("Chacón Chacón, A. D. L. (2026). PLSsemLab: A jamovi module for partial least squares ",
+                         "structural equation modeling (Version ", version,
+                         ") [jamovi module]. https://doi.org/10.5281/zenodo.24259622")
 )

@@ -30,12 +30,14 @@ jrs: '1.1'
 items:
   - name: intro
     title: PLS-SEM
-    type: Html
+    type: Text
 
   - name: keySummary
     title: Key Findings
-    type: Html
+    type: Text
     visible: (showKeySummary)
+    refs:
+      - kock_2018
 
   # Progress while resampling; hidden once the bootstrap is done, when the
   # record is in bootSummary (the elapsed time is a footnote there).
@@ -43,7 +45,7 @@ items:
   # está en bootSummary (el tiempo transcurrido es una nota de esa tabla).
   - name: bootStatus
     title: Bootstrap
-    type: Html
+    type: Text
     visible: (bootstrap)
 
   # The same record as numbers (jamovi's audit of EGAnetLab: numeric summary
@@ -56,6 +58,7 @@ items:
     visible: (bootstrap)
     refs:
       - efron_1993
+      - hair_2021
     clearWith:
       - reflective
       - formative
@@ -95,8 +98,8 @@ items:
 
   - name: choicesGuide
     title: About Your Choices
-    type: Html
-    visible: (showChoicesGuide)
+    type: Text
+    visible: (showExplanations && showChoicesGuide)
 
   # Section: Measurement model. Groups give the report headings that tell the reader
   # where each part starts.
@@ -107,8 +110,8 @@ items:
     items:
       - name: modelGuide
         title: How to Read the Model Summary
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per construct defined in the boxes (rows laid out in .init()).
       # ES: Una fila por constructo definido en las cajas (filas en .init()).
@@ -150,8 +153,8 @@ items:
 
       - name: measurementGuide
         title: How to Read Loadings and Weights
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per indicator (rows laid out in .init()).
       # ES: Una fila por indicador (filas en .init()).
@@ -161,6 +164,7 @@ items:
         rows: 0
         refs:
           - hwang_2004
+          - hwang_2017
           - kettenring_1971
           - tenenhaus_2005
           - hair_2019
@@ -224,8 +228,8 @@ items:
 
       - name: reliabilityGuide
         title: How to Read Reliability and Convergent Validity
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per reflective construct (rows laid out in .init()).
       # ES: Una fila por constructo reflectivo (filas en .init()).
@@ -341,8 +345,8 @@ items:
 
       - name: htmtGuide
         title: How to Read Discriminant Validity
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per pair of reflective constructs (rows laid out in .init()).
       # ES: Una fila por par de constructos reflectivos (filas en .init()).
@@ -426,8 +430,8 @@ items:
 
       - name: vifGuide
         title: How to Read the Collinearity of Formative Indicators
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per indicator of a formative construct (rows laid out in .init()).
       # ES: Una fila por indicador de un constructo formativo.
@@ -484,8 +488,8 @@ items:
       # ES: Constructos de orden superior (fase 4): medida en la etapa 2.
       - name: hocGuide
         title: How to Read Higher-Order Constructs
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       - name: hocMeasurement
         title: Higher-Order Constructs (Stage 2)
@@ -689,8 +693,8 @@ items:
     items:
       - name: pathsGuide
         title: How to Read the Path Coefficients
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -804,8 +808,8 @@ items:
 
       - name: structuralGuide
         title: How to Read Effect Sizes, Collinearity and Effects
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -969,8 +973,8 @@ items:
       # .init(); oculta si no hay cadenas.
       - name: mediationGuide
         title: How to Read the Mediation Analysis
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       - name: mediation
         title: Mediation (Specific Indirect Effects)
@@ -1031,8 +1035,8 @@ items:
       # si el modelo no tiene ninguna.
       - name: moderationGuide
         title: How to Read a Moderation
-        type: Html
-        visible: (showGuides)
+        type: Text
+        visible: (showExplanations && showGuides)
 
       - name: simpleSlopes
         title: Simple Effects (Moderation)
@@ -1130,8 +1134,8 @@ items:
       # ES: Ajuste global (fase 5): filas en .init().
       - name: fitGuide
         title: How to Read the Overall Fit Test
-        type: Html
-        visible: (showGuides && fitTest)
+        type: Text
+        visible: (showExplanations && showGuides && fitTest)
 
       - name: fit
         title: Overall Model Fit (Bootstrap Test of Exact Fit)
@@ -1194,8 +1198,8 @@ items:
       # ES: Predicción fuera de la muestra (fase 6): filas en .init().
       - name: predictGuide
         title: How to Read PLSpredict and CVPAT
-        type: Html
-        visible: (showGuides && predictRun)
+        type: Text
+        visible: (showExplanations && showGuides && predictRun)
 
       - name: predict
         title: PLSpredict (Out-of-Sample Prediction of the Endogenous Indicators)
@@ -1331,8 +1335,8 @@ items:
     items:
       - name: compareGuide
         title: How to Read the Model Comparison
-        type: Html
-        visible: (showGuides && compareRun)
+        type: Text
+        visible: (showExplanations && showGuides && compareRun)
 
       - name: compare
         title: Main and Competing Model
@@ -1423,8 +1427,8 @@ items:
       # objetivo.
       - name: ipmaGuide
         title: How to Read the Importance-Performance Map
-        type: Html
-        visible: (showGuides && ipma)
+        type: Text
+        visible: (showExplanations && showGuides && ipma)
 
       - name: ipmaTable
         title: Importance-Performance Map (IPMA)
@@ -1448,6 +1452,11 @@ items:
           - ipmaRange
           - ipmaMin
           - ipmaMax
+          - bootstrap
+          - bootReps
+          - resampleMethod
+          - bootSeed
+          - ciLevel
         columns:
           - name: target
             title: Target
@@ -1507,8 +1516,8 @@ items:
     items:
       - name: ncaGuide
         title: How to Read the Necessary Condition Analysis
-        type: Html
-        visible: (showGuides && ncaRun)
+        type: Text
+        visible: (showExplanations && showGuides && ncaRun)
 
       - name: ncaTable
         title: Necessary Conditions (NCA)
@@ -1696,8 +1705,8 @@ items:
       # niveles de la variable de agrupación.
       - name: mgaGuide
         title: How to Read the Multigroup Analysis
-        type: Html
-        visible: (showGuides && mgaRun)
+        type: Text
+        visible: (showExplanations && showGuides && mgaRun)
 
       - name: mgaGroups
         title: Groups
@@ -1969,6 +1978,8 @@ items:
           - nodeLabelSize
           - edgeWidth
           - nonsigDashed
+          - sigColorOn
+          - sigColor
           - edgeLabels
           - edgeLabelSize
           - edgeDigits
@@ -2160,11 +2171,11 @@ items:
 
   - name: interpretation
     title: Applied Interpretation
-    type: Html
+    type: Text
 
   - name: reproducibility
     title: Reproducibility
-    type: Html
+    type: Text
     visible: (showRepro)
 
   # Preformatted, as jamovi shows any code. If the PDF export drops its line

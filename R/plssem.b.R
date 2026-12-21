@@ -74,11 +74,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         # Parts of the report that do not apply to this model, found by
         # .init(): list(section, before, key, args). .run() explains each
-        # one with a jamovi notice placed before its table or plot, which
-        # stays in place (jamovi's review: never hide, explain).
+        # one with a jamovi notice in the place of its table or plot, which
+        # is hidden: nothing to show, nothing shown (jamovi's review of
+        # ItemSemanticLab).
         # ES: Partes del informe que no aplican a este modelo, halladas por
-        # .init(); .run() explica cada una con un aviso de jamovi delante de
-        # su tabla o gráfico, que se queda en su sitio.
+        # .init(); .run() explica cada una con un aviso de jamovi en el lugar
+        # de su tabla o gráfico, que se oculta.
         .na = NULL,
 
         # ---------------------------------------------------------------------
@@ -93,6 +94,18 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             hocs <- .pl_hocs(self$options)
             paths <- .pl_paths(self$options$structural, .pl_structural_labels(blocks, hocs))
             private$.na <- list()
+            # Until the model is complete there is nothing to show but the
+            # introduction: no empty tables (jamovi's reviews of EGAnetLab and
+            # ItemSemanticLab).
+            # ES: Hasta que el modelo esté completo solo se muestra la
+            # introducción, sin tablas vacías (revisiones de jamovi de
+            # EGAnetLab e ItemSemanticLab).
+            ready <- length(blocks) >= 2 && nrow(paths) > 0
+            if (!ready) {
+                for (name in .PL_REPORT) self$results$get(name)$setVisible(FALSE)
+                return()
+            }
+            self$results$intro$setVisible(FALSE)
             private$.initMeasurement(blocks, hocs, paths)
             private$.initStructural(blocks, paths)
             private$.initOptional(blocks, paths)
@@ -101,8 +114,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         # Records a part of the report that does not apply (see .na).
         # ES: Registra una parte del informe que no aplica (ver .na).
-        .notApply = function(section, before, key, args = list())
-            private$.na[[length(private$.na) + 1]] <- list(section = section, before = before, key = key, args = args),
+        .notApply = function(section, before, key, args = list(), group = "notapply")
+            private$.na[[length(private$.na) + 1]] <- list(section = section, before = before, key = key, args = args, group = group),
 
         # Rows of the measurement-model tables, higher-order constructs
         # included, known from the boxes.
@@ -142,11 +155,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
             # Measurement-model quality (phase 2): rows follow the constructs
             # in the boxes; a table that does not apply to the model (no
-            # reflective pair, no formative construct) stays in place, and a
-            # notice says why (see .na).
+            # reflective pair, no formative construct) is hidden (see
+            # .initVisibility).
             # ES: Calidad del modelo de medida: las filas siguen a los
             # constructos de las cajas; una tabla que no aplica al modelo se
-            # queda en su sitio y un aviso explica por qué.
+            # oculta (ver .initVisibility).
             refl <- labels[vapply(blocks, function(b) b$type == "reflective", TRUE)]
             for (r in refl)
                 self$results$measurementSection$reliability$addRow(rowKey = r, values = list(construct = r))
@@ -166,12 +179,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     self$results$measurementSection$vif$addRow(rowKey = paste(i, v, sep = "::"),
                                             values = list(construct = blocks[[i]]$label, indicator = v))
             }
-            # A single reflective construct has no HTMT: that table stays with its notice.
-            # ES: Con un solo constructo reflectivo no hay HTMT: esa tabla conserva su aviso.
-            # With no reflective construct, HTMT and reliability do not apply (hidden);
-            # with one, HTMT applies but cannot be computed: its table keeps a notice.
-            # ES: Sin constructos reflectivos, HTMT y fiabilidad no aplican (se ocultan);
-            # con uno, HTMT aplica pero no se puede calcular: su tabla conserva un aviso.
+            # With no reflective construct, HTMT and reliability are hidden without
+            # more; with a single one, a notice says why there is no HTMT.
+            # ES: Sin constructos reflectivos, HTMT y fiabilidad se ocultan sin más;
+            # con uno solo, un aviso dice por qué no hay HTMT.
             if (length(refl) == 1)
                 private$.notApply("measurementSection", "htmt", "na_htmt", list(length(refl)))
         },
@@ -190,21 +201,85 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             has_hoc <- length(hocs) > 0
             has_chain <- nrow(.pl_mediation_chains(paths)) > 0
             has_inter <- any(grepl(.PL_X, paths$from, fixed = TRUE))
-            ms$hocGuide$setVisible(has_hoc)
-            ms$hocMeasurement$setVisible(has_hoc)
-            ms$hocReliability$setVisible(has_hoc)
-            ms$hocHtmt$setVisible(has_hoc)
-            ms$reliabilityGuide$setVisible(any(refl))
-            ms$reliability$setVisible(any(refl))
-            ms$htmtGuide$setVisible(any(refl))
-            ms$htmt$setVisible(any(refl))
-            ms$vifGuide$setVisible(any(formative))
-            ms$vif$setVisible(any(formative))
-            ss$mediationGuide$setVisible(has_chain)
-            ss$mediation$setVisible(has_chain)
-            ss$moderationGuide$setVisible(has_inter)
-            ss$simpleSlopes$setVisible(has_inter)
-            ss$moderationPlots$setVisible(has_inter)
+            # Only ever hidden from here: setVisible(TRUE) would replace the
+            # condition declared in plssem.r.yaml, and a guide or a plot nobody
+            # asked for would leave an empty heading (jamovi's audit of
+            # AssumptionsLab).
+            # ES: Desde aquí solo se oculta: setVisible(TRUE) reemplazaría la
+            # condición declarada en plssem.r.yaml y una guía o un gráfico que
+            # nadie pidió dejaría un título vacío (auditoría de AssumptionsLab).
+            hide <- function(group, items) for (nm in items) group$get(nm)$setVisible(FALSE)
+            if (!has_hoc) hide(ms, c("hocGuide", "hocMeasurement", "hocReliability", "hocHtmt"))
+            if (!any(refl)) hide(ms, c("reliabilityGuide", "reliability", "htmtGuide", "htmt"))
+            if (sum(refl) < 2) hide(ms, "htmtGuide")
+            if (!any(formative)) hide(ms, c("vifGuide", "vif"))
+            if (!has_chain) hide(ss, c("mediationGuide", "mediation"))
+            if (!has_inter) hide(ss, c("moderationGuide", "simpleSlopes", "moderationPlots"))
+            # Tables without a single row: the notice alone says why.
+            # ES: Tablas sin ninguna fila: basta el aviso que dice por qué.
+            for (x in private$.na) hide(self$results$get(x$section), x$before)
+
+            # Sections that cannot apply to the model as it is defined (an
+            # interaction, higher-order constructs, PLSc, another weighting
+            # approach) are hidden and a notice says why and what to change
+            # (jamovi's review of ItemSemanticLab: nothing to show, nothing
+            # shown). A failure of the data keeps its table with the reason.
+            # ES: Las secciones que no pueden aplicar al modelo tal como está
+            # definido se ocultan y un aviso dice por qué y qué cambiar; un
+            # fallo de los datos conserva su tabla con el motivo.
+            for (s in list(
+                list(id = "ipma", on = self$options$ipma, sec = "ipmaSection",
+                     items = c("ipmaGuide", "ipmaTable", "ipmaPlots")),
+                list(id = "nca", on = self$options$ncaRun, sec = "ncaSection",
+                     items = c("ncaGuide", "ncaTable", "ncaCombined", "ncaBottlenecks", "ncaPlots")),
+                list(id = "predict", on = self$options$predictRun, sec = "predictSection",
+                     items = c("predictGuide", "predict", "cvpat")),
+                list(id = "fit", on = self$options$fitTest, sec = "fitSection",
+                     items = c("fitGuide", "fit")),
+                list(id = "mga", on = self$options$mgaRun, sec = "mgaSection",
+                     items = c("mgaGuide", "mgaGroups", "micom", "mgcfa", "mga")))) {
+                why <- .pl_static_reason(s$id, self$options, has_inter, has_hoc)
+                if (!isTRUE(s$on) || is.null(why)) next
+                grp <- self$results$get(s$sec)
+                for (nm in s$items) grp$get(nm)$setVisible(FALSE)
+                private$.notApply(s$sec, s$items[1], why, group = "footnotes")
+            }
+            private$.initPartial(blocks, hocs, paths, refl)
+        },
+
+        # The same rule for a single table or plot, and for a section that still
+        # lacks a choice of the user (the grouping variable, the paths of the
+        # competing model): hidden, with a notice that says what is missing.
+        # ES: La misma regla para una sola tabla o gráfico, y para una sección a
+        # la que aún le falta una elección del usuario: se oculta y un aviso dice
+        # qué falta.
+        .initPartial = function(blocks, hocs, paths, refl) {
+            o <- self$options
+            hide <- function(section, items, key, group = "footnotes") {
+                for (nm in items) self$results$get(section)$get(nm)$setVisible(FALSE)
+                private$.notApply(section, items[1], key, group = group)
+            }
+            if (o$compareRun) {
+                all <- c("compareGuide", "compare", "comparePaths")
+                if (length(hocs)) hide("compareSection", all, "compare_hoc")
+                else if (!nrow(.pl_cvpat_drop(o$cvpatDrop, paths))) hide("compareSection", all, "compare_nodrop")
+            }
+            if (o$mgaRun && !length(hocs)) {
+                if (is.null(o$groupVar) || !nzchar(o$groupVar))
+                    hide("mgaSection", c("mgaGuide", "mgaGroups", "micom", "mgcfa", "mga"), "na_mga_group", "notapply")
+                else {
+                    micom <- .pl_micom_reason(o$estimator, o$indicatorScale)
+                    if (o$weightApproach == "maxvar") hide("mgaSection", c("micom", "mga"), "mga_maxvar")
+                    else if (!is.null(micom)) hide("mgaSection", "micom", micom)
+                    several <- vapply(blocks, function(b) length(b$vars) > 1, TRUE)
+                    mgcfa <- .pl_mgcfa_reason(if (any(refl & several)) "syntax", o$indicatorScale)
+                    if (o$mgcfa && !is.null(mgcfa)) hide("mgaSection", "mgcfa", mgcfa)
+                }
+            }
+            if (o$loadingsPlot && !any(refl & vapply(blocks, function(b) length(b$vars) > 1, TRUE)))
+                hide("plotsSection", "loadingsPlot", "na_loadings_plot", "notapply")
+            if (o$htmtPlot && sum(refl) < 2)
+                hide("plotsSection", "htmtPlot", "na_htmt_plot", "notapply")
         },
 
         # Rows of the structural tables: paths, R², f², VIF, effects,
@@ -343,7 +418,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (self$options$ncaBottleneck) {
                     bt <- nsec$ncaBottlenecks$addItem(key = tg)
                     bt$setTitle(sprintf(ptxt("nca_bn_title"), tg, ptxt(paste0("nca_", substr(self$options$ncaCeiling, 1, 2)))))
-                    for (j in seq_along(conds)) bt$addColumn(name = paste0("c", j), title = conds[j], type = "text")
+                    for (j in seq_along(conds)) bt$addColumn(name = paste0("c", j), title = conds[j], type = "number")
                     for (lv in .PL_NCA_STEPS) bt$addRow(rowKey = lv, values = list(level = lv))
                 }
             }
@@ -364,9 +439,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ES: Avisos de las partes que no aplican, delante de su tabla o
         # gráfico.
         .notApplyNotices = function(txt) {
-            for (x in private$.na)
+            for (x in private$.na) {
+                text <- txt(if (is.null(x$group)) "notapply" else x$group, x$key)
                 .pl_notice_before(self$results$get(x$section), self$options, x$before,
-                                  do.call(sprintf, c(list(txt("notapply", x$key)), x$args)))
+                                  if (length(x$args)) do.call(sprintf, c(list(text), x$args)) else text)
+            }
         },
 
         .run = function() {
@@ -383,7 +460,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.showIntro(lang, if (length(blocks) < 2) "need_constructs" else "need_paths")
                 return()
             }
-            self$results$intro$setVisible(FALSE)
             private$.notApplyNotices(txt)
 
             # 2-3. Validate, prepare and estimate; 4. the tables of every
@@ -399,10 +475,34 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.interpretation(lang, blocks, t$loadings, t$path_tab, t$r2_tab, t$quality, t$structural,
                                     o$boot$summary, e$smodel, o$mod, t$hocq, o$omf, o$med, o$prd, o$ipm, o$mga, o$nca, o$cmp)
             private$.keySummary(lang, blocks, e$vars, paths, e$prep, t$loadings, t$r2_tab, e$admissible, t$quality,
-                                o$boot$summary, e$smodel, t$hocq, o$omf, o$med, o$prd, o$mga, o$nca, o$cmp)
+                                o$boot$summary, e$smodel, t$hocq, o$omf, o$med, o$prd, o$mga, o$nca, o$cmp, t$structural)
             private$.choices(lang, e$prep, o$boot)
             private$.guides(lang)
             private$.reproducibility(lang, e$smodel, e$prep, blocks, paths)
+            private$.hideEmptyPlots()
+        },
+
+        # A plot without its data is not shown: the slots of the maps and
+        # curves are made in .init() so the layout does not jump, and only the
+        # ones that were computed receive their state (jamovi's review of
+        # ItemSemanticLab: a plot without its data is hidden).
+        # ES: Un gráfico sin sus datos no se muestra: los huecos se crean en
+        # .init() para que el diseño no salte, y solo los calculados reciben
+        # su estado.
+        .hideEmptyPlots = function() {
+            arrays <- list(self$results$structuralSection$moderationPlots,
+                           self$results$ipmaSection$ipmaPlots,
+                           self$results$ncaSection$ncaPlots)
+            for (arr in arrays) {
+                items <- arr$items
+                if (!length(items)) next
+                empty <- vapply(items, function(it) is.null(it$state), TRUE)
+                for (it in items[empty]) it$setVisible(FALSE)
+                if (all(empty)) arr$setVisible(FALSE)
+            }
+            plots <- self$results$plotsSection
+            for (nm in c("pathDiagram", "loadingsPlot", "htmtPlot"))
+                if (is.null(plots$get(nm)$state)) plots$get(nm)$setVisible(FALSE)
         },
 
         # ---------------------------------------------------------------------
@@ -668,7 +768,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (col in c("alpha", "rhoA", "rhoC", "ave", "omega"))
                     if (!is.na(r[[col]])) values[[col]] <- r[[col]]
                 parts <- c(.pl_band_reliability(r$rhoC),
-                           if (!is.na(r$ave)) if (r$ave >= 0.50) "ave_ok" else "ave_low")
+                           if (!is.na(r$ave)) if (.pl_shown(r$ave) >= 0.50) "ave_ok" else "ave_low")
                 parts <- parts[!is.na(parts)]
                 values$assessment <- if (length(parts))
                     paste(vapply(parts, function(p) txt("labels", p), ""), collapse = "; ")
@@ -852,7 +952,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             seed <- as.integer(self$options$bootSeed)
             level <- as.numeric(self$options$ciLevel)
             status <- self$results$bootStatus
-            status$setVisible(TRUE)
             spec <- .pl_boot_spec(blocks, model, fit, self$options, smodel, paths)
             key <- list("plssem-boot-3", self$options$weightApproach, self$options$resampleMethod, model$syntax, model$modes, smodel$m2$syntax, d, self$options$estimator,
                         self$options$innerScheme, reps, seed, level,
@@ -860,7 +959,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res <- .pl_cached_bootstrap(self$results$cacheStore, key, function() {
                 jack <- self$options$resampleMethod == "jackknife"
                 run <- .pl_run_bootstrap(fit, spec$funs, reps, seed, progress = function(done, total) {
-                    if (!jack) status$setContent(.pl_html_block(sprintf(txt("boot", "running"), done, total)))
+                    if (!jack) status$setContent(.pl_md_block(sprintf(txt("boot", "running"), done, total)))
                     private$.checkpoint()
                 }, tick = private$.tick, method = self$options$resampleMethod)
                 sm <- if (!is.null(run$value)) .pl_capture(.pl_boot_summary(run$value, level, spec)) else NULL
@@ -878,7 +977,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # ES: jackknife (1.2.0): n estimaciones dejando un caso fuera, sin semilla ni bloques
                 status$setVisible(FALSE)
                 bs$setRow(rowNo = 1, values = list(requested = res$summary$runs, drawn = res$summary$runs,
-                    admissible = res$summary$admissible, seed = "\u2014", block = "\u2014", level = level))
+                    admissible = res$summary$admissible, level = level))
                 bs$setNote("jk", txt("boot", "jk_summary_note"))
                 bs$setNote("time", jmvcore::format(txt("boot", "time_note"), seconds = round(res$seconds)))
                 if (isTRUE(res$cached)) bs$setNote("cached", txt("boot", "cached_note"))
@@ -886,6 +985,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 status$setVisible(FALSE)
                 bs$setRow(rowNo = 1, values = c(known, list(drawn = res$summary$runs,
                     admissible = res$summary$admissible)))
+                bs$setNote("admissible", sprintf(txt("boot", "admissible_note"),
+                                                 .pl_pct(res$summary$admissible, res$summary$runs)))
+                if (res$summary$runs < .PL_BOOT_REPORT)
+                    bs$setNote("reps", sprintf(txt("boot", "reps_note"), as.integer(.PL_BOOT_REPORT)))
                 bs$setNote("time", jmvcore::format(txt("boot", "time_note"), seconds = round(res$seconds)))
                 if (isTRUE(res$cached)) bs$setNote("cached", txt("boot", "cached_note"))
             } else {
@@ -976,11 +1079,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                  method = if (is.null(sm$method)) "bootstrap" else sm$method)
             for (k in seq_len(nrow(med))) {
                 v <- list(chain = med$label[k], indirect = med$estimate[k])
-                if (!is.na(med$direct[k])) v$direct <- med$direct[k] else v$direct <- "\u2014"
+                if (!is.na(med$direct[k])) v$direct <- med$direct[k]
                 if (!is.na(med$lower[k])) { v$se <- med$se[k]; v$lower <- med$lower[k]; v$upper <- med$upper[k] }
                 v$type <- if (is.na(med$type[k])) txt("labels", "med_needs_boot") else txt("labels", paste0("med_", med$type[k]))
                 table$setRow(rowKey = med$label[k], values = v)
             }
+            if (anyNA(med$direct)) table$setNote("nodirect", txt("footnotes", "med_no_direct"))
             if (any(grepl(.PL_X, paths$from, fixed = TRUE)))
                 table$setNote("inter", txt("footnotes", "med_interaction"))
             if (!is.null(sm)) table$setNote("ci", sprintf(txt("boot", paste0("med_note", if (identical(sm$method, "jackknife")) "_jk" else "")), format(100 * level)))
@@ -1114,6 +1218,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 dd <- r$effects[[verdict_ceiling]]
                 pp <- r$p[[verdict_ceiling]]
                 nec <- identical(.pl_nca_verdict(dd, pp), "nca_necessary")
+                other <- setdiff(c("ce", "cr"), verdict_ceiling)
+                nec_other <- identical(.pl_nca_verdict(r$effects[[other]], r$p[[other]]), "nca_necessary")
                 est <- path_tab$estimate[path_tab$from == cn & path_tab$to == tg][1]
                 sig <- NA
                 if (!is.null(sm)) {
@@ -1126,7 +1232,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                             values = list(path = est, pathSig = if (is.na(sig)) "\u2014" else lab(if (sig) "yes" else "no"),
                                           d = dd, p = pp, reading = lab(reading)))
                 rows[[k]] <- data.frame(to = tg, from = cn, d_ce = r$effects[["ce"]], d_cr = r$effects[["cr"]],
-                                        p_ce = r$p[["ce"]], p_cr = r$p[["cr"]], d = dd, p = pp, necessary = nec,
+                                        p_ce = r$p[["ce"]], p_cr = r$p[["cr"]], d = dd, p = pp, necessary = nec, necessary_other = nec_other,
+                                        levels_from = .pl_levels(sc[[model$cmap[[cn]]]]), levels_to = .pl_levels(sc[[model$cmap[[tg]]]]),
                                         path = est, sig = sig, reading = reading, stringsAsFactors = FALSE)
             }
             tab$setNote("rule", sprintf(txt("footnotes", "nca_note"), .pl_fmt(range[1]), .pl_fmt(range[2]),
@@ -1146,9 +1253,15 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     bt <- sec$ncaBottlenecks$get(key = tg)
                     for (j in seq_along(conds)) {
                         b <- res$summary[[tg]][[model$cmap[[conds[j]]]]]$bottleneck[[verdict_ceiling]]
-                        for (i in seq_along(.PL_NCA_STEPS))
+                        for (i in seq_along(.PL_NCA_STEPS)) {
+                            # a number, or an empty cell marked NN or NA
+                            # ES: un número, o una celda vacía marcada NN o NA
+                            mark <- .pl_nca_bn_mark(b[i])
                             bt$setCell(rowKey = .PL_NCA_STEPS[i], col = paste0("c", j),
-                                       value = .pl_nca_bn_cell(b[i], lab("nca_nn"), lab("nca_na")))
+                                       value = if (is.null(mark)) b[i] else "")
+                            if (!is.null(mark))
+                                bt$addSymbol(rowKey = .PL_NCA_STEPS[i], col = paste0("c", j), symbol = lab(mark))
+                        }
                     }
                     bt$setNote("read", txt("footnotes", "nca_bn_note"))
                 }
@@ -1419,12 +1532,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             for (k in seq_len(nrow(cm$table))) {
                 row <- cm$table[k, ]
                 tab$setRow(rowKey = paste(row$construct, row$criterion, sep = "::"), values = list(
-                    main = row$main, competing = if (is.na(row$competing)) "\u2014" else row$competing,
+                    main = row$main, competing = if (is.na(row$competing)) NA_real_ else row$competing,
                     preferred = if (is.na(row$preferred)) "\u2014" else lab(paste0("pref_", row$preferred))))
             }
             sr <- cm$srmr
-            tab$setRow(rowKey = "::SRMR", values = list(main = if (is.na(sr[1])) "\u2014" else sr[1],
-                competing = if (is.na(sr[2])) "\u2014" else sr[2],
+            tab$setRow(rowKey = "::SRMR", values = list(main = if (is.na(sr[1])) NA_real_ else sr[1],
+                competing = if (is.na(sr[2])) NA_real_ else sr[2],
                 preferred = if (anyNA(sr)) "\u2014" else lab(paste0("pref_", if (sr[1] <= sr[2]) "main" else "competing"))))
             if (anyNA(sr)) tab$setNote("srmr", txt("footnotes", "compare_srmr"))
             tab$setNote("drop", sprintf(txt("footnotes", "compare_note"), paste(drop$from, "\u2192", drop$to, collapse = ", ")))
@@ -1436,26 +1549,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 to <- model$cmap[[paths$to[k]]]
                 dropped <- paste(paths$from[k], paths$to[k]) %in% paste(drop$from, drop$to)
                 ptab$setRow(rowKey = paste(paths$from[k], paths$to[k], sep = "::"), values = list(
-                    main = B1[to, fr], competing = if (dropped || !(to %in% rownames(B2))) "\u2014" else B2[to, fr]))
+                    main = B1[to, fr], competing = if (dropped || !(to %in% rownames(B2))) NA_real_ else B2[to, fr]))
             }
             ptab$setNote("drop", txt("footnotes", "compare_paths_note"))
             c(cm, list(drop = paste(drop$from, "\u2192", drop$to, collapse = ", "), changed = unique(drop$to)))
-        },
-
-        # A result item by name, wherever it sits: at the top of the report or
-        # inside one of its sections (Groups that give the report headings).
-        # ES: Un elemento de resultados por nombre, esté arriba o dentro de una
-        # de las secciones del informe.
-        .item = function(name) {
-            r <- self$results
-            top <- r$get(name)
-            if (!is.null(top)) return(top)
-            for (g in c("measurementSection", "structuralSection", "fitSection", "predictSection", "compareSection",
-                        "ipmaSection", "ncaSection", "mgaSection", "plotsSection")) {
-                it <- r$get(g)$get(name)
-                if (!is.null(it)) return(it)
-            }
-            stop("unknown result item: ", name)
         },
 
         # Rows of the multigroup tables: one per group, per pair of groups
@@ -1954,7 +2051,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     key <- paste(pr[, k], collapse = "::")
                     if (!is.null(r) && nrow(r) && is.finite(r$upper)) {
                         self$results$measurementSection$htmt$setCell(col = "htmtUpper", value = r$upper, rowKey = key)
-                        band <- if (r$upper < 0.85) "htmt_ok_ci" else if (r$upper < 0.90) "htmt_similar_ci" else "htmt_doubt_ci"
+                        band <- paste0(.pl_band_htmt(r$upper), "_ci")
                         self$results$measurementSection$htmt$setCell(col = "assessment", value = txt("labels", band), rowKey = key)
                     }
                 }
@@ -2047,7 +2144,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 caption <- paste(caption, .pl_text(lang, "labels", "diagram_moderation"))
             st <- .pl_sem_state(blocks, loadings, path_tab, r2_tab, sm, model,
                                 indicators = isTRUE(self$options$diagramIndicators), caption = caption,
-                                hocq = hocq)
+                                hocq = hocq, digits = as.integer(self$options$edgeDigits))
             # Size: wider with more layers of constructs, taller with more
             # indicators per layer (left to right) or the reverse.
             # ES: Tamaño según capas de constructos e indicadores.
@@ -2056,7 +2153,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # ES: Tamaño según la extensión de la disposición.
             span_x <- diff(range(st$x)) + 1.6
             span_y <- diff(range(st$y)) + 1
-            long <- max(560, min(1100, 75 * span_x + 120))
+            long <- max(560, min(1500, 78 * span_x + 120))
             wide <- max(360, min(1100, 62 * span_y + (if (isTRUE(self$options$diagramCaption)) 170 else 110)))
             if (identical(self$options$diagramLayout, "treeTB")) {
                 tx <- diff(range(st$x_tb)) + 1.6
@@ -2076,10 +2173,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (self$options$loadingsPlot) {
                 st <- .pl_loadings_state(loadings, sm, model, if (is.null(sm)) txt("labels", "loadings_caption")
                                          else sprintf(txt("labels", paste0("loadings_caption_boot", if (identical(sm$method, "jackknife")) "_jk" else "")), pct))
-                if (is.null(st))
-                    .pl_notice_before(self$results$plotsSection, self$options, "loadingsPlot",
-                                      txt("notapply", "na_loadings_plot"))
-                else {
+                if (!is.null(st)) {
                     self$results$plotsSection$loadingsPlot$setSize(600, max(260, 26 * nrow(st$data) + 30 * length(unique(st$data$construct)) + 70))
                     self$results$plotsSection$loadingsPlot$setState(st)
                 }
@@ -2087,10 +2181,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (self$options$htmtPlot) {
                 st <- .pl_htmt_state(quality, sm, model, if (is.null(sm)) txt("labels", "htmt_caption")
                                      else txt("labels", paste0("htmt_caption_boot", if (identical(sm$method, "jackknife")) "_jk" else "")))
-                if (is.null(st))
-                    .pl_notice_before(self$results$plotsSection, self$options, "htmtPlot",
-                                      txt("notapply", "na_htmt_plot"))
-                else {
+                if (!is.null(st)) {
                     n <- length(st$levels)
                     self$results$plotsSection$htmtPlot$setSize(max(380, 95 * n + 140), max(340, 85 * n + 120))
                     self$results$plotsSection$htmtPlot$setState(st)
@@ -2123,15 +2214,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .showIntro = function(lang, need) {
             txt <- function(key) .pl_text(lang, "intro", key)
-            html <- paste0(
-                .pl_html_block(txt("what")),
-                .pl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE),
-                "<p><strong>", .pl_html_escape(txt(need)), "</strong></p>")
+            # What is missing is always said; the welcome text follows Explanations
+            # ES: lo que falta siempre se dice; el texto de bienvenida sigue a Explicaciones
+            html <- .pl_md_join(
+                if (isTRUE(self$options$showExplanations))
+                    .pl_md_join(.pl_md_block(txt("what")),
+                                .pl_md_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
+                .pl_md_strong(txt(need)))
             self$results$intro$setContent(html)
-            for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "reliabilityGuide",
-                           "htmtGuide", "vifGuide", "pathsGuide", "structuralGuide", "interpretation", "reproducibility",
-                           "reproducibilityCode"))
-                private$.item(name)$setVisible(FALSE)
         },
 
         .fillModel = function(blocks, paths, txt, hocs = list()) {
@@ -2178,7 +2268,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             rel <- q$reliability
             for (k in seq_len(if (is.null(rel)) 0 else nrow(rel))) {
                 r <- rel[k, ]
-                a <- c(.pl_band_reliability(r$rhoC), if (r$ave >= 0.5) "ave_ok" else "ave_low")
+                a <- c(.pl_band_reliability(r$rhoC), if (.pl_shown(r$ave) >= 0.50) "ave_ok" else "ave_low")
                 self$results$measurementSection$hocReliability$setRow(rowKey = r$hoc, values = list(
                     hoc = r$hoc, alpha = r$alpha, rhoC = r$rhoC, ave = r$ave,
                     assessment = paste(vapply(a, function(x) txt("labels", x), ""), collapse = "; ")))
@@ -2228,7 +2318,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     u <- sm$hoc_htmt$upper[k]
                     if (!is.finite(u)) next
                     self$results$measurementSection$hocHtmt$setCell(rowKey = key, col = "htmtUpper", value = u)
-                    band <- if (u < 0.85) "htmt_ok_ci" else if (u < 0.90) "htmt_similar_ci" else "htmt_doubt_ci"
+                    band <- paste0(.pl_band_htmt(u), "_ci")
                     self$results$measurementSection$hocHtmt$setCell(rowKey = key, col = "assessment", value = txt("labels", band))
                     self$results$measurementSection$hocHtmt$setNote("ci", sprintf(txt("boot", paste0("htmt_note", if (identical(sm$method, "jackknife")) "_jk" else "")), sm$admissible))
                 }
@@ -2317,6 +2407,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                    model = NULL, mod = NULL, hocq = NULL, omf = NULL, med = NULL, prd = NULL, ipm = NULL,
                                    mga = NULL, nca = NULL, cmp = NULL) {
             txt <- function(key) .pl_text(lang, "interp", key)
+            shown <- .pl_shown_results(loadings, r2, quality, structural, sm, hocq)
+            loadings <- shown$loadings; r2 <- shown$r2; quality <- shown$quality
+            structural <- shown$structural; sm <- shown$sm; hocq <- shown$hocq
             listed <- function(names, values)
                 paste(sprintf("%s (%s)", .pl_short(names), vapply(values, .pl_fmt, "")), collapse = ", ")
             meas <- private$.measurementLines(txt, loadings, quality, sm, model, listed)
@@ -2343,18 +2436,31 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 meas <- jk(meas); struct <- jk(struct); mlines <- jk(mlines); hlines <- jk(hlines)
                 dlines <- jk(dlines); ilines <- jk(ilines); nlines <- jk(nlines)
             }
-            html <- paste0(.pl_html_block(meas, txt("title_measurement")),
-                           if (length(hlines)) .pl_html_block(hlines, txt("title_hoc")) else "",
-                           .pl_html_block(c(struct, mlines), txt("title_structural")),
-                           if (length(dlines)) .pl_html_block(dlines, txt("title_mediation")) else "",
-                           if (length(plines)) .pl_html_block(plines, txt("title_predict")) else "",
-                           if (length(clines)) .pl_html_block(clines, txt("title_compare")) else "",
-                           if (length(ilines)) .pl_html_block(ilines, txt("title_ipma")) else "",
-                           if (length(nlines)) .pl_html_block(nlines, txt("title_nca")) else "",
-                           if (length(glines)) .pl_html_block(glines, txt("title_mga")) else "",
-                           if (length(flines)) .pl_html_block(flines, txt("title_fit")) else "",
-                           .pl_html_block(txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
-                                                  "next_steps_jk" else "next_steps_boot"), txt("title_next")))
+            # Each section ends with its most frequent misreading; it is a
+            # fixed explanation, so the Explanations option hides it. A section
+            # without results has nothing to misread.
+            # ES: Cada sección termina con su lectura errónea más frecuente;
+            # es una explicación fija y la oculta la opción Explicaciones.
+            section <- function(lines, title, misread, computed = TRUE) {
+                if (!length(lines)) return("")
+                .pl_md_join(.pl_md_block(lines, txt(title)),
+                            if (computed && self$options$showExplanations)
+                                paste(.pl_md_strong(txt("misread")), .pl_md_escape(txt(misread))) else "")
+            }
+            formative_only <- !any(loadings$type == "reflective")
+            html <- .pl_md_join(
+                section(meas, "title_measurement", if (formative_only) "misread_formative" else "misread_measurement"),
+                section(hlines, "title_hoc", "misread_hoc"),
+                section(c(struct, mlines), "title_structural", if (length(mlines)) "misread_moderation" else "misread_structural"),
+                section(dlines, "title_mediation", "misread_mediation", any(!is.na(med$type))),
+                section(plines, "title_predict", "misread_predict", !is.null(prd$metrics)),
+                section(clines, "title_compare", "misread_compare", !is.null(cmp$table)),
+                section(ilines, "title_ipma", "misread_ipma", !is.null(ipm$table)),
+                section(nlines, "title_nca", "misread_nca", !is.null(nca$table)),
+                section(glines, "title_mga", "misread_mga", !is.null(mga$mgd)),
+                section(flines, "title_fit", "misread_fit", !is.null(omf$table)),
+                .pl_md_block(txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
+                                     "next_steps_jk" else "next_steps_boot"), txt("title_next")))
             self$results$interpretation$setContent(html)
         },
 
@@ -2398,7 +2504,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(rel) && self$options$omegaCfa) {
                 both <- rel[!is.na(rel$rhoC) & !is.na(rel$omega), , drop = FALSE]
                 if (nrow(both)) {
-                    gap <- mean(both$rhoC - both$omega)
+                    gap <- mean(both$gap)
                     meas <- c(meas, sprintf(txt(if (self$options$estimator == "pls") "omega_gap_pls" else "omega_gap_plsc"),
                                             .pl_fmt(gap)))
                 }
@@ -2599,6 +2705,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             small <- !tb$necessary & !is.na(tb$d) & tb$d < 0.1 & !is.na(tb$p) & tb$p < 0.05
             if (any(small))
                 out <- c(out, sprintf(txt("nca_line_small"), paste(sprintf("%s \u2192 %s", tb$from[small], tb$to[small]), collapse = ", ")))
+            out <- c(out, private$.ncaCeilingLines(txt, nca))
             if (isTRUE(nca$boot)) {
                 must <- tb$reading == "nca_must"
                 both <- tb$reading == "nca_both"
@@ -2611,6 +2718,29 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 out <- c(out, txt("nca_no_boot_interp"))
             }
             c(out, txt("nca_caution"), txt("nca_next"))
+        },
+
+        # Does the verdict hold with the other ceiling line, and does the line
+        # chosen suit the number of distinct values of the scores?
+        # ES: ¿Se mantiene el veredicto con la otra línea de techo, y conviene
+        # la elegida al número de valores distintos de las puntuaciones?
+        .ncaCeilingLines = function(txt, nca) {
+            tb <- nca$table
+            name <- function(ce) .pl_text(.pl_lang(self$options), "labels", paste0("nca_", ce))
+            other <- name(setdiff(c("ce", "cr"), nca$ceiling))
+            dif <- tb$necessary != tb$necessary_other
+            out <- if (any(dif))
+                sprintf(txt("nca_robust_diff"), other, paste(sprintf("%s \u2192 %s", tb$from[dif], tb$to[dif]), collapse = ", "))
+            else sprintf(txt("nca_robust_same"), other)
+            levels <- c(stats::setNames(tb$levels_from, tb$from), stats::setNames(tb$levels_to, tb$to))
+            levels <- levels[!duplicated(names(levels))]
+            few <- levels[levels <= .PL_NCA_FEW]
+            if (nca$ceiling == "cr" && length(few))
+                out <- c(out, sprintf(txt("nca_use_ce"), paste(sprintf("%s (%d)", names(few), few), collapse = ", "),
+                                      as.integer(.PL_NCA_FEW)))
+            if (nca$ceiling == "ce" && !length(few))
+                out <- c(out, sprintf(txt("nca_use_cr"), min(levels)))
+            out
         },
 
         # Interpretation of PLSpredict (Shmueli et al., 2019: Q2predict > 0,
@@ -2803,9 +2933,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .keySummary = function(lang, blocks, vars, paths, prep, loadings, r2, admissible, quality, sm = NULL,
                                model = NULL, hocq = NULL, omf = NULL, med = NULL, prd = NULL, mga = NULL,
-                               nca = NULL, cmp = NULL) {
+                               nca = NULL, cmp = NULL, structural = NULL) {
             if (!self$options$showKeySummary) return()
             txt <- function(key) .pl_text(lang, "key", key)
+            shown <- .pl_shown_results(loadings, r2, quality, structural, sm, hocq)
+            loadings <- shown$loadings; r2 <- shown$r2; quality <- shown$quality
+            structural <- shown$structural; sm <- shown$sm; hocq <- shown$hocq
             types <- vapply(blocks, `[[`, "", "type")
             est_name <- if (self$options$estimator == "plsc") "PLSc" else "PLS"
             refl <- private$.multiReflective(loadings)
@@ -2839,9 +2972,23 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                 sum(!is.na(hq$htmt$htmt))))
             k <- which.max(r2$r2)
             findings <- c(findings, sprintf(txt("r2"), .pl_fmt(r2$r2[k]), r2$construct[k]))
+            pt <- if (!is.null(sm)) .pl_path_evidence(paths, sm, model, as.numeric(self$options$ciLevel))
+            if (!is.null(pt)) {
+                pct <- format(100 * as.numeric(self$options$ciLevel))
+                line <- sprintf(txt("paths_sig"), sum(pt$sig), nrow(pt), pct)
+                top <- pt[pt$sig & !pt$interaction, , drop = FALSE]
+                if (nrow(top)) {
+                    top <- top[which.max(abs(top$estimate)), ]
+                    line <- paste(line, sprintf(txt("paths_top"), top$label, .pl_fmt(top$estimate),
+                                                .pl_fmt(top$lower), .pl_fmt(top$upper)))
+                }
+                findings <- c(findings, line)
+            }
             if (!is.null(med) && nrow(med) && any(!is.na(med$type))) {
                 sig <- !is.na(med$lower) & (med$lower > 0 | med$upper < 0)
-                findings <- c(findings, sprintf(txt("med"), sum(sig), nrow(med)))
+                line <- sprintf(txt("med"), sum(sig), nrow(med))
+                if (identical(sm$method, "jackknife")) line <- gsub("bootstrap", "jackknife", line, fixed = TRUE)
+                findings <- c(findings, line)
             }
             if (!is.null(prd$metrics)) {
                 m <- prd$metrics
@@ -2885,58 +3032,110 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 findings <- c(findings, if (any(e$reject)) sprintf(txt("fit_reject"), sum(e$reject), lv, sr)
                                         else sprintf(txt("fit_keep"), lv, sr))
             }
-            uncertain <- txt("no_inference")
-            if (!is.null(sm)) {
-                sig <- vapply(seq_len(nrow(paths)), function(i) {
-                    rr <- sm$paths[sm$paths$name == paste(model$cmap[[paths$to[i]]], "~", model$cmap[[paths$from[i]]]), ,
-                                   drop = FALSE]
-                    nrow(rr) == 1 && is.finite(rr$lower) && (rr$lower > 0 || rr$upper < 0)
-                }, TRUE)
-                pct <- format(100 * as.numeric(self$options$ciLevel))
-                findings <- c(findings, sprintf(txt("paths_sig"), sum(sig), nrow(paths), pct))
-                uncertain <- if (identical(sm$method, "jackknife")) sprintf(txt("jk_basis"), sm$admissible, sm$runs)
-                             else sprintf(txt("boot_basis"), sm$admissible, sm$runs, as.integer(self$options$bootSeed))
-            }
-            warnings <- c(if (!admissible) txt("admissible_no"),
-                          private$.negativeLoadings(loadings, function(section, key) .pl_text(lang, section, key)),
-                          private$.htmtWarning(txt, quality, sm, model, hocq))
+            pairs <- .pl_htmt_pairs(quality, sm, model, hocq)
+            uncertain <- private$.uncertainties(txt, pt, sm, pairs, prep, nca, prd, lang)
+            warnings <- private$.keyWarnings(txt, admissible, loadings, quality, structural, sm, pairs, hocq, mga, prd, lang)
             section <- function(title, items)
-                paste0("<p><strong>", .pl_html_escape(title), "</strong></p>",
-                       .pl_html_list(if (length(items)) items else txt("none")))
-            self$results$keySummary$setContent(paste0(
+                .pl_md_join(.pl_md_strong(title),
+                            .pl_md_list(if (length(items)) items else txt("none")))
+            self$results$keySummary$setContent(.pl_md_join(
+                .pl_md_block(private$.reading(txt, admissible, loadings, quality, pairs, hocq, sm), txt("reading")),
                 section(txt("findings"), findings), section(txt("uncertain"), uncertain),
                 section(txt("warnings"), warnings)))
         },
 
-        # Pairs without discriminant validity even on the lenient threshold
-        # (0.90; Henseler et al., 2015): with the bootstrap the upper bound,
-        # otherwise the estimate. First-order pairs and the stage-2 pairs of
-        # the higher-order constructs.
-        # ES: Pares sin validez discriminante ni con el umbral permisivo
-        # (0.90): con bootstrap, el límite superior; si no, la estimación.
-        .htmtWarning = function(txt, quality, sm, model, hocq) {
-            boot <- !is.null(sm)
-            lab <- character(0); val <- numeric(0)
-            h <- quality$htmt
-            mm <- if (is.null(model$mcmap)) model$cmap else model$mcmap
-            for (k in seq_len(if (is.null(h)) 0 else nrow(h))) {
-                v <- if (boot) {
-                    r <- sm$HTMT$upper[sm$HTMT$name == paste(mm[[h$c1[k]]], mm[[h$c2[k]]], sep = "~")]
-                    if (length(r)) r[1] else NA_real_
-                } else h$htmt[k]
-                if (is.finite(v) && v >= 0.90) { lab <- c(lab, paste(h$c1[k], h$c2[k], sep = "\u2013")); val <- c(val, v) }
+        # The answer to "can I read the paths?": not yet (inadmissible
+        # solution, reversed items, no discriminant validity, very low
+        # reliability), with caution (the criteria not met are named) or yes.
+        # ES: La respuesta a «¿puedo leer las rutas?»: todavía no, con cautela
+        # (se nombran los criterios que no se cumplen) o sí.
+        .reading = function(txt, admissible, loadings, quality, pairs, hocq, sm) {
+            refl <- private$.multiReflective(loadings)
+            rel <- quality$reliability
+            rel <- if (!is.null(rel)) rel[!rel$single, , drop = FALSE]
+            rc <- c(rel$rhoC, hocq$reliability$rhoC)
+            av <- c(rel$ave, hocq$reliability$ave)
+            vif <- c(quality$vif$vif, hocq$measurement$vif)
+            any_ <- function(x) any(x, na.rm = TRUE)
+            if (!admissible || any_(refl$loading < 0) || any_(pairs$value >= 0.90) || any_(rc < 0.60))
+                return(txt("reading_stop"))
+            open <- c(if (any_(refl$loading < 0.708)) "crit_loadings",
+                      if (any_(rc < 0.70) || any_(rc > 0.95)) "crit_reliability",
+                      if (any_(av < 0.50)) "crit_ave",
+                      if (any_(pairs$value >= 0.85)) "crit_htmt",
+                      if (any_(vif >= 3)) "crit_vif")
+            c(if (length(open)) sprintf(txt("reading_caution"), paste(vapply(open, txt, ""), collapse = ", "))
+              else txt("reading_ok"),
+              if (is.null(sm)) txt("reading_no_boot"))
+        },
+
+        # What the results leave open: the resampling, the paths near the
+        # limit, the non-significant ones, HTMT on the lenient threshold, and
+        # the verdicts that depend on a choice.
+        # ES: Lo que los resultados dejan abierto.
+        .uncertainties = function(txt, pt, sm, pairs, prep, nca, prd, lang) {
+            level <- as.numeric(self$options$ciLevel)
+            jack <- identical(sm$method, "jackknife")
+            named <- function(x) if (jack) gsub("bootstrap", "jackknife", x, fixed = TRUE) else x
+            out <- if (is.null(sm)) txt("no_inference")
+                   else if (jack) sprintf(txt("jk_basis"), sm$admissible, sm$runs)
+                   else sprintf(txt("boot_basis"), sm$admissible, sm$runs, as.integer(self$options$bootSeed))
+            if (!is.null(sm) && !jack && sm$runs < 1000)
+                out <- c(out, sprintf(txt("boot_few"), sm$runs))
+            if (!is.null(pt)) {
+                near <- !jack & .pl_borderline(pt, sm$admissible, level)
+                if (any(near))
+                    out <- c(out, sprintf(txt("paths_near"),
+                                          paste(sprintf("%s [%s; %s]", pt$label[near], vapply(pt$lower[near], .pl_fmt, ""),
+                                                        vapply(pt$upper[near], .pl_fmt, "")), collapse = ", ")))
+                ns <- !pt$sig & !near & !pt$interaction
+                if (any(ns))
+                    out <- c(out, sprintf(txt("paths_ns"), paste(sprintf("%s (%s)", pt$label[ns], vapply(pt$estimate[ns], .pl_fmt, "")),
+                                                                 collapse = ", "),
+                                          prep$n_used, .pl_fmt(.pl_detectable_path(prep$n_used, level)), format(100 * level)))
             }
-            hp <- hocq$htmt
-            for (k in seq_len(if (is.null(hp)) 0 else nrow(hp))) {
-                v <- if (boot) {
-                    r <- sm$hoc_htmt$upper[sm$hoc_htmt$name == paste(hp$a[k], hp$b[k], sep = "~")]
-                    if (length(r)) r[1] else NA_real_
-                } else hp$htmt[k]
-                if (is.finite(v) && v >= 0.90) { lab <- c(lab, paste(hp$hoc[k], hp$other[k], sep = "\u2013")); val <- c(val, v) }
+            mid <- pairs[!is.na(pairs$value) & pairs$value >= 0.85 & pairs$value < 0.90, , drop = FALSE]
+            if (nrow(mid))
+                out <- c(out, sprintf(named(txt(if (is.null(sm)) "htmt_similar" else "htmt_similar_ci")),
+                                      paste(sprintf("%s (%s)", mid$label, vapply(mid$value, .pl_fmt, "")), collapse = ", ")))
+            nt <- nca$table
+            if (!is.null(nt) && any(nt$necessary != nt$necessary_other)) {
+                k <- nt$necessary != nt$necessary_other
+                out <- c(out, sprintf(txt("nca_ceiling"), paste(sprintf("%s \u2192 %s", nt$from[k], nt$to[k]), collapse = ", ")))
             }
-            if (!length(lab)) return(character(0))
-            sprintf(txt(if (boot) "htmt_fail_ci" else "htmt_fail"),
-                    paste(sprintf("%s (%s)", lab, vapply(val, .pl_fmt, "")), collapse = ", "))
+            if (isTRUE(prd$small$small))
+                out <- c(out, sprintf(.pl_text(lang, "interp", "predict_small_interp"), prd$small$test, prd$small$train, prd$small$n_exog))
+            out
+        },
+
+        # Criteria that are not met and what to do about each.
+        # ES: Criterios que no se cumplen y qué hacer con cada uno.
+        .keyWarnings = function(txt, admissible, loadings, quality, structural, sm, pairs, hocq, mga, prd, lang) {
+            listed <- function(names, values)
+                paste(sprintf("%s (%s)", .pl_short(names), vapply(values, .pl_fmt, "")), collapse = ", ")
+            rel <- quality$reliability
+            rel <- if (!is.null(rel)) rel[!rel$single, , drop = FALSE]
+            q <- data.frame(name = c(rel$construct, hocq$reliability$hoc), rhoC = c(rel$rhoC, hocq$reliability$rhoC),
+                            ave = c(rel$ave, hocq$reliability$ave), stringsAsFactors = FALSE)
+            low_r <- !is.na(q$rhoC) & q$rhoC < 0.70
+            low_a <- !is.na(q$ave) & q$ave < 0.50
+            v <- quality$vif; vs <- structural$vif
+            vif <- data.frame(name = c(.pl_short(v$indicator), if (!is.null(vs)) paste(vs$from, vs$to, sep = " \u2192 ")),
+                              vif = c(v$vif, vs$vif), stringsAsFactors = FALSE)
+            vif <- vif[!is.na(vif$vif) & vif$vif >= 5, , drop = FALSE]
+            fail <- pairs[!is.na(pairs$value) & pairs$value >= 0.90, , drop = FALSE]
+            q2 <- prd$metrics
+            named <- function(x) if (identical(sm$method, "jackknife")) gsub("bootstrap", "jackknife", x, fixed = TRUE) else x
+            c(if (!admissible) txt("admissible_no"),
+              private$.negativeLoadings(loadings, function(section, key) .pl_text(lang, section, key)),
+              if (nrow(fail)) sprintf(named(txt(if (is.null(sm)) "htmt_fail" else "htmt_fail_ci")), listed(fail$label, fail$value)),
+              if (any(low_r)) sprintf(txt("reliability_fail"), listed(q$name[low_r], q$rhoC[low_r])),
+              if (any(low_a)) sprintf(txt("ave_fail"), listed(q$name[low_a], q$ave[low_a])),
+              if (nrow(vif)) sprintf(txt("vif_fail"), paste(sprintf("%s (%s)", vif$name, vapply(vif$vif, .pl_fmt, "")), collapse = ", ")),
+              if (!is.null(sm) && sm$admissible < 0.9 * sm$runs)
+                  sprintf(txt("boot_unstable"), .pl_pct(sm$admissible, sm$runs)),
+              if (!is.null(mga$fail_micom)) mga$fail_micom,
+              if (!is.null(q2) && any(q2$q2 <= 0)) sprintf(txt("q2_fail"), paste(q2$indicator[q2$q2 <= 0], collapse = ", ")))
         },
 
         .choices = function(lang, prep, boot = NULL) {
@@ -2957,31 +3156,31 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                        else txt("no_bootstrap"),
                        if (self$options$ncaRun) sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
                        if (self$options$mgaRun && self$options$mgcfa) txt(paste0("mgcfa_", self$options$mgcfaEstimator)))
-            self$results$choicesGuide$setContent(.pl_html_block(paras))
+            self$results$choicesGuide$setContent(.pl_md_block(paras))
         },
 
         .guides = function(lang) {
             if (!self$options$showGuides) return()
             txt <- function(key) .pl_text(lang, "guide", key)
-            self$results$measurementSection$modelGuide$setContent(.pl_html_block(txt("model")))
-            self$results$measurementSection$measurementGuide$setContent(.pl_html_block(txt("measurement")))
-            self$results$measurementSection$reliabilityGuide$setContent(.pl_html_block(c(txt("reliability"), txt("reliability_omega"))))
-            self$results$measurementSection$htmtGuide$setContent(.pl_html_block(txt("htmt")))
-            self$results$measurementSection$vifGuide$setContent(.pl_html_block(txt("vif")))
-            self$results$structuralSection$structuralGuide$setContent(.pl_html_block(c(txt("f2"), txt("vif_struct"), txt("effects"))))
-            self$results$structuralSection$pathsGuide$setContent(.pl_html_block(txt("paths")))
-            self$results$structuralSection$moderationGuide$setContent(.pl_html_block(c(txt("moderation"), txt("moderation_f2"))))
-            self$results$measurementSection$hocGuide$setContent(.pl_html_block(c(txt("hoc"), txt("hoc_htmt"))))
-            self$results$structuralSection$mediationGuide$setContent(.pl_html_block(c(txt("mediation"), txt("mediation_types"))))
-            self$results$ipmaSection$ipmaGuide$setContent(.pl_html_block(c(txt("ipma"), txt("ipma_reading"))))
-            self$results$compareSection$compareGuide$setContent(.pl_html_block(txt("compare")))
-            self$results$ncaSection$ncaGuide$setContent(.pl_html_block(c(txt("nca"), txt("nca_reading"), txt("nca_bottleneck"),
+            self$results$measurementSection$modelGuide$setContent(.pl_md_block(txt("model")))
+            self$results$measurementSection$measurementGuide$setContent(.pl_md_block(txt("measurement")))
+            self$results$measurementSection$reliabilityGuide$setContent(.pl_md_block(c(txt("reliability"), txt("reliability_omega"))))
+            self$results$measurementSection$htmtGuide$setContent(.pl_md_block(txt("htmt")))
+            self$results$measurementSection$vifGuide$setContent(.pl_md_block(txt("vif")))
+            self$results$structuralSection$structuralGuide$setContent(.pl_md_block(c(txt("f2"), txt("vif_struct"), txt("effects"))))
+            self$results$structuralSection$pathsGuide$setContent(.pl_md_block(txt("paths")))
+            self$results$structuralSection$moderationGuide$setContent(.pl_md_block(c(txt("moderation"), txt("moderation_f2"))))
+            self$results$measurementSection$hocGuide$setContent(.pl_md_block(c(txt("hoc"), txt("hoc_htmt"))))
+            self$results$structuralSection$mediationGuide$setContent(.pl_md_block(c(txt("mediation"), txt("mediation_types"))))
+            self$results$ipmaSection$ipmaGuide$setContent(.pl_md_block(c(txt("ipma"), txt("ipma_reading"))))
+            self$results$compareSection$compareGuide$setContent(.pl_md_block(txt("compare")))
+            self$results$ncaSection$ncaGuide$setContent(.pl_md_block(c(txt("nca"), txt("nca_reading"), txt("nca_bottleneck"),
                                                                          txt("nca_combined"))))
-            self$results$predictSection$predictGuide$setContent(.pl_html_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
+            self$results$predictSection$predictGuide$setContent(.pl_md_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
                                                                  txt("predict_power"), txt("cvpat"))))
-            self$results$mgaSection$mgaGuide$setContent(.pl_html_block(c(txt("mga"), txt("micom"), txt("mgcfa"), txt("mgd"),
+            self$results$mgaSection$mgaGuide$setContent(.pl_md_block(c(txt("mga"), txt("micom"), txt("mgcfa"), txt("mgd"),
                                                                                     txt("mga_cautions"))))
-            self$results$fitSection$fitGuide$setContent(.pl_html_block(c(txt("fit"), txt("fit_saturated"), txt("fit_not_shown"))))
+            self$results$fitSection$fitGuide$setContent(.pl_md_block(c(txt("fit"), txt("fit_saturated"), txt("fit_not_shown"))))
         },
 
         # ---------------------------------------------------------------------
@@ -3000,7 +3199,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # text (Archie's request).
             # ES: Las versiones van como comentario del código, no en el
             # texto del informe (a pedido de Archie).
-            self$results$reproducibility$setContent(.pl_html_block(txt("code")))
+            self$results$reproducibility$setContent(.pl_md_block(txt("code")))
             q <- function(x) paste0("\"", gsub("\"", "\\\\\"", x), "\"")
             cm <- model$cmap[!grepl(.PL_X, names(model$cmap), fixed = TRUE)]
             map_c <- paste0("#   ", cm, " = ", names(cm))
@@ -3240,7 +3439,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 # ES: Criterios de calidad, cada uno por separado, como el módulo.
                 code <- c(code, "",
                     "# Measurement model: reliability, convergent and discriminant validity",
-                    "cSEM::calculateRhoT(fit, .only_common_factors = FALSE)  # Cronbach's alpha",
+                    "cSEM::calculateRhoT(fit, .only_common_factors = FALSE)  # tau-equivalent reliability = Cronbach's alpha",
                     "cSEM::calculateRhoC(fit, .only_common_factors = FALSE)",
                     "cSEM::calculateAVE(fit, .only_common_factors = FALSE)")
                 if (self$options$estimator == "plsc") {

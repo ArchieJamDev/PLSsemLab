@@ -47,6 +47,19 @@ jobs:
       - name: Test the options panel events
         run: node tests/js/plssem.events.test.js
 
+      # jmvcore with the Color option (jamovi 28.14) is not on CRAN (CRAN has 28.3,
+      # which has Text but not Color), so it is installed from jamovi's repository
+      # before the dependencies. R/plssem.h.R is used as the compiler writes it.
+      # ES: el jmvcore con la opción Color no está en CRAN; se instala desde el
+      # repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
+
       - name: Install tools and check the jamovi module
         run: |
           Rscript -e "install.packages(c('remotes', 'rcmdcheck'), repos = 'https://cloud.r-project.org')"
@@ -91,6 +104,26 @@ jobs:
           Rscript -e "install.packages('NCA', repos = 'https://cloud.r-project.org')"
           Rscript validation/nca_equivalence.R
 
+      # Draws the path diagram of a model with a higher-order construct and an
+      # interaction, with and without the color of the significant paths, and
+      # keeps the PNG files and the visibility report to look at the real output.
+      # ES: dibuja el diagrama de un modelo con constructo de orden superior e
+      # interacción y guarda los PNG y el informe de visibilidad.
+      - name: Draw the path diagram
+        continue-on-error: true
+        run: |
+          Rscript -e "install.packages('png', repos = 'https://cloud.r-project.org')"
+          Rscript .github/scripts/diagram-preview.R 2>&1 | tee preview.log
+
+      - name: Keep the diagram preview
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagram-preview
+          path: |
+            diagram_color_*.png
+            preview.log
+
       - name: Keep the validation results
         if: always()
         uses: actions/upload-artifact@v4
@@ -116,6 +149,19 @@ jobs:
         with:
           r-version: 'release'
           use-public-rspm: true
+
+      # jmvcore with the Color option (jamovi 28.14) is not on CRAN (CRAN has 28.3,
+      # which has Text but not Color), so it is installed from jamovi's repository
+      # before the dependencies. R/plssem.h.R is used as the compiler writes it.
+      # ES: el jmvcore con la opción Color no está en CRAN; se instala desde el
+      # repositorio de jamovi antes de las dependencias.
+      - name: Install jmvcore from jamovi's repository
+        shell: bash
+        run: |
+          Rscript -e "install.packages(c('R6', 'rlang', 'jsonlite', 'base64enc'), repos = 'https://cloud.r-project.org')"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/jamovi/jamovi.git "$RUNNER_TEMP/jamovi"
+          git -C "$RUNNER_TEMP/jamovi" sparse-checkout set jmvcore
+          R CMD INSTALL --no-multiarch "$RUNNER_TEMP/jamovi/jmvcore"
 
       - name: Install dependencies
         run: |

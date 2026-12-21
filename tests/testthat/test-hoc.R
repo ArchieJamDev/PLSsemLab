@@ -22,7 +22,7 @@
 
 hocData <- function() cSEM::satisfaction
 
-runHoc <- function(type = "reflective", ...) {
+runHoc <- function(type = "reflective", ..., data = hocData()) {
     cls <- get("plssemClass", envir = asNamespace("PLSsemLab"))
     opts <- get("plssemOptions", envir = asNamespace("PLSsemLab"))
     hoc <- list(list(label = "QUAL", components = list("IMAG", "EXPE")))
@@ -30,7 +30,7 @@ runHoc <- function(type = "reflective", ...) {
                  formative = list(block("IMAG", paste0("imag", 1:5)), block("EXPE", paste0("expe", 1:5))),
                  structural = list(list("QUAL"), list("SAT", "QUAL"), list(), list(), list()), ...)
     args[[paste0(type, "Hoc")]] <- hoc
-    a <- cls$new(options = do.call(opts$new, args), data = hocData())
+    a <- cls$new(options = do.call(opts$new, args), data = data)
     a$init()
     a$run()
     a
@@ -92,7 +92,9 @@ test_that("a formative higher-order construct uses Mode B weights with VIF", {
     expect_equal(h$weight, unname(ref$f2$Estimates$Weight_estimates["QUAL", c("s_IMAG", "s_EXPE")]), tolerance = 1e-10)
     S <- ref$f2$Estimates$Indicator_VCV[c("s_IMAG", "s_EXPE"), c("s_IMAG", "s_EXPE")]
     expect_equal(h$vif, unname(diag(solve(S))), tolerance = 1e-10)
-    expect_true(a$results$measurementSection$hocReliability$visible)
+    # a table without rows is hidden; the notice says why
+    # ES: una tabla sin filas se oculta; el aviso dice por qué
+    expect_false(a$results$measurementSection$hocReliability$visible)
     expect_match(notApplyNotice(a, "measurementSection", "hocReliability"), "are formative")
 })
 
@@ -211,4 +213,22 @@ test_that("pairs without discriminant validity are key-summary warnings", {
     warn <- sub(".*Warnings", "", a$results$keySummary$content)
     expect_match(warn, "Superior–Loy (0.928)", fixed = TRUE)
     expect_false(grepl("Trust–Loy", warn, fixed = TRUE))
+})
+
+# The multigroup tables could only say "Not computable" with higher-order
+# constructs: they are hidden and a notice says why. Without them they stay.
+# ES: Con orden superior las tablas del multigrupo solo podían decir "No
+# calculable": se ocultan y un aviso dice por qué. Sin él, se quedan.
+test_that("with a higher-order construct the multigroup tables are hidden and explained", {
+    d <- hocData()
+    d$grp <- factor(rep(c("A", "B"), length.out = nrow(d)))
+    s <- runHoc(data = d, mgaRun = TRUE, mgcfa = TRUE, groupVar = "grp")$results$mgaSection
+    for (nm in c("mgaGuide", "mgaGroups", "micom", "mgcfa", "mga")) expect_false(s$get(nm)$visible, info = nm)
+    notes <- Filter(function(i) grepl("Notice", i$name), s$items)
+    expect_length(notes, 1)
+    expect_match(notes[[1]]$content, "higher-order")
+    # visible is the notice, so the section keeps its heading
+    # ES: el aviso es visible, así que la sección conserva su título
+    expect_true(s$visible)
+    expect_null(PLSsemLab:::.pl_static_reason("mga", list(), nonlinear = TRUE, has_hoc = FALSE))
 })

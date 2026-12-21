@@ -15,15 +15,13 @@ suite. El símbolo es un pequeño modelo de rutas PLS: dos constructos
 (círculos azules) predicen un tercero (círculo ámbar).
 
 Run: python3 docs/logo/build_logo.py   (writes the SVGs next to this file and
-jamovi/assets/plssemlab-icon.png when rsvg-convert is available)
+jamovi/icons/plssemlab.svg; the module draws its menu icon from that SVG)
 """
 import math
-import shutil
 import subprocess
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent
-ASSETS = OUT.parent.parent / "jamovi" / "assets"
 BLUE, AMBER, GREY = "#6B9DE8", "#E6AC40", "#9F9F9F"
 FONT = "Segoe UI, Helvetica Neue, Arial, sans-serif"
 THEMES = {
@@ -73,7 +71,7 @@ def ribbon():
     # ES: Cinta de análisis de jamovi: 74 x 44, trazos de 2 a 4, sin metadatos.
     body = mark((15, 12), (15, 32), (58, 22), 6.5, 3.5, 3.0, 6.5)
     return ('<svg version="1.1" viewBox="0 0 74 44" xmlns="http://www.w3.org/2000/svg">\n'
-            + body.replace("  <", "<") + '</svg>\n')
+            + body.replace("  <", "<").replace('stroke-width="1.4"', 'stroke-width="2.0"') + '</svg>\n')
 
 
 def logo(theme):
@@ -93,11 +91,7 @@ def logo(theme):
 
 if __name__ == "__main__":
     (OUT / "plssemlab-icon.svg").write_text(icon(), encoding="utf-8")
-    (OUT / "analysis-plssemlab.svg").write_text(ribbon(), encoding="utf-8")
     (OUT.parent.parent / "jamovi" / "icons").mkdir(exist_ok=True)
     (OUT.parent.parent / "jamovi" / "icons" / "plssemlab.svg").write_text(ribbon(), encoding="utf-8")
     (OUT / "plssemlab-logo.svg").write_text(logo("light"), encoding="utf-8")
     (OUT / "plssemlab-logo-dark.svg").write_text(logo("dark"), encoding="utf-8")
-    if shutil.which("rsvg-convert"):
-        subprocess.run(["rsvg-convert", "-w", "256", "-h", "256", str(OUT / "plssemlab-icon.svg"),
-                        "-o", str(ASSETS / "plssemlab-icon.png")], check=True)

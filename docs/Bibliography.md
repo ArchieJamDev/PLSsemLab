@@ -285,6 +285,12 @@ partial least squares (PLS) path modeling: Alternative methods and empirical
 results. *Advances in International Marketing, 22*, 195–218.
 https://doi.org/10.1108/S1474-7979(2011)0000022012
 
+## Sample size and statistical power
+
+Kock, N., & Hadaya, P. (2018). Minimum sample size estimation in PLS-SEM: The
+inverse square root and gamma-exponential methods. *Information Systems
+Journal, 28*(1), 227–261. https://doi.org/10.1111/isj.12131
+
 ## Critical perspectives
 
 Rönkkö, M., & Evermann, J. (2013). A critical examination of common beliefs

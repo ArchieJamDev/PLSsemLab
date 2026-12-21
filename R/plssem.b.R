@@ -907,7 +907,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             res <- .pl_cached_bootstrap(self$results$cacheStore, key, function() {
                 jack <- self$options$resampleMethod == "jackknife"
                 run <- .pl_run_bootstrap(fit, spec$funs, reps, seed, progress = function(done, total) {
-                    if (!jack) status$setContent(.pl_html_block(sprintf(txt("boot", "running"), done, total)))
+                    if (!jack) status$setContent(.pl_md_block(sprintf(txt("boot", "running"), done, total)))
                     private$.checkpoint()
                 }, tick = private$.tick, method = self$options$resampleMethod)
                 sm <- if (!is.null(run$value)) .pl_capture(.pl_boot_summary(run$value, level, spec)) else NULL
@@ -2173,11 +2173,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .pl_text(lang, "intro", key)
             # What is missing is always said; the welcome text follows Explanations
             # ES: lo que falta siempre se dice; el texto de bienvenida sigue a Explicaciones
-            html <- paste0(
+            html <- .pl_md_join(
                 if (isTRUE(self$options$showExplanations))
-                    paste0(.pl_html_block(txt("what")),
-                           .pl_html_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
-                "<p><strong>", .pl_html_escape(txt(need)), "</strong></p>")
+                    .pl_md_join(.pl_md_block(txt("what")),
+                                .pl_md_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
+                .pl_md_strong(txt(need)))
             self$results$intro$setContent(html)
             for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "reliabilityGuide",
                            "htmtGuide", "vifGuide", "pathsGuide", "structuralGuide", "interpretation", "reproducibility",
@@ -2394,17 +2394,17 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 meas <- jk(meas); struct <- jk(struct); mlines <- jk(mlines); hlines <- jk(hlines)
                 dlines <- jk(dlines); ilines <- jk(ilines); nlines <- jk(nlines)
             }
-            html <- paste0(.pl_html_block(meas, txt("title_measurement")),
-                           if (length(hlines)) .pl_html_block(hlines, txt("title_hoc")) else "",
-                           .pl_html_block(c(struct, mlines), txt("title_structural")),
-                           if (length(dlines)) .pl_html_block(dlines, txt("title_mediation")) else "",
-                           if (length(plines)) .pl_html_block(plines, txt("title_predict")) else "",
-                           if (length(clines)) .pl_html_block(clines, txt("title_compare")) else "",
-                           if (length(ilines)) .pl_html_block(ilines, txt("title_ipma")) else "",
-                           if (length(nlines)) .pl_html_block(nlines, txt("title_nca")) else "",
-                           if (length(glines)) .pl_html_block(glines, txt("title_mga")) else "",
-                           if (length(flines)) .pl_html_block(flines, txt("title_fit")) else "",
-                           .pl_html_block(txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
+            html <- .pl_md_join(.pl_md_block(meas, txt("title_measurement")),
+                           if (length(hlines)) .pl_md_block(hlines, txt("title_hoc")) else "",
+                           .pl_md_block(c(struct, mlines), txt("title_structural")),
+                           if (length(dlines)) .pl_md_block(dlines, txt("title_mediation")) else "",
+                           if (length(plines)) .pl_md_block(plines, txt("title_predict")) else "",
+                           if (length(clines)) .pl_md_block(clines, txt("title_compare")) else "",
+                           if (length(ilines)) .pl_md_block(ilines, txt("title_ipma")) else "",
+                           if (length(nlines)) .pl_md_block(nlines, txt("title_nca")) else "",
+                           if (length(glines)) .pl_md_block(glines, txt("title_mga")) else "",
+                           if (length(flines)) .pl_md_block(flines, txt("title_fit")) else "",
+                           .pl_md_block(txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
                                                   "next_steps_jk" else "next_steps_boot"), txt("title_next")))
             self$results$interpretation$setContent(html)
         },
@@ -2952,9 +2952,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                           private$.negativeLoadings(loadings, function(section, key) .pl_text(lang, section, key)),
                           private$.htmtWarning(txt, quality, sm, model, hocq))
             section <- function(title, items)
-                paste0("<p><strong>", .pl_html_escape(title), "</strong></p>",
-                       .pl_html_list(if (length(items)) items else txt("none")))
-            self$results$keySummary$setContent(paste0(
+                .pl_md_join(.pl_md_strong(title),
+                            .pl_md_list(if (length(items)) items else txt("none")))
+            self$results$keySummary$setContent(.pl_md_join(
                 section(txt("findings"), findings), section(txt("uncertain"), uncertain),
                 section(txt("warnings"), warnings)))
         },
@@ -3008,31 +3008,31 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                        else txt("no_bootstrap"),
                        if (self$options$ncaRun) sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
                        if (self$options$mgaRun && self$options$mgcfa) txt(paste0("mgcfa_", self$options$mgcfaEstimator)))
-            self$results$choicesGuide$setContent(.pl_html_block(paras))
+            self$results$choicesGuide$setContent(.pl_md_block(paras))
         },
 
         .guides = function(lang) {
             if (!self$options$showGuides) return()
             txt <- function(key) .pl_text(lang, "guide", key)
-            self$results$measurementSection$modelGuide$setContent(.pl_html_block(txt("model")))
-            self$results$measurementSection$measurementGuide$setContent(.pl_html_block(txt("measurement")))
-            self$results$measurementSection$reliabilityGuide$setContent(.pl_html_block(c(txt("reliability"), txt("reliability_omega"))))
-            self$results$measurementSection$htmtGuide$setContent(.pl_html_block(txt("htmt")))
-            self$results$measurementSection$vifGuide$setContent(.pl_html_block(txt("vif")))
-            self$results$structuralSection$structuralGuide$setContent(.pl_html_block(c(txt("f2"), txt("vif_struct"), txt("effects"))))
-            self$results$structuralSection$pathsGuide$setContent(.pl_html_block(txt("paths")))
-            self$results$structuralSection$moderationGuide$setContent(.pl_html_block(c(txt("moderation"), txt("moderation_f2"))))
-            self$results$measurementSection$hocGuide$setContent(.pl_html_block(c(txt("hoc"), txt("hoc_htmt"))))
-            self$results$structuralSection$mediationGuide$setContent(.pl_html_block(c(txt("mediation"), txt("mediation_types"))))
-            self$results$ipmaSection$ipmaGuide$setContent(.pl_html_block(c(txt("ipma"), txt("ipma_reading"))))
-            self$results$compareSection$compareGuide$setContent(.pl_html_block(txt("compare")))
-            self$results$ncaSection$ncaGuide$setContent(.pl_html_block(c(txt("nca"), txt("nca_reading"), txt("nca_bottleneck"),
+            self$results$measurementSection$modelGuide$setContent(.pl_md_block(txt("model")))
+            self$results$measurementSection$measurementGuide$setContent(.pl_md_block(txt("measurement")))
+            self$results$measurementSection$reliabilityGuide$setContent(.pl_md_block(c(txt("reliability"), txt("reliability_omega"))))
+            self$results$measurementSection$htmtGuide$setContent(.pl_md_block(txt("htmt")))
+            self$results$measurementSection$vifGuide$setContent(.pl_md_block(txt("vif")))
+            self$results$structuralSection$structuralGuide$setContent(.pl_md_block(c(txt("f2"), txt("vif_struct"), txt("effects"))))
+            self$results$structuralSection$pathsGuide$setContent(.pl_md_block(txt("paths")))
+            self$results$structuralSection$moderationGuide$setContent(.pl_md_block(c(txt("moderation"), txt("moderation_f2"))))
+            self$results$measurementSection$hocGuide$setContent(.pl_md_block(c(txt("hoc"), txt("hoc_htmt"))))
+            self$results$structuralSection$mediationGuide$setContent(.pl_md_block(c(txt("mediation"), txt("mediation_types"))))
+            self$results$ipmaSection$ipmaGuide$setContent(.pl_md_block(c(txt("ipma"), txt("ipma_reading"))))
+            self$results$compareSection$compareGuide$setContent(.pl_md_block(txt("compare")))
+            self$results$ncaSection$ncaGuide$setContent(.pl_md_block(c(txt("nca"), txt("nca_reading"), txt("nca_bottleneck"),
                                                                          txt("nca_combined"))))
-            self$results$predictSection$predictGuide$setContent(.pl_html_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
+            self$results$predictSection$predictGuide$setContent(.pl_md_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
                                                                  txt("predict_power"), txt("cvpat"))))
-            self$results$mgaSection$mgaGuide$setContent(.pl_html_block(c(txt("mga"), txt("micom"), txt("mgcfa"), txt("mgd"),
+            self$results$mgaSection$mgaGuide$setContent(.pl_md_block(c(txt("mga"), txt("micom"), txt("mgcfa"), txt("mgd"),
                                                                                     txt("mga_cautions"))))
-            self$results$fitSection$fitGuide$setContent(.pl_html_block(c(txt("fit"), txt("fit_saturated"), txt("fit_not_shown"))))
+            self$results$fitSection$fitGuide$setContent(.pl_md_block(c(txt("fit"), txt("fit_saturated"), txt("fit_not_shown"))))
         },
 
         # ---------------------------------------------------------------------
@@ -3051,7 +3051,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             # text (Archie's request).
             # ES: Las versiones van como comentario del código, no en el
             # texto del informe (a pedido de Archie).
-            self$results$reproducibility$setContent(.pl_html_block(txt("code")))
+            self$results$reproducibility$setContent(.pl_md_block(txt("code")))
             q <- function(x) paste0("\"", gsub("\"", "\\\\\"", x), "\"")
             cm <- model$cmap[!grepl(.PL_X, names(model$cmap), fixed = TRUE)]
             map_c <- paste0("#   ", cm, " = ", names(cm))

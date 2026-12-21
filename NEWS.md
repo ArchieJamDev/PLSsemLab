@@ -14,6 +14,16 @@ modules. The results do not change.
   in the menu of jamovi 28.21 or later; earlier versions show a generic one.
 * Version 1.3.0 in `DESCRIPTION`, `jamovi/0000.yaml` and `jamovi/plssem.a.yaml`.
 
+## Text results
+
+* **Prose in native `Text` elements** (jamovi 28.3). The introduction, the
+  key findings, the *About Your Choices* and *How to read* guides, the
+  bootstrap status, the interpretation and the reproducibility note were
+  `Html` blocks with tags; they are `Text` elements with plain Markdown now
+  (bold headings, lists, paragraphs), styled by jamovi's theme. The four state
+  caches keep `Html` because they hold data, not prose. `jmvcore (>= 28.3)` in
+  `DESCRIPTION`; `minApp` was already 28.14.0.
+
 ## Path diagram
 
 * **Color of significant paths.** *Significant paths in color* (off by default,

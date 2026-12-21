@@ -78,28 +78,39 @@
 }
 
 # -----------------------------------------------------------------------------
-# .pl_html_escape() / .pl_html_block() / .pl_html_list()
+# .pl_md_escape() / .pl_md_strong() / .pl_md_block() / .pl_md_list() / .pl_md_join()
 #
-# Small HTML builders for the Html results.
-# ES: Constructores HTML pequeños para los resultados Html.
+# Markdown builders for the Text results (jamovi 28.3). The prose is plain
+# Markdown: no HTML and no inline styles, so jamovi's theme styles it.
+# Characters that Markdown would read as formatting are escaped.
+# ES: Constructores de Markdown para los resultados Text (jamovi 28.3). La
+# prosa es Markdown simple, sin HTML ni estilos en línea.
 # -----------------------------------------------------------------------------
-.pl_html_escape <- function(x) {
-    x <- gsub("&", "&amp;", x, fixed = TRUE)
+.pl_md_escape <- function(x) {
+    x <- gsub("\\", "\\\\", as.character(x), fixed = TRUE)
+    x <- gsub("([*_~`\\[\\]|])", "\\\\\\1", x, perl = TRUE)
     x <- gsub("<", "&lt;", x, fixed = TRUE)
-    gsub(">", "&gt;", x, fixed = TRUE)
+    x <- gsub("\r?\n", " ", x, perl = TRUE)
+    x <- sub("^(\\s*)([0-9]+)([.)])", "\\1\\2\\\\\\3", x, perl = TRUE)
+    sub("^(\\s*)([-+#>])", "\\1\\\\\\2", x, perl = TRUE)
 }
 
-.pl_html_block <- function(paragraphs, title = NULL) {
-    body <- paste0("<p>", .pl_html_escape(paragraphs), "</p>", collapse = "")
-    if (!is.null(title))
-        body <- paste0("<h3>", .pl_html_escape(title), "</h3>", body)
-    paste0("<div>", body, "</div>")
+.pl_md_strong <- function(x) paste0("**", .pl_md_escape(x), "**")
+
+# Paragraphs, with an optional bold title line first.
+.pl_md_block <- function(paragraphs, title = NULL) {
+    body <- paste0(.pl_md_escape(paragraphs), collapse = "\n\n")
+    if (!is.null(title)) body <- paste0(.pl_md_strong(title), "\n\n", body)
+    body
 }
 
-.pl_html_list <- function(items, ordered = FALSE) {
-    tag <- if (ordered) "ol" else "ul"
-    paste0("<", tag, ">", paste0("<li>", .pl_html_escape(items), "</li>", collapse = ""), "</", tag, ">")
+.pl_md_list <- function(items, ordered = FALSE) {
+    items <- .pl_md_escape(items)
+    paste0(if (ordered) paste0(seq_along(items), ". ") else "- ", items, collapse = "\n")
 }
+
+# Blocks of Markdown joined by a blank line; empty ones are left out.
+.pl_md_join <- function(...) paste(Filter(nzchar, c(...)), collapse = "\n\n")
 
 # -----------------------------------------------------------------------------
 # .pl_capture()

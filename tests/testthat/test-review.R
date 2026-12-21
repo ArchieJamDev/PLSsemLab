@@ -53,7 +53,7 @@ test_that("the diagram takes its colours from jamovi's theme only", {
 })
 
 test_that("the prose blocks carry no inline styles", {
-    block <- get(".pl_html_block", envir = asNamespace("PLSsemLab"))
+    block <- get(".pl_md_block", envir = asNamespace("PLSsemLab"))
     expect_false(grepl("style=", block("A paragraph."), fixed = TRUE))
     expect_false(grepl("style=", block("A paragraph.", title = "A title"), fixed = TRUE))
 })

@@ -88,7 +88,7 @@
     d$y <- factor(d$c2, levels = rev(lv))
     d$value <- ifelse(is.finite(d$upper), d$upper, d$htmt)
     d$label <- ifelse(is.na(d$htmt), "\u2014",
-                      ifelse(is.finite(d$upper), sprintf("%.2f\n(\u2264 %.2f)", d$htmt, d$upper), sprintf("%.2f", d$htmt)))
+                      ifelse(is.finite(d$upper), sprintf("%.3f\n(\u2264 %.3f)", d$htmt, d$upper), sprintf("%.3f", d$htmt)))
     d$band <- ifelse(is.na(d$value), "na", ifelse(d$value < 0.85, "ok", ifelse(d$value < 0.90, "similar", "doubt")))
     alpha <- c(ok = 0.12, similar = 0.45, doubt = 0.85, na = 0)
     p <- ggplot2::ggplot(d, ggplot2::aes(x = x, y = y)) +

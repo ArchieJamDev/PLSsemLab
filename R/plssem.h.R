@@ -67,8 +67,8 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             sigColorOn = FALSE,
             sigColor = "#d95f02",
             edgeLabels = TRUE,
-            edgeLabelSize = 0.8,
-            edgeDigits = 2,
+            edgeLabelSize = 0.6,
+            edgeDigits = 3,
             omegaCfa = FALSE,
             mardia = FALSE,
             showKeySummary = TRUE,
@@ -460,13 +460,13 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 edgeLabelSize,
                 min=0.3,
                 max=3,
-                default=0.8)
+                default=0.6)
             private$..edgeDigits <- jmvcore::OptionInteger$new(
                 "edgeDigits",
                 edgeDigits,
                 min=0,
                 max=4,
-                default=2)
+                default=3)
             private$..omegaCfa <- jmvcore::OptionBool$new(
                 "omegaCfa",
                 omegaCfa,
@@ -3346,8 +3346,8 @@ plssem <- function(
     sigColorOn = FALSE,
     sigColor = "#d95f02",
     edgeLabels = TRUE,
-    edgeLabelSize = 0.8,
-    edgeDigits = 2,
+    edgeLabelSize = 0.6,
+    edgeDigits = 3,
     omegaCfa = FALSE,
     mardia = FALSE,
     showKeySummary = TRUE,

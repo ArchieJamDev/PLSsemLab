@@ -28,7 +28,7 @@
 #   or NULL; model - internal names; indicators - show them; caption.
 # Output: list(vars, pars, caption, n_layers, n_rows) for image$state.
 # ES: Salida: lista con variables, parámetros y leyenda para image$state.
-.pl_sem_state <- function(blocks, loadings, paths, r2, sm, model, indicators = TRUE, caption = "", hocq = NULL) {
+.pl_sem_state <- function(blocks, loadings, paths, r2, sm, model, indicators = TRUE, caption = "", hocq = NULL, digits = 3) {
     # Higher-order constructs are drawn as constructs whose lower-order
     # constructs stand before them, linked by loadings (reflective) or
     # weights (formative).
@@ -41,7 +41,7 @@
     # Construct node names carry their R² (semPlot draws the name as label).
     # ES: El nombre del nodo lleva su R² (semPlot dibuja el nombre).
     node <- stats::setNames(vapply(lab, function(x)
-        if (!is.null(r2v[x]) && is.finite(r2v[x])) paste0(x, "\nR\u00b2 = ", formatC(r2v[[x]], format = "f", digits = 2)) else x, ""), lab)
+        if (!is.null(r2v[x]) && is.finite(r2v[x])) paste0(x, "\nR\u00b2 = ", formatC(r2v[[x]], format = "f", digits = digits)) else x, ""), lab)
     sig_of <- function(name, tab) {
         if (is.null(sm) || is.null(sm[[tab]])) return(NA)
         r <- sm[[tab]][sm[[tab]]$name == name, , drop = FALSE]
@@ -127,7 +127,7 @@
     # top to bottom: indicator boxes side by side need a wider step
     # ES: de arriba abajo, las cajas lado a lado necesitan más separación
     tb <- .pl_sem_coords(lay$nodes, simple_lay, node, pars, vars, gap = 1.3, step = 0.9, side = 1.7,
-                         row_off = 2.5, row_extra = 3.1, min_body = 2.3, layer = 1.4)
+                         row_off = 2.5, row_extra = 3.1, min_body = 2.3, layer = 1.4, push = FALSE)
     list(vars = vars, pars = pars, mods = mods, caption = caption, x = xy$x, y = xy$y, x_tb = -tb$y, y_tb = -tb$x,
          n_layers = length(unique(lay$nodes$layer)), n_rows = max(table(lay$nodes$layer)),
          n_ind = length(unique(man)), boot = !is.null(sm))
@@ -144,7 +144,8 @@
 # izquierda, de terminales a la derecha y de intermedios (formativos o
 # reflectivos) en una fila arriba.
 .pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 4,
-                           row_off = 2.1, row_extra = 2.4, min_body = 1.5, layer = 1.6) {
+                           row_off = 2.1, row_extra = 2.4, min_body = 1.5, layer = 1.6,
+                           push = TRUE) {
     x <- stats::setNames(rep(0, nrow(vars)), vars$name)
     y <- x
     sides <- .pl_sem_sides(nodes, simple, node, pars)
@@ -180,6 +181,7 @@
         }
     }
     x <- .pl_sem_slide_rows(x, y, node, nodes, sides, simple, step)
+    if (push) y <- .pl_sem_push_rows(x, y, node, nodes, sides, simple, step)
     list(x = unname(x), y = unname(y))
 }
 
@@ -321,6 +323,41 @@
     x
 }
 
+# A path can still cross the coefficients of a row, which stand between the
+# boxes and the construct: the row moves away from its construct until no path
+# touches the boxes nor the band of the coefficients (left-to-right diagram).
+# ES: Una ruta aún puede cruzar los coeficientes de una fila, que van entre
+# las cajas y el constructo: la fila se aleja de su constructo hasta que
+# ninguna ruta toque las cajas ni la franja de los coeficientes.
+.pl_sem_push_rows <- function(x, y, node, nodes, sides, simple, step) {
+    seg <- simple[simple$from %in% names(node) & simple$to %in% names(node), , drop = FALSE]
+    t <- seq(0, 1, length.out = 200)
+    for (cl in nodes$label) {
+        v <- sides[[cl]]$top
+        if (!length(v)) next
+        nm <- node[[cl]]
+        dir <- if (y[[v[1]]] > y[[nm]]) 1 else -1
+        others <- setdiff(names(x), c(v, nm))
+        free <- function(yy) {
+            for (i in seq_len(nrow(seg))) {
+                a <- node[[seg$from[i]]]; b <- node[[seg$to[i]]]
+                px <- x[[a]] + t * (x[[b]] - x[[a]])
+                py <- y[[a]] + t * (y[[b]] - y[[a]])
+                near <- px > min(x[v]) - step * 0.6 & px < max(x[v]) + step * 0.6
+                # from 0.45 beyond the boxes to 0.95 toward the construct
+                # ES: de 0.45 por fuera de las cajas a 0.95 hacia el constructo
+                d <- (py - yy) * dir
+                if (any(near & d < 0.45 & d > -0.95)) return(FALSE)
+            }
+            !any(vapply(others, function(o) any(abs(x[[o]] - x[v]) < step + 0.5) && abs(y[[o]] - yy) < 1, TRUE))
+        }
+        y0 <- y[[v[1]]]
+        ok <- Filter(free, y0 + dir * seq(0, 4, by = 0.1))
+        if (length(ok)) y[v] <- ok[1]
+    }
+    y
+}
+
 # A semPlotModel from the state; slots are filled by name so that a semPlot
 # release with more slots still gets a valid object.
 # ES: Un semPlotModel a partir del estado; las ranuras se llenan por nombre.
@@ -341,6 +378,10 @@
     args <- args[!vapply(args, is.null, TRUE)]
     do.call(methods::new, args)
 }
+
+# Line width of a coefficient of 1 (a coefficient of 0 has width 1).
+# ES: Grosor de un coeficiente de 1 (uno de 0 tiene grosor 1).
+.PL_EDGE_MAX <- 5
 
 # Colour for the significant paths, or NULL when the option is off or the
 # value is not a #rrggbb string.
@@ -481,7 +522,7 @@
     soft <- theme$fill[2]
     back <- theme$fill[1]
     m <- .pl_sem_model(state)
-    digits <- if (is.null(opts$edgeDigits)) 2 else as.integer(opts$edgeDigits)
+    digits <- if (is.null(opts$edgeDigits)) 3 else as.integer(opts$edgeDigits)
     labels <- formatC(p$est, format = "f", digits = digits)
     labels[!is.na(p$sig) & p$sig] <- paste0(labels[!is.na(p$sig) & p$sig], "*")
     if (isFALSE(opts$edgeLabels)) labels <- rep("", length(labels))
@@ -492,18 +533,22 @@
     # ES: Rutas y pesos no significativos van discontinuos.
     dashed <- !is.na(p$sig) & !p$sig & !isFALSE(opts$nonsigDashed)
     m@Pars$fixed <- dashed
-    # Significant structural paths take the colour the user picked; with the
-    # option off they keep the theme's ink. Weights and loadings keep the ink.
-    # ES: las rutas estructurales significativas toman el color elegido
+    # Every arrow marked as significant (*) takes the colour the user picked:
+    # structural paths, weights and the links of a higher-order construct with
+    # its dimensions. First-order loadings are not tested and keep the ink.
+    # ES: toda flecha significativa (*) toma el color elegido: rutas, pesos y
+    # los vínculos de un constructo de orden superior con sus dimensiones. Las
+    # cargas de primer orden no se contrastan y conservan la tinta.
     sig_col <- .pl_sig_color(opts)
     edge_col <- rep(ink, nrow(p))
-    if (!is.null(sig_col)) edge_col[p$kind == "path" & !is.na(p$sig) & p$sig] <- sig_col
+    if (!is.null(sig_col)) edge_col[!is.na(p$sig) & p$sig] <- sig_col
     xy <- cbind(state$x, state$y)
     layout <- switch(if (is.null(opts$diagramLayout)) "treeLR" else opts$diagramLayout,
                      treeLR = list(xy, 1), treeTB = list(cbind(state$x_tb, state$y_tb), 1),
                      circle = list("circle2", 1), spring = list("spring", 1))
     if (is.null(state$x)) layout[[1]] <- "tree2"
     by_est <- !identical(opts$edgeWidth, "uniform")
+    edge_max <- max(1, abs(p$est), abs(as.numeric(state$mods$est)), na.rm = TRUE)
     geom <- .pl_sem_geometry(state, opts, width, height)
     unit <- geom$unit; lat_w <- geom$lat_w; lat_h <- geom$lat_h
     man_w <- geom$man_w; man_h <- geom$man_h; meas_cex <- geom$meas_cex
@@ -515,23 +560,31 @@
                       sizeMan = man_w / unit, sizeMan2 = man_h / unit,
                       nCharNodes = 0, label.cex = if (is.null(opts$nodeLabelSize)) 1 else opts$nodeLabelSize,
                       label.scale = FALSE,
-                      edge.label.cex = (if (is.null(opts$edgeLabelSize)) 0.8 else opts$edgeLabelSize) *
+                      edge.label.cex = (if (is.null(opts$edgeLabelSize)) 0.6 else opts$edgeLabelSize) *
                           ifelse(p$kind == "path", 1, meas_cex),
                       residuals = FALSE, intercepts = FALSE, thresholds = FALSE, exoCov = FALSE,
                       color = list(lat = soft, man = back),
                       border.color = ink, label.color = ink, edge.color = edge_col,
                       edge.label.color = ink, edge.label.bg = back,
                       fixedStyle = 2, freeStyle = 1,
-                      fade = FALSE, esize = if (by_est) 6 else 1.6, asize = 2.6,
+                      fade = FALSE, esize = if (by_est) .PL_EDGE_MAX else 1.6, asize = 2.6,
+                      # one scale for every arrow: width grows in proportion to
+                      # |coefficient|, from 0 to 1. By default qgraph draws the
+                      # lower three quarters of the coefficients at one width
+                      # when the diagram has more than 20 arrows (its `cut`).
+                      # ES: una sola escala: el grosor crece con |coeficiente|.
+                      # Con más de 20 flechas, qgraph dibuja por defecto tres
+                      # cuartas partes de los coeficientes con el mismo grosor.
+                      cut = 0, minimum = 0, maximum = edge_max,
                       edge.label.position = lab_pos,
                       curvePivot = TRUE, mar = c(if (!isFALSE(opts$diagramCaption)) 7 else 3, 3, if (nzchar(opts$diagramTitle %or% "")) 6 else 3, 3),
                       bg = back, DoNotPlot = FALSE)
     if (nrow(mods))
         .pl_draw_moderation(g, mods, state$vars$name, labels = !isFALSE(opts$edgeLabels), digits = digits,
                             dashed = !isFALSE(opts$nonsigDashed), col = ink, sig_col = sig_col, ink = ink, back = back,
-                            lwd_max = if (by_est) max(abs(c(p$est[p$kind == "path"], mods$est))) else NA,
+                            lwd_max = if (by_est) edge_max else NA,
                             lat_w = lat_w, lat_h = lat_h,
-                            cex = if (is.null(opts$edgeLabelSize)) 0.8 else opts$edgeLabelSize)
+                            cex = if (is.null(opts$edgeLabelSize)) 0.6 else opts$edgeLabelSize)
     if (nzchar(opts$diagramTitle %or% ""))
         graphics::title(main = opts$diagramTitle, col.main = ink, font.main = 1, cex.main = 1.1, line = 0.5)
     if (!isFALSE(opts$diagramCaption) && nzchar(state$caption))
@@ -555,6 +608,12 @@
     xy <- tryCatch(g$layout, error = function(e) NULL)
     if (is.null(xy) || nrow(xy) != length(names)) return(invisible(FALSE))
     at <- function(n) xy[match(n, names), ]
+    # qgraph scales widths and labels with the plot region (its normC); the
+    # same factor keeps these arrows equal to its own
+    # ES: qgraph escala grosores y etiquetas con la región de dibujo; el mismo
+    # factor iguala estas flechas a las suyas
+    scale <- sqrt(sum(graphics::par("pin")^2)) / sqrt(7^2 + 7^2)
+    cex <- cex * scale
     rx <- abs(diff(graphics::grconvertX(c(0, lat_w / 2), "device", "user")))
     ry <- abs(diff(graphics::grconvertY(c(0, lat_h / 2), "device", "user")))
     for (j in seq_len(nrow(mods))) {
@@ -568,10 +627,10 @@
         r <- 1 / sqrt((u[1] / rx)^2 + (u[2] / ry)^2)
         start <- m + u * min(r, 0.8 * len)
         nonsig <- !is.na(mods$sig[j]) && !mods$sig[j]
-        lwd <- if (is.na(lwd_max) || lwd_max <= 0) 1.6 else max(1.4, 6 * abs(mods$est[j]) / lwd_max)
+        lwd <- if (is.na(lwd_max) || lwd_max <= 0) 1.6 else 1 + (.PL_EDGE_MAX - 1) * abs(mods$est[j]) / lwd_max
         arrow_col <- if (!is.null(sig_col) && !is.na(mods$sig[j]) && mods$sig[j]) sig_col else col
         graphics::arrows(start[1], start[2], end[1], end[2], length = 0.13, angle = 25, col = arrow_col,
-                         lwd = lwd, lty = if (dashed && nonsig) 2 else 1)
+                         lwd = lwd * scale, lty = if (dashed && nonsig) 2 else 1)
         if (labels) {
             lab <- formatC(mods$est[j], format = "f", digits = digits)
             if (!is.na(mods$sig[j]) && mods$sig[j]) lab <- paste0(lab, "*")

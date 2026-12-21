@@ -27,10 +27,21 @@ modules. The results do not change.
 ## Path diagram
 
 * **Color of significant paths.** *Significant paths in color* (off by default,
-  needs the bootstrap) draws the significant structural paths and moderation
-  arrows in the color chosen with the picker; weights and loadings keep the
-  theme's ink, and non-significant paths stay dashed. Off, the diagram follows
-  jamovi's theme as before.
+  needs the bootstrap) draws every arrow marked with * in the color chosen with
+  the picker: structural paths, moderations, weights and the links between a
+  higher-order construct and its dimensions. First-order loadings are not
+  tested and keep the theme's ink; non-significant arrows stay dashed. Off, the
+  diagram follows jamovi's theme as before.
+* **Line width follows the coefficient.** All arrows share one scale, from 0 to
+  1 in absolute value. With more than 20 arrows, qgraph's default drew the lower
+  three quarters of the coefficients at one width, so 0.87 looked much thinner
+  than 0.92.
+* **Rows of indicators clear the paths.** A row moves away from its construct
+  until no path crosses its boxes or its coefficients.
+* **Three decimals by default** (was two) in the coefficients and the R² of the
+  diagram, whose *Decimals* option now covers both, and in the HTMT plot. The
+  coefficients are smaller by default (0.6, was 0.8), and the moderation
+  coefficient is drawn at the same size as the others.
 * **More room between the indicators and their construct.** The visible part of
   a measurement arrow keeps at least 100 px in the left-to-right diagram, also
   in wide models (the image can reach 1500 px), and the rows of indicators

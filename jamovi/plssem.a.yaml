@@ -682,14 +682,14 @@ options:
     type: Number
     min: 0.3
     max: 3
-    default: 0.8
+    default: 0.6
 
   - name: edgeDigits
     title: Decimals
     type: Integer
     min: 0
     max: 4
-    default: 2
+    default: 3
 
   # McDonald's omega from a one-factor CFA of each reflective construct
   # (lavaan, the engine of jamovi's own CFA), estimated outside the PLS

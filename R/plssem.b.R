@@ -2097,7 +2097,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 caption <- paste(caption, .pl_text(lang, "labels", "diagram_moderation"))
             st <- .pl_sem_state(blocks, loadings, path_tab, r2_tab, sm, model,
                                 indicators = isTRUE(self$options$diagramIndicators), caption = caption,
-                                hocq = hocq)
+                                hocq = hocq, digits = as.integer(self$options$edgeDigits))
             # Size: wider with more layers of constructs, taller with more
             # indicators per layer (left to right) or the reverse.
             # ES: Tamaño según capas de constructos e indicadores.

@@ -143,7 +143,7 @@
 # constructos en columnas por profundidad; indicadores de exógenos a la
 # izquierda, de terminales a la derecha y de intermedios (formativos o
 # reflectivos) en una fila arriba.
-.pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 2.8,
+.pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 3.3,
                            row_off = 1.5, row_extra = 1.8, min_body = 1.5, layer = 1.6) {
     x <- stats::setNames(rep(0, nrow(vars)), vars$name)
     y <- x
@@ -376,7 +376,7 @@
     tb <- identical(opts$diagramLayout, "treeTB")
     gx <- if (tb) state$x_tb else state$x
     gy <- if (tb) state$y_tb else state$y
-    geo <- if (tb) list(side = 1.7, step = 1.3, gap = 0.6) else list(side = 2.8, step = 1.4, gap = 0.62)
+    geo <- if (tb) list(side = 1.7, step = 1.3, gap = 0.6) else list(side = 3.3, step = 1.4, gap = 0.62)
     ppx <- 0.84 * width / (diff(range(gx)) + 1.6)
     ppy <- 0.80 * height / (diff(range(gy)) + 1)
     man_w <- max(58, min(70 * km, 0.85 * (if (tb) geo$step * ppx else min(geo$step * ppx, 0.75 * geo$side * ppx))))
@@ -385,7 +385,7 @@
     lat_h <- max(34, min(56 * kl, 0.9 * ppy))
     # Room for the measurement labels: in a crowded model (wide, capped at
     # 1100 px for the PDF export) the ellipse narrows so the gap between an
-    # indicator column and its construct keeps about 46 px, and the labels
+    # indicator column and its construct keeps about 66 px, and the labels
     # shrink when even that is not possible.
     # ES: Espacio para las etiquetas de medida: en un modelo apretado la
     # elipse se angosta para dejar unos 46 px entre la columna de indicadores
@@ -393,9 +393,9 @@
     meas_cex <- 0.9
     if (!tb) {
         side_px <- geo$side * ppx
-        lat_w <- max(70, min(lat_w, 2 * (side_px - man_w / 2 - 46)))
+        lat_w <- max(70, min(lat_w, 2 * (side_px - man_w / 2 - 66)))
         gap_px <- side_px - man_w / 2 - lat_w / 2
-        meas_cex <- 0.9 * max(0.7, min(1, gap_px / 46))
+        meas_cex <- 0.9 * max(0.7, min(1, gap_px / 66))
     }
     list(tb = tb, gx = gx, gy = gy, ppx = ppx, ppy = ppy, unit = unit,
          lat_w = lat_w, lat_h = lat_h, man_w = man_w, man_h = man_h, meas_cex = meas_cex)

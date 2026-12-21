@@ -20,10 +20,11 @@ test_that("the interface offers the Explanations checkbox", {
 
 test_that("the introduction and every guide block follow Explanations", {
   r <- paste(read_jamovi("plssem.r.yaml"), collapse = "\n")
-  guides <- gregexpr("visible: \\(showGuides", r)[[1]]
-  n_guides <- sum(guides > 0)
-  n_follow <- length(gregexpr("visible: \\(showExplanations && showGuides", r)[[1]])
-  expect_equal(n_follow, n_guides)
+  # No guide block may depend on showGuides alone any more.
+  # ES: Ningún bloque de guía depende solo de showGuides.
+  expect_false(grepl("visible: \\(showGuides", r))
+  n_follow <- lengths(regmatches(r, gregexpr("visible: \\(showExplanations && showGuides", r)))
+  expect_equal(n_follow, 16)
   expect_match(r, "visible: \\(showExplanations && showChoicesGuide\\)")
   expect_match(r, "name: intro\\n    title: PLS-SEM\\n    type: Html\\n    visible: \\(showExplanations\\)")
 })

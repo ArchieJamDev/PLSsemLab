@@ -689,9 +689,6 @@
             "Drawn": [
                 "Extraídas"
             ],
-            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition.": [
-                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición."
-            ],
             "Each coefficient is the change in the outcome construct, in standard deviations, when the predictor increases by one standard deviation and the other predictors of the same outcome stay constant. R² is the share of the outcome's variance explained by its predictors. Common misreading: treating a large coefficient as significant. Significance needs the bootstrap (Bootstrap box): a path is significant at the chosen level when its interval excludes 0.": [
                 "Cada coeficiente es el cambio del constructo resultado, en desviaciones estándar, cuando el predictor aumenta una desviación estándar y los demás predictores del mismo resultado se mantienen constantes. El R² es la proporción de la varianza del resultado explicada por sus predictores. Lectura errónea frecuente: tratar un coeficiente grande como significativo. La significación requiere el bootstrap (caja Bootstrap): una ruta es significativa al nivel elegido cuando su intervalo excluye el 0."
             ],
@@ -1442,9 +1439,6 @@
             "NCA d": [
                 "d del NCA"
             ],
-            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020).": [
-                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020)."
-            ],
             "NCA p": [
                 "p del NCA"
             ],
@@ -1480,9 +1474,6 @@
             ],
             "Needs the bootstrap": [
                 "Necesita el bootstrap"
-            ],
-            "Negligible (d < 0.1)": [
-                "Despreciable (d < 0.1)"
             ],
             "Neither": [
                 "Ninguna de las dos"
@@ -2054,9 +2045,6 @@
             "Resampling: jackknife, %d leave-one-out estimations; t intervals at %s%% from the jackknife standard error (Efron & Tibshirani, 1993, see references). The jackknife is deterministic (no seed) but approximates the bootstrap only for smooth statistics and tends to give wider or less accurate intervals for skewed ones such as indirect effects and HTMT; the PLS-SEM literature recommends the bootstrap (Hair et al., 2019, see references), so use the jackknife to compare, not as the main result. Each estimation drops one case, so with large samples it takes as many estimations as cases.": [
                 "Remuestreo: jackknife, %d estimaciones dejando un caso fuera; intervalos t al %s%% a partir del error estándar jackknife (Efron y Tibshirani, 1993, véanse las referencias). El jackknife es determinista (sin semilla), pero aproxima al bootstrap solo en estadísticos suaves y tiende a dar intervalos más anchos o menos precisos en los asimétricos, como los efectos indirectos y el HTMT; la literatura de PLS-SEM recomienda el bootstrap (Hair et al., 2019, véanse las referencias), así que use el jackknife para comparar, no como resultado principal. Cada estimación deja fuera un caso, así que con muestras grandes requiere tantas estimaciones como casos."
             ],
-            "Results reused from an earlier run with the same model, data and bootstrap options; Seconds is the time of that run.": [
-                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; Segundos es el tiempo de esa ejecución."
-            ],
             "RMSE": [
                 "RMSE"
             ],
@@ -2278,9 +2266,6 @@
             ],
             "The CR-FDH line through the peers has a negative slope: there is no ceiling in the upper-left corner, so its effect size is not defined (the permutations that give such a line are left out of the test).": [
                 "La recta CR-FDH por los picos tiene pendiente negativa: no hay techo en la esquina superior izquierda, así que su tamaño del efecto no está definido (las permutaciones que dan una recta así quedan fuera de la prueba)."
-            ],
-            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect, as the mediation section of a later version explains. Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
-                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo, como explicará la sección de mediación de una versión posterior. Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
             ],
             "The effect of %1$s on %2$s is significant only for part of the range of %3$s; Johnson-Neyman points (in standard deviations of %3$s): %4$s.": [
                 "El efecto de %1$s sobre %2$s es significativo solo en parte del rango de %3$s; puntos de Johnson-Neyman (en desviaciones estándar de %3$s): %4$s."
@@ -2506,12 +2491,6 @@
             ],
             "Upper bound below 0.85: distinct constructs": [
                 "Límite superior menor de 0.85: constructos distintos"
-            ],
-            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references).": [
-                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias)."
-            ],
-            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references).": [
-                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias)."
             ],
             "Value": [
                 "Valor"
@@ -2827,6 +2806,72 @@
             ],
             "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
                 "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
+            ],
+            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020). With a negative path, higher levels lower the outcome on average.": [
+                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020). Con una ruta negativa, los niveles más altos bajan el resultado en promedio."
+            ],
+            "Not necessary (d < 0.1)": [
+                "No necesaria (d < 0.1)"
+            ],
+            "Results reused from an earlier run with the same model, data and bootstrap options; the elapsed time is that of that run.": [
+                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; el tiempo indicado es el de aquella ejecución."
+            ],
+            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect (see the mediation table). Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
+                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo (vea la tabla de mediación). Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
+            ],
+            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
+            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
+            "Important, negative effect: raising it lowers the target": [
+                "Importante, efecto negativo: subirlo baja el objetivo"
+            ],
+            "Less important, negative effect: raising it lowers the target": [
+                "Menos importante, efecto negativo: subirlo baja el objetivo"
+            ],
+            "Important, negative effect: raising it lowers the target; total effect not significant": [
+                "Importante, efecto negativo: subirlo baja el objetivo; efecto total no significativo"
+            ],
+            "Less important, negative effect: raising it lowers the target; total effect not significant": [
+                "Menos importante, efecto negativo: subirlo baja el objetivo; efecto total no significativo"
+            ],
+            "Dashed lines: mean size of the importance, on each side of 0, and mean performance of the constructs shown. To the left of the solid line (0), raising the construct lowers the target.": [
+                "Líneas discontinuas: tamaño medio de la importancia, a cada lado del 0, y desempeño medio de los constructos mostrados. A la izquierda de la línea continua (0), subir el constructo baja el objetivo."
+            ],
+            "Negative importance: raising the construct lowers the target. Importance is judged by the size of the effect, without its sign.": [
+                "Importancia negativa: subir el constructo baja el objetivo. La importancia se juzga por el tamaño del efecto, sin su signo."
+            ],
+            "Not a should-have: negative path": [
+                "No es conveniente: ruta negativa"
+            ],
+            "Must-have, with a negative path": [
+                "Imprescindible, con ruta negativa"
+            ],
+            "The most important construct is %s (total effect %s): raising it one point on its scale lowers %s by that amount, on its own scale.": [
+                "El constructo más importante es %s (efecto total %s): subirlo un punto en su escala baja %s en esa cantidad, en su propia escala."
+            ],
+            "%s: constructs with a negative total effect: %s. A higher performance in them goes with a lower target, so raise them only if a lower target is what you want.": [
+                "%s: constructos con efecto total negativo: %s. Un desempeño mayor en ellos va con un objetivo más bajo, así que súbalos solo si lo que busca es bajar el objetivo."
+            ],
+            "Neither must-have nor should-have, with a significant negative path: %s. Raising these constructs lowers the outcome on average. The NCA asks here whether a high outcome needs a high level of the construct; whether it needs a low level is a different question, which this table does not test.": [
+                "Ni imprescindibles ni convenientes, con ruta negativa significativa: %s. Elevar estos constructos baja el resultado en promedio. El NCA pregunta aquí si un resultado alto necesita un nivel alto del constructo; si necesita un nivel bajo es otra pregunta, que esta tabla no prueba."
+            ],
+            "Must-have with a significant negative path: %s. The outcome cannot be high without a minimum level of these constructs, but above it raising them lowers the outcome on average.": [
+                "Imprescindibles con ruta negativa significativa: %s. El resultado no puede ser alto sin un nivel mínimo de estos constructos, pero por encima de él elevarlos baja el resultado en promedio."
+            ],
+            "Both models are rejected, but most of the misfit comes from the structural model: the SRMR is %s with the measurement model alone, below the descriptive 0.08 rule, and %s with your structural paths. Look first for theoretically justified paths that the model leaves out, not for paths that merely improve fit; then check the indicators with low loadings or cross-loadings.": [
+                "Se rechazan ambos modelos, pero la mayor parte del desajuste viene del modelo estructural: el SRMR es %s solo con el modelo de medida, menor que la regla descriptiva de 0.08, y %s con sus rutas estructurales. Busque primero rutas con justificación teórica que el modelo omite, no rutas que solo mejoren el ajuste; después revise los indicadores con cargas bajas o cargas cruzadas."
+            ],
+            "CVPAT: the model predicts significantly worse than %s (loss difference %s, t = %s, p %s in the one-sided test of that direction).": [
+                "CVPAT: el modelo predice significativamente peor que %s (diferencia de pérdida %s, t = %s, p %s en la prueba unilateral en esa dirección)."
+            ],
+            "Path Coefficient": [
+                "Coeficiente de ruta"
+            ],
+            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition. If an exported copy loses the marks, the empty cells above the first number are NN and those below the last one are NA.": [
+                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición. Si una copia exportada pierde las marcas, las celdas vacías por encima del primer número son NN y las de debajo del último son NA."
             ]
         }
     }

@@ -294,8 +294,10 @@
     if (length(rows)) do.call(rbind, rows) else NULL
 }
 
-# HTMT and HTMT2 of those pairs in a stage-2 fit (NA when not computable).
-# ES: HTMT y HTMT2 de esos pares en un ajuste de la etapa 2.
+# HTMT and HTMT2 of those pairs in a stage-2 fit (NA when not computable),
+# with their sign: the resamples need it, the table shows the size.
+# ES: HTMT y HTMT2 de esos pares en un ajuste de la etapa 2, con su signo: lo
+# necesitan las remuestras; la tabla muestra el tamaño.
 .pl_hoc_htmt <- function(fit2, pairs, type = "htmt") {
     m <- tryCatch(cSEM::calculateHTMT(fit2, .type_htmt = type, .only_common_factors = FALSE, .absolute = FALSE),
                   error = function(e) NULL)

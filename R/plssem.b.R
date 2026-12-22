@@ -953,7 +953,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             level <- as.numeric(self$options$ciLevel)
             status <- self$results$bootStatus
             spec <- .pl_boot_spec(blocks, model, fit, self$options, smodel, paths)
-            key <- list("plssem-boot-3", self$options$weightApproach, self$options$resampleMethod, model$syntax, model$modes, smodel$m2$syntax, d, self$options$estimator,
+            key <- list("plssem-boot-4", self$options$weightApproach, self$options$resampleMethod, model$syntax, model$modes, smodel$m2$syntax, d, self$options$estimator,
                         self$options$innerScheme, reps, seed, level,
                         tryCatch(as.character(utils::packageVersion("cSEM")), error = function(e) ""))
             res <- .pl_cached_bootstrap(self$results$cacheStore, key, function() {
@@ -1132,6 +1132,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             table$setNote("range", sprintf(txt("boot", "ipma_note"), .pl_fmt(range[1]), .pl_fmt(range[2]),
                                            txt("labels", paste0("ipma_range_", self$options$ipmaRange))))
             if (isTRUE(r$value$negative)) table$setNote("negative", txt("footnotes", "ipma_negative"))
+            if (any(ip$importance < 0)) table$setNote("effect", txt("footnotes", "ipma_negative_effect"))
             lang <- .pl_lang(self$options)
             for (tg in unique(ip$to)) {
                 item <- self$results$ipmaSection$ipmaPlots$get(key = tg)
@@ -1140,7 +1141,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                        performance = ip$performance[k], stringsAsFactors = FALSE),
                                    title = sprintf(.pl_text(lang, "labels", "ipma_title"), tg),
                                    x_lab = .pl_text(lang, "labels", "ipma_x"), y_lab = .pl_text(lang, "labels", "ipma_y"),
-                                   caption = .pl_text(lang, "labels", "ipma_caption")))
+                                   caption = .pl_text(lang, "labels", if (any(ip$importance[k] < 0)) "ipma_caption_neg"
+                                                                      else "ipma_caption")))
             }
             list(table = ip, range = range, negative = r$value$negative, boot = !is.null(sm))
         },
@@ -1227,6 +1229,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     if (nrow(pr) == 1 && is.finite(pr$lower)) sig <- pr$lower > 0 || pr$upper < 0
                 }
                 reading <- if (is.na(sig)) (if (nec) "nca_must_noboot" else "nca_not_must_noboot")
+                           # a significant negative path lowers the outcome: never a should-have
+                           # ES: una ruta negativa significativa baja el resultado: nunca es un conveniente
+                           else if (sig && isTRUE(est < 0)) (if (nec) "nca_both_neg" else "nca_should_neg")
                            else if (nec && sig) "nca_both" else if (nec) "nca_must" else if (sig) "nca_should" else "nca_neither"
                 comb$setRow(rowKey = paste(tg, cn, sep = "::"),
                             values = list(path = est, pathSig = if (is.na(sig)) "\u2014" else lab(if (sig) "yes" else "no"),
@@ -2287,8 +2292,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (is.null(hp)) return(NULL)
             table <- self$results$measurementSection$hocHtmt
             csem_like <- !identical(smodel$m2$approach, "disjoint")
-            hp$htmt <- if (csem_like) NA_real_ else .pl_hoc_htmt(sfit, hp)
-            hp$htmt2 <- if (csem_like) NA_real_ else .pl_hoc_htmt(sfit, hp, "htmt2")
+            hp$htmt <- if (csem_like) NA_real_ else abs(.pl_hoc_htmt(sfit, hp))
+            hp$htmt2 <- if (csem_like) NA_real_ else abs(.pl_hoc_htmt(sfit, hp, "htmt2"))
             single <- vapply(smodel$blocks, function(b) length(b$vars) == 1, TRUE)
             single <- vapply(smodel$blocks, `[[`, "", "label")[single]
             for (k in seq_len(nrow(hp))) {
@@ -2669,11 +2674,13 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 ns <- !is.na(r$sig) & !r$sig
                 pr <- r$from[r$quadrant == "q_priority" & !ns]
                 pr_ns <- r$from[r$quadrant == "q_priority" & ns]
-                top <- r$from[which.max(r$importance)]
+                neg <- r$importance < 0
+                j <- which.max(abs(r$importance))
                 out <- c(out, if (length(pr)) sprintf(txt("ipma_priority"), tg, paste(pr, collapse = ", "))
-                              else sprintf(txt("ipma_no_priority"), tg),
+                              else if (!all(neg)) sprintf(txt("ipma_no_priority"), tg),
                          if (length(pr_ns)) sprintf(txt("ipma_priority_ns"), paste(pr_ns, collapse = ", ")),
-                         sprintf(txt("ipma_top"), top, .pl_fmt(max(r$importance)), tg))
+                         sprintf(txt(if (neg[j]) "ipma_top_neg" else "ipma_top"), r$from[j], .pl_fmt(r$importance[j]), tg),
+                         if (any(neg)) sprintf(txt("ipma_neg"), tg, paste(r$from[neg], collapse = ", ")))
             }
             c(out, if (!isTRUE(ipm$boot)) txt("ipma_no_boot_interp"), txt("ipma_caution"), txt("ipma_next"))
         },
@@ -2714,6 +2721,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 if (any(both)) out <- c(out, sprintf(txt("nca_combo_both"), lst(both)))
                 if (any(must)) out <- c(out, sprintf(txt("nca_combo_must"), lst(must)))
                 if (any(should)) out <- c(out, sprintf(txt("nca_combo_should"), lst(should)))
+                both_neg <- tb$reading == "nca_both_neg"
+                neg <- tb$reading == "nca_should_neg"
+                if (any(both_neg)) out <- c(out, sprintf(txt("nca_combo_both_neg"), lst(both_neg)))
+                if (any(neg)) out <- c(out, sprintf(txt("nca_combo_neg"), lst(neg)))
             } else {
                 out <- c(out, txt("nca_no_boot_interp"))
             }
@@ -2764,8 +2775,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             cv <- prd$cvpat[prd$cvpat$group == "all", ]
             for (b in c("IA", "LM")) {
                 r <- cv[cv$bench == b, ]
-                out <- c(out, sprintf(txt(if (r$p < 0.05 && r$diff < 0) "cvpat_better" else "cvpat_not"),
-                                      txt(paste0("bench_long_", b)), .pl_fmt(r$diff), .pl_fmt(r$t), .pl_fmt_p(r$p)))
+                # the test is one-sided (PLS better): its other tail says
+                # whether the benchmark predicts better
+                # ES: la prueba es unilateral (PLS mejor): la otra cola dice si
+                # la referencia predice mejor
+                worse <- isTRUE(r$diff > 0 && 1 - r$p < 0.05)
+                out <- c(out, sprintf(txt(if (r$p < 0.05 && r$diff < 0) "cvpat_better" else if (worse) "cvpat_worse" else "cvpat_not"),
+                                      txt(paste0("bench_long_", b)), .pl_fmt(r$diff), .pl_fmt(r$t),
+                                      .pl_fmt_p(if (worse) 1 - r$p else r$p)))
             }
             r <- cv[cv$bench == "ALT", ]
             if (nrow(r) == 1) {
@@ -2830,7 +2847,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             est <- ft[ft$model == "estimated", ]; sat <- ft[ft$model == "saturated", ]
             srmr_e <- est$value[est$measure == "SRMR"]
             if (any(est$reject)) {
+                srmr_s <- sat$value[sat$measure == "SRMR"]
+                # Both rejected: when only the estimated model breaks the
+                # descriptive 0.08 rule, the misfit is mostly structural.
+                # ES: Rechazados ambos: si solo el estimado incumple la regla
+                # descriptiva de 0.08, el desajuste es sobre todo estructural.
+                mostly <- !isTRUE(omf$same) && isTRUE(.pl_shown(srmr_s) < 0.08 && .pl_shown(srmr_e) >= 0.08)
                 out <- c(out, if (!any(sat$reject) && !isTRUE(omf$same)) txt("fit_structural_blame")
+                              else if (mostly) sprintf(txt("fit_mostly_structural"), .pl_fmt(srmr_s), .pl_fmt(srmr_e))
                               else txt("fit_measurement_blame"))
                 if (srmr_e < 0.08) out <- c(out, txt("fit_srmr_low_reject"))
             }

@@ -179,6 +179,10 @@ carry every rule below in full.
 - cSEM 0.7.1 `predict(.test_data = ...)` returns the target residuals as
   the benchmark's (benchmark not applied); its CV mode applies it. The
   module refits the benchmark approach on each training fold.
+- Negative relationships: the resampled HTMT keeps its sign, so its upper bound
+  goes through `.pl_htmt_upper()`; any reading of a path or total effect
+  ("important", "should-have", "raises") must look at the sign.
+  `tests/testthat/test-negative-effects.R` turns a scale around and compares.
 - Keep private users' names out of the repository (credit only with their
   consent).
 

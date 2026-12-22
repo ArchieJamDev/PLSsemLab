@@ -2509,7 +2509,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                                     `type`="text"),
                                 list(
                                     `name`="path", 
-                                    `title`="Path", 
+                                    `title`="Path Coefficient", 
                                     `type`="number"),
                                 list(
                                     `name`="pathSig", 

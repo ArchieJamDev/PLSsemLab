@@ -1,3 +1,37 @@
+# PLSsemLab 1.3.1 (in development)
+
+## Negative relationships are read correctly
+
+* **Upper bound of the HTMT.** With two constructs that correlate negatively,
+  the bootstrap bound kept the sign (HTMT 0.422, bound -0.359), so the pair was
+  always read as distinct, also with an HTMT of 0.95. The bound is now that of
+  the size of the HTMT, in the table, the plot, the main findings and the
+  higher-order constructs, with the bootstrap and with the jackknife. Turning a
+  scale around no longer changes its discriminant validity. Pairs with a
+  positive correlation do not change. Files saved with an earlier version compute
+  the bootstrap again when their analysis is run, instead of reusing the old bounds.
+* **IPMA.** Importance is judged by the size of the total effect. A construct
+  with a negative effect is no longer something to "improve first" or "keep up":
+  the table, the map and the interpretation say that raising it lowers the
+  target.
+* **NCA combined with the paths.** A significant negative path is no longer read
+  as a "should-have" that raises the outcome.
+
+## Interpretation
+
+* **Overall fit.** When both models are rejected but only the estimated one has
+  an SRMR of 0.08 or more, the text now points to the structural model instead
+  of the measurement model.
+* **CVPAT.** It says when the linear model or the indicator averages predict
+  significantly better than PLS, not only that there is no evidence in favor of
+  PLS.
+* NCA: d < 0.1 is read as "Not necessary (d < 0.1)" ("Negligible" contradicted
+  the "Small" of the effect size), the note of the bottleneck tables explains the
+  empty cells of exported copies, and the column "Path" is now "Path
+  Coefficient", translated.
+* Two texts no longer mention a later version of the module nor a column that
+  does not exist. Labels of the IPMA map that nearly coincide no longer overlap.
+
 # PLSsemLab 1.3.0
 
 Clearer interpretation, a more readable path diagram and no empty tables or

@@ -268,6 +268,53 @@
 }
 
 # -----------------------------------------------------------------------------
+# .pl_out_of_limits() and .pl_limits_reason()
+#
+# Input: section - "boot", "fit", "predict", "nca" or "mga"; options - the
+#   analysis options; txt - function(section, key) of the report texts.
+# Output: .pl_out_of_limits() gives the names of that section's numbers that
+#   are outside their limits (empty when all are valid); .pl_limits_reason(),
+#   the sentences that say so, or NULL.
+#
+# A value outside the limits leaves out only its own section (Category B);
+# the rest of the report does not depend on it. 99 is the least number of
+# resamples or permutations that can give p = .01.
+# ES: .pl_out_of_limits() da los nombres de los números de esa sección fuera
+# de sus límites; .pl_limits_reason(), las frases que lo dicen, o NULL. Un
+# valor fuera de los límites deja fuera solo su propia sección (Categoría B);
+# el resto del informe no depende de él. 99 es el menor número de réplicas o
+# permutaciones que puede dar p = .01.
+# -----------------------------------------------------------------------------
+.PL_LIMITS <- list(
+    boot = list(bootReps = c(100, 100000), ciLevel = c(0.5, 0.999)),
+    fit = list(fitReps = c(99, 100000), fitLevel = c(0.8, 0.999)),
+    predict = list(predictFolds = c(2, 20), predictReps = c(1, 100)),
+    nca = list(ncaPerm = c(99, 100000)),
+    mga = list(mgaPerm = c(99, 100000), mgaBoot = c(99, 100000)))
+
+.pl_out_of_limits <- function(section, options) {
+    limits <- .PL_LIMITS[[section]]
+    # the jackknife has no number of resamples
+    # ES: el jackknife no tiene número de réplicas
+    if (section == "boot" && identical(options$resampleMethod, "jackknife")) limits$bootReps <- NULL
+    valid <- vapply(names(limits), function(name) {
+        value <- as.numeric(options[[name]])
+        length(value) == 1 && is.finite(value) && value >= limits[[name]][1] && value <= limits[[name]][2]
+    }, TRUE)
+    names(limits)[!valid]
+}
+
+.pl_limits_reason <- function(section, options, txt) {
+    out <- .pl_out_of_limits(section, options)
+    if (!length(out)) return(NULL)
+    num <- function(x) if (length(x) == 1 && is.finite(x)) format(x, scientific = FALSE, trim = TRUE, digits = 10) else "\u2014"
+    vapply(out, function(name) {
+        lim <- .PL_LIMITS[[section]][[name]]
+        sprintf(txt("limits", name), num(lim[1]), num(lim[2]), num(as.numeric(options[[name]])))
+    }, "", USE.NAMES = FALSE)
+}
+
+# -----------------------------------------------------------------------------
 # .pl_constructs()
 #
 # Input: options - with `reflective` and `formative` (lists of

@@ -342,8 +342,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 for (m in names(.PL_FIT))
                     self$results$fitSection$fit$addRow(rowKey = paste(mdl, m, sep = "::"),
                                             values = list(model = ltxt(paste0("fit_", mdl)), measure = .PL_FIT[[m]]))
-            self$results$fitSection$fit$getColumn("critical")$setTitle(
-                sprintf(ltxt("fit_critical"), format(100 * as.numeric(self$options$fitLevel))))
+            if (!length(.pl_out_of_limits("fit", self$options)))
+                self$results$fitSection$fit$getColumn("critical")$setTitle(
+                    sprintf(ltxt("fit_critical"), format(100 * as.numeric(self$options$fitLevel))))
             # Prediction (phase 6): one row per indicator of an endogenous
             # construct; CVPAT: all endogenous constructs and each one, against
             # IA and LM.
@@ -697,7 +698,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                               sprintf(txt("notices", "single_reflective"), b$label))),
                       fit$warnings, t$quality$warnings,
                       private$.negativeLoadings(t$loadings, txt),
-                      if (self$options$bootstrap && is.null(boot$summary))
+                      # numbers of the panel outside their limits
+                      # ES: números del panel fuera de sus límites
+                      boot$limits, omf$limits, prd$limits, o$nca$limits, mga$limits,
+                      if (self$options$bootstrap && is.null(boot$summary) && is.null(boot$limits))
                           sprintf(txt("boot", "failed"), paste(boot$error, collapse = "; ")),
                       if (!is.null(boot$summary) && length(boot$error))
                           sprintf(txt("boot", "some_failed"), paste(boot$error, collapse = "; ")),
@@ -952,6 +956,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             seed <- as.integer(self$options$bootSeed)
             level <- as.numeric(self$options$ciLevel)
             status <- self$results$bootStatus
+            limits <- .pl_limits_reason("boot", self$options, txt)
+            if (!is.null(limits)) {
+                # nothing is computed; the row stays with the reason
+                # ES: no se calcula nada; la fila queda con el motivo
+                status$setVisible(FALSE)
+                self$results$bootSummary$setNote("limits", paste(limits, collapse = " "))
+                return(list(limits = limits))
+            }
             spec <- .pl_boot_spec(blocks, model, fit, self$options, smodel, paths)
             key <- list("plssem-boot-3", self$options$weightApproach, self$options$resampleMethod, model$syntax, model$modes, smodel$m2$syntax, d, self$options$estimator,
                         self$options$innerScheme, reps, seed, level,
@@ -1180,6 +1192,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!is.null(reason)) return(notcomp(txt("footnotes", reason)))
             range <- private$.scaleRange(model, d, blocks)
             if (!(range[2] > range[1])) return(notcomp(txt("footnotes", "ipma_range")))
+            limits <- .pl_limits_reason("nca", self$options, txt)
+            if (!is.null(limits)) return(c(notcomp(limits), list(limits = limits)))
             pairs <- .pl_nca_pairs(paths)
             reps <- as.integer(self$options$ncaPerm)
             seed <- as.integer(self$options$bootSeed)
@@ -1329,6 +1343,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 list(reason = why)
             }
             if (!is.null(reason)) return(notcomp(txt("footnotes", reason)))
+            limits <- .pl_limits_reason("predict", self$options, txt)
+            if (!is.null(limits)) return(c(notcomp(paste(limits, collapse = " ")), list(limits = limits)))
             folds <- as.integer(self$options$predictFolds)
             reps <- as.integer(self$options$predictReps)
             seed <- as.integer(self$options$bootSeed)
@@ -1668,6 +1684,12 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 notcomp(why)
                 return(list(reason = why, n_missing = mg$n_missing, mgcfa = mgc))
             }
+            limits <- .pl_limits_reason("mga", self$options, txt)
+            if (!is.null(limits)) {
+                why <- paste(limits, collapse = " ")
+                notcomp(why)
+                return(list(reason = why, limits = limits, n_missing = mg$n_missing, mgcfa = mgc))
+            }
             perms <- as.integer(self$options$mgaPerm)
             boots <- as.integer(self$options$mgaBoot)
             seed <- as.integer(self$options$bootSeed)
@@ -1944,6 +1966,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 list(reason = why)
             }
             if (!is.null(reason)) return(notcomp(txt("footnotes", reason)))
+            limits <- .pl_limits_reason("fit", self$options, txt)
+            if (!is.null(limits)) return(c(notcomp(paste(limits, collapse = " ")), list(limits = limits)))
             reps <- as.integer(self$options$fitReps)
             seed <- as.integer(self$options$bootSeed)
             level <- as.numeric(self$options$fitLevel)
@@ -3077,7 +3101,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             level <- as.numeric(self$options$ciLevel)
             jack <- identical(sm$method, "jackknife")
             named <- function(x) if (jack) gsub("bootstrap", "jackknife", x, fixed = TRUE) else x
-            out <- if (is.null(sm)) txt("no_inference")
+            limits <- if (self$options$bootstrap)
+                .pl_limits_reason("boot", self$options, function(section, key) .pl_text(lang, section, key))
+            out <- if (is.null(sm)) (if (is.null(limits)) txt("no_inference") else limits)
                    else if (jack) sprintf(txt("jk_basis"), sm$admissible, sm$runs)
                    else sprintf(txt("boot_basis"), sm$admissible, sm$runs, as.integer(self$options$bootSeed))
             if (!is.null(sm) && !jack && sm$runs < 1000)
@@ -3143,18 +3169,22 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             txt <- function(key) .pl_text(lang, "choices", key)
             scheme <- c(path = "path", centroid = "centroid", factorial = "factorial")[[self$options$innerScheme]]
             wa <- self$options$weightApproach
+            # what was not computed (.pl_limits_reason()) is not described
+            # ES: lo que no se calculó no se describe
+            valid <- function(section) !length(.pl_out_of_limits(section, self$options))
+            bootstrap <- self$options$bootstrap && valid("boot")
             paras <- c(txt(self$options$estimator),
                        if (wa != "pls") txt(paste0("approach_", wa)) else sprintf(txt("scheme"), scheme),
                        txt(self$options$indicatorScale),
                        if (self$options$missing == "mean") sprintf(txt("mean"), prep$n_replaced)
                        else sprintf(txt("listwise"), prep$n_used, prep$n_total),
-                       if (self$options$bootstrap && self$options$resampleMethod == "jackknife")
+                       if (bootstrap && self$options$resampleMethod == "jackknife")
                            sprintf(txt("jackknife"), prep$n_used, format(100 * as.numeric(self$options$ciLevel)))
-                       else if (self$options$bootstrap)
+                       else if (bootstrap)
                            sprintf(txt("bootstrap"), as.integer(self$options$bootReps), as.integer(self$options$bootSeed),
                                    format(100 * as.numeric(self$options$ciLevel)))
                        else txt("no_bootstrap"),
-                       if (self$options$ncaRun) sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
+                       if (self$options$ncaRun && valid("nca")) sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
                        if (self$options$mgaRun && self$options$mgcfa) txt(paste0("mgcfa_", self$options$mgcfaEstimator)))
             self$results$choicesGuide$setContent(.pl_md_block(paras))
         },
@@ -3283,7 +3313,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     "D <- Z %*% solve(crossprod(Z) / n) %*% t(Z); b1 <- sum(D^3) / n^2; b2 <- sum(diag(D)^2) / n",
                     "c(b1 = b1, p_skew = pchisq(n * b1 / 6, p * (p + 1) * (p + 2) / 6, lower.tail = FALSE),",
                     "  b2 = b2, z_kurt = (b2 - p * (p + 2)) / sqrt(8 * p * (p + 2) / n))")
-            if (self$options$bootstrap && self$options$resampleMethod == "jackknife") {
+            # no code for what was not computed (.pl_limits_reason())
+            # ES: sin código para lo que no se calculó
+            valid <- function(section) !length(.pl_out_of_limits(section, self$options))
+            bootstrap <- self$options$bootstrap && valid("boot")
+            if (bootstrap && self$options$resampleMethod == "jackknife") {
                 code <- c(code, "",
                     "# Jackknife: one estimation per case left out; t intervals estimate +/- t(n - 1) * jackknife SE",
                     "jk <- cSEM::resamplecSEMResults(fit, .resample_method = \"jackknife\", .handle_inadmissibles = \"drop\")",
@@ -3292,7 +3326,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     sprintf("cbind(estimate = pe$Original, se = se, lower = pe$Original - qt(%s, n - 1) * se, upper = pe$Original + qt(%s, n - 1) * se)",
                             format(1 - (1 - as.numeric(self$options$ciLevel)) / 2), format(1 - (1 - as.numeric(self$options$ciLevel)) / 2)),
                     "# cSEM's summarize(.ci = \"CI_standard_t\") subtracts the bootstrap-style bias mean - estimate; PLSsemLab does not")
-            } else if (self$options$bootstrap) {
+            } else if (bootstrap) {
                 # The same blocks and seeds as the module: up to 200 resamples
                 # this is a single cSEM call with the seed.
                 # ES: Los mismos bloques y semillas que el módulo.
@@ -3335,7 +3369,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                 format(self$options$ipmaMax), format(self$options$ipmaMin))
                     else "rg <- range(unlist(lapply(d, as.numeric)), na.rm = TRUE); 100 * (ip$Construct$Performance - rg[1]) / diff(rg)")
             }
-            if (self$options$ncaRun && is.null(.pl_nca_reason(model, model$hocs, self$options))) {
+            if (self$options$ncaRun && valid("nca") && is.null(.pl_nca_reason(model, model$hocs, self$options))) {
                 np <- .pl_nca_pairs(paths)
                 code <- c(code, "",
                     "# NCA: unstandardized construct scores (the IPMA's) rescaled to 0-100 with the range of the scale",
@@ -3353,7 +3387,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                             paste(sprintf("\"%s\"", unname(unlist(model$cmap[np$from[np$to == tg]]))), collapse = ", "),
                                             model$cmap[[tg]], as.integer(self$options$ncaPerm)))
             }
-            if (self$options$predictRun && is.null(.pl_predict_reason(model, model$hocs, TRUE))) {
+            if (self$options$predictRun && valid("predict") && is.null(.pl_predict_reason(model, model$hocs, TRUE))) {
                 code <- c(code, "",
                     "# PLSpredict: each repetition uses cSEM's folds with seed + repetition - 1 (PLS columns of cSEM::predict)",
                     sprintf("pred <- lapply(seq_len(%d), function(r) cSEM::predict(fit, .benchmark = \"lm\", .cv_folds = %d, .r = 1, .seed = %d + r - 1))",
@@ -3394,16 +3428,16 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     sprintf("fit_g <- cSEM::csem(dg, model, .id = \"PLgroup\", .PLS_modes = %s, .disattenuate = %s,", modes,
                             if (self$options$estimator == "plsc") "TRUE" else "FALSE"),
                     sprintf("                    .PLS_weight_scheme_inner = \"%s\")", self$options$innerScheme),
-                    if (is.null(.pl_micom_reason(self$options$estimator, self$options$indicatorScale)))
+                    if (valid("mga") && is.null(.pl_micom_reason(self$options$estimator, self$options$indicatorScale)))
                         sprintf("cSEM::testMICOM(fit_g, .R = %d, .seed = %d)", perms, seed),
-                    sprintf("mgd <- cSEM::testMGD(fit_g, .approach_mgd = c(\"Henseler\", \"Chin\"), .R_permutation = %d, .R_bootstrap = %d, .seed = %d,",
+                    if (valid("mga")) c(sprintf("mgd <- cSEM::testMGD(fit_g, .approach_mgd = c(\"Henseler\", \"Chin\"), .R_permutation = %d, .R_bootstrap = %d, .seed = %d,",
                             perms, as.integer(self$options$mgaBoot), seed),
                     sprintf("                     .parameters_to_compare = \"%s\")", gsub("\n", "\\\\n", .pl_mga_compare(paths, model$cmap))),
                     "mgd$Chin$P_value$none  # permutation p",
                     "lapply(mgd$Henseler$P_value$none, function(P) 2 * pmin(P, 1 - P))  # PLS-MGA, two-sided p",
                     if (self$options$mgaAdjust != "none")
                         sprintf("# correction: stats::p.adjust(p, method = \"%s\") over every path and pair, each test on its own",
-                                self$options$mgaAdjust))
+                                self$options$mgaAdjust)))
                 syn <- .pl_mgcfa_syntax(blocks, model$cmap, model$vmap)
                 if (self$options$mgcfa && is.null(.pl_mgcfa_reason(syn, self$options$indicatorScale))) {
                     est <- self$options$mgcfaEstimator
@@ -3417,7 +3451,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         "lavaan::lavTestLRT(mi$configural, mi$metric); lavaan::lavTestLRT(mi$metric, mi$scalar)")
                 }
             }
-            if (self$options$fitTest && is.null(.pl_fit_reason(model, model$hocs, TRUE))) {
+            if (self$options$fitTest && valid("fit") && is.null(.pl_fit_reason(model, model$hocs, TRUE))) {
                 args <- sprintf(".R = %d, .seed = %d, .alpha = %s", as.integer(self$options$fitReps),
                                 as.integer(self$options$bootSeed), format(1 - as.numeric(self$options$fitLevel)))
                 code <- c(code, "",

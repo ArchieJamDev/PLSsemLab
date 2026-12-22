@@ -3764,3 +3764,39 @@ msgstr "Solo el %s%% de las réplicas fue admisible: el modelo es inestable con 
 #: R/texts.R
 msgid "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators."
 msgstr "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
+
+#: R/texts.R
+msgid "The bootstrap needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Bootstrap box to get standard errors and intervals."
+msgstr "El bootstrap necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Bootstrap para obtener errores estándar e intervalos."
+
+#: R/texts.R
+msgid "The confidence level is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change Confidence level in the Bootstrap box to get standard errors and intervals."
+msgstr "El nivel de confianza es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cambie Nivel de confianza en la caja Bootstrap para obtener errores estándar e intervalos."
+
+#: R/texts.R
+msgid "The overall fit test needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Model Fit box to run the test."
+msgstr "La prueba de ajuste global necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Ajuste del Modelo para hacer la prueba."
+
+#: R/texts.R
+msgid "The level of the critical value is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change it in the Model Fit box to run the overall fit test."
+msgstr "El nivel del valor crítico es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cámbielo en la caja Ajuste del Modelo para hacer la prueba de ajuste global."
+
+#: R/texts.R
+msgid "The cross-validation needs between %1$s and %2$s folds and the panel has %3$s. Change Folds in the Prediction box to run PLSpredict and CVPAT."
+msgstr "La validación cruzada necesita entre %1$s y %2$s particiones y el panel tiene %3$s. Cambie Particiones en la caja Predicción para calcular PLSpredict y CVPAT."
+
+#: R/texts.R
+msgid "The cross-validation needs between %1$s and %2$s repetitions and the panel has %3$s. Change Repetitions in the Prediction box to run PLSpredict and CVPAT."
+msgstr "La validación cruzada necesita entre %1$s y %2$s repeticiones y el panel tiene %3$s. Cambie Repeticiones en la caja Predicción para calcular PLSpredict y CVPAT."
+
+#: R/texts.R
+msgid "The necessary condition analysis needs between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in its box to run the analysis."
+msgstr "El análisis de condición necesaria necesita entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en su caja para hacer el análisis."
+
+#: R/texts.R
+msgid "MICOM and the permutation test need between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in the Multigroup Analysis box to compare the groups."
+msgstr "MICOM y la prueba de permutación necesitan entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en la caja Análisis multigrupo para comparar los grupos."
+
+#: R/texts.R
+msgid "PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups."
+msgstr "PLS-MGA necesita entre %1$s y %2$s réplicas bootstrap por grupo y el panel tiene %3$s. Cámbielas en la caja Análisis multigrupo para comparar los grupos."

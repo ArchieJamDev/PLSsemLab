@@ -2827,6 +2827,33 @@
             ],
             "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
                 "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
+            ],
+            "The bootstrap needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Bootstrap box to get standard errors and intervals.": [
+                "El bootstrap necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Bootstrap para obtener errores estándar e intervalos."
+            ],
+            "The confidence level is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change Confidence level in the Bootstrap box to get standard errors and intervals.": [
+                "El nivel de confianza es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cambie Nivel de confianza en la caja Bootstrap para obtener errores estándar e intervalos."
+            ],
+            "The overall fit test needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Model Fit box to run the test.": [
+                "La prueba de ajuste global necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Ajuste del Modelo para hacer la prueba."
+            ],
+            "The level of the critical value is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change it in the Model Fit box to run the overall fit test.": [
+                "El nivel del valor crítico es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cámbielo en la caja Ajuste del Modelo para hacer la prueba de ajuste global."
+            ],
+            "The cross-validation needs between %1$s and %2$s folds and the panel has %3$s. Change Folds in the Prediction box to run PLSpredict and CVPAT.": [
+                "La validación cruzada necesita entre %1$s y %2$s particiones y el panel tiene %3$s. Cambie Particiones en la caja Predicción para calcular PLSpredict y CVPAT."
+            ],
+            "The cross-validation needs between %1$s and %2$s repetitions and the panel has %3$s. Change Repetitions in the Prediction box to run PLSpredict and CVPAT.": [
+                "La validación cruzada necesita entre %1$s y %2$s repeticiones y el panel tiene %3$s. Cambie Repeticiones en la caja Predicción para calcular PLSpredict y CVPAT."
+            ],
+            "The necessary condition analysis needs between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in its box to run the analysis.": [
+                "El análisis de condición necesaria necesita entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en su caja para hacer el análisis."
+            ],
+            "MICOM and the permutation test need between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in the Multigroup Analysis box to compare the groups.": [
+                "MICOM y la prueba de permutación necesitan entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en la caja Análisis multigrupo para comparar los grupos."
+            ],
+            "PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups.": [
+                "PLS-MGA necesita entre %1$s y %2$s réplicas bootstrap por grupo y el panel tiene %3$s. Cámbielas en la caja Análisis multigrupo para comparar los grupos."
             ]
         }
     }

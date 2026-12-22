@@ -1,3 +1,17 @@
+# PLSsemLab 1.3.1 (in development)
+
+* **A number of resamples below its least no longer blanks the report.** With
+  50 resamples in the overall fit test, jamovi replaced every result with
+  "fitReps must be between 99 and 1e+05 (is 50)", even when the test was not
+  ticked. Now only the affected section is left without results: its table keeps
+  its rows ("Not computable") with the reason, and a jamovi notice at the top
+  says, in the user's language, the limits, the value in the panel and the box to
+  change. The limits are the same (at least 99 for the fit test) and nothing is
+  computed outside them.
+* The same for the bootstrap, the confidence level, the level of the critical
+  value, the folds and repetitions of PLSpredict, and the permutations and
+  resamples of the NCA and of the multigroup analysis.
+
 # PLSsemLab 1.3.0
 
 Clearer interpretation, a more readable path diagram and no empty tables or

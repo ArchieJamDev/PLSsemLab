@@ -290,8 +290,11 @@
         own <- c(p$lhs[p$kind == "weight" & p$rhs == con], p$rhs[p$kind == "loading" & p$lhs == con])
         in_row <- length(own) > 1 && diff(range((if (tb) gx else gy)[pos_of[own]])) < 1e-9
         mid <- (t_ind + len - r_con) / 2 / len
+        # (the arrowhead of a loading is at the box, that of a weight is not)
+        # ES: (la punta de una carga está en la caja; la de un peso, no)
+        room <- if (p$kind[k] == "loading") c(40, 52) else c(26, 38)
         if (uy > ux || in_row || geom$circle)
-            mid <- min((t_ind + min(26 / uy, 38 / ux)) / len, mid)
+            mid <- min((t_ind + min(room[1] / uy, room[2] / ux)) / len, mid)
         lab_pos[k] <- if (p$kind[k] == "weight") mid else 1 - mid
     }
     .pl_sem_path_labels(state, p, geom, lab_pos)

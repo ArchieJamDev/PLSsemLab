@@ -157,6 +157,15 @@
     ifelse(p_c < alpha, "inv_none", ifelse(p_mean >= alpha & p_var >= alpha, "inv_full", "inv_partial"))
 }
 
+# Whether a permutation p could fall on the other side of .05 with other
+# permutations: the 95% Monte Carlo interval of p contains it.
+# ES: Si un p de permutación podría quedar al otro lado de .05 con otras
+# permutaciones: su intervalo Monte Carlo al 95% lo contiene.
+.pl_perm_unsure <- function(p, runs, alpha = 0.05) {
+    half <- stats::qnorm(0.975) * sqrt(p * (1 - p) / runs)
+    is.finite(p) & p - half < alpha & p + half > alpha
+}
+
 # Path differences, pair by pair. est1/est2: the path in each group;
 # diff = est1 - est2 (Chin's statistic); p_perm: permutation p, (count + 1) /
 # (R + 1); p_one: PLS-MGA's P(first <= second); p_hens: its two-sided form.

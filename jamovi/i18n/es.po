@@ -78,8 +78,8 @@ msgid "%1$s vs %2$s"
 msgstr "%1$s frente a %2$s"
 
 #: R/texts.R
-msgid "%1$s: no compositional invariance for %2$s (step 2 fails). These constructs are not formed the same way in both groups, so differences in their paths cannot be interpreted; review their indicators and weights in each group."
-msgstr "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Estos constructos no se forman de la misma manera en ambos grupos, así que las diferencias en sus rutas no se pueden interpretar; revise sus indicadores y pesos en cada grupo."
+msgid "%1$s: no compositional invariance for %2$s (step 2 fails). The groups weigh the indicators of these constructs differently, so a difference in one of their paths may come from the constructs meaning something different in each group, not from a different relationship. Compare their weights in each group before interpreting it."
+msgstr "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Los grupos ponderan de forma distinta los indicadores de estos constructos, así que una diferencia en una de sus rutas puede deberse a que los constructos significan algo distinto en cada grupo, no a una relación distinta. Compare sus pesos en cada grupo antes de interpretarla."
 
 #: R/texts.R
 msgid "%1$s: partial invariance (step 2 holds for every construct); step 3 fails for %2$s, so the groups differ in the mean or the variance of these constructs. Compare the paths, but do not pool the groups."
@@ -174,8 +174,8 @@ msgid "%s: indirect effect %s, interval %s."
 msgstr "%s: efecto indirecto %s, intervalo %s."
 
 #: R/texts.R
-msgid "%s: no construct combines above-average importance with below-average performance."
-msgstr "%s: ningún constructo combina importancia por encima del promedio con desempeño por debajo."
+msgid "%s: no construct combines above-average importance with a performance clearly below the average."
+msgstr "%s: ningún constructo combina una importancia por encima del promedio con un desempeño claramente por debajo."
 
 #: R/texts.R
 msgid "%s: no path differs significantly between the groups in either test."
@@ -398,8 +398,8 @@ msgid "Because the configural model does not fit, the metric and scalar steps we
 msgstr "Como el modelo configural no ajusta, los pasos métrico y escalar no se juzgaron: la propia estructura factorial puede diferir entre los grupos. Revise las cargas en cada grupo antes de compararlos."
 
 #: R/texts.R
-msgid "Below 0.02: no effect"
-msgstr "Menor de 0.02: sin efecto"
+msgid "Below 0.02: negligible"
+msgstr "Menor de 0.02: despreciable"
 
 #: R/texts.R
 msgid "Below 0.85: distinct constructs"
@@ -1442,8 +1442,8 @@ msgid "Interaction 0.025 or more: large"
 msgstr "Interacción 0.025 o más: grande"
 
 #: R/texts.R
-msgid "Interaction below 0.005: no effect"
-msgstr "Interacción menor de 0.005: sin efecto"
+msgid "Interaction below 0.005: negligible"
+msgstr "Interacción menor de 0.005: despreciable"
 
 #: R/texts.R
 msgid "Intervals from %d admissible of %d bootstrap resamples (seed %d)."
@@ -2302,8 +2302,8 @@ msgid "Only construct with an effect: nothing to compare"
 msgstr "Único constructo con efecto: nada que comparar"
 
 #: R/texts.R
-msgid "Only one of the two tests finds a difference for %s: treat it as tentative and report both p values."
-msgstr "Solo una de las dos pruebas encuentra una diferencia en %s: tómela como tentativa e informe ambas p."
+msgid "Treat the difference in %s as tentative, since the two tests disagree, and report both p values."
+msgstr "Tome la diferencia en %s como tentativa, porque las dos pruebas no coinciden, e informe ambas p."
 
 #: R/texts.R
 msgid "Open Structural Model: every construct has a row. Drag into a construct's row the constructs that predict it. A construct whose row stays empty is exogenous (only a predictor)."
@@ -2614,12 +2614,12 @@ msgid "Range of the scale"
 msgstr "Rango de la escala"
 
 #: R/texts.R
-msgid "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used. If the model has mediators, read the specific indirect effects; if prediction matters, run PLSpredict and CVPAT in the Prediction box; to compare groups, use the Multigroup Analysis box."
-msgstr "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó. Si el modelo tiene mediadores, lea los efectos indirectos específicos; si la predicción importa, ejecute PLSpredict y CVPAT en la caja Predicción; para comparar grupos, use la caja Análisis multigrupo."
+msgid "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used."
+msgstr "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó."
 
 #: R/texts.R
-msgid "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM. If the model has mediators, read the specific indirect effects; if prediction matters, run PLSpredict and CVPAT in the Prediction box; to compare groups, use the Multigroup Analysis box."
-msgstr "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM. Si el modelo tiene mediadores, lea los efectos indirectos específicos; si importa la predicción, ejecute PLSpredict y CVPAT en la caja Predicción; para comparar grupos, use la caja Análisis Multigrupo."
+msgid "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM."
+msgstr "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM."
 
 #: plssem/results/measurementSection/mardia.columns.title plssem/results/ipmaSection/ipmaTable.columns.title plssem/results/ncaSection/ncaTable.columns.title plssem/results/ncaSection/ncaCombined.columns.title
 msgid "Reading"
@@ -3442,8 +3442,8 @@ msgid "With the bootstrap, every upper bound of these HTMT values is below 0.85:
 msgstr "Con el bootstrap, todos los límites superiores de estos HTMT son menores de 0.85: la validez discriminante queda establecida para los %d par(es)."
 
 #: R/texts.R
-msgid "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs, even if the estimate is lower."
-msgstr "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares, aunque la estimación sea menor."
+msgid "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs. The bound decides, not the estimate."
+msgstr "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares. Decide el límite, no la estimación."
 
 #: R/texts.R
 msgid "With the bootstrap, the upper bound of HTMT stays below 0.85 for all %d pairs: discriminant validity is established."
@@ -3859,3 +3859,55 @@ msgstr "MICOM y la prueba de permutación necesitan entre %1$s y %2$s permutacio
 #: R/texts.R
 msgid "PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups."
 msgstr "PLS-MGA necesita entre %1$s y %2$s réplicas bootstrap por grupo y el panel tiene %3$s. Cámbielas en la caja Análisis multigrupo para comparar los grupos."
+
+#: R/texts.R
+msgid "%1$s: only one of the two tests finds a difference in the path %2$s (%3$s): %4$s in %5$s, %6$s in %7$s."
+msgstr "%1$s: solo una de las dos pruebas encuentra una diferencia en la ruta %2$s (%3$s): %4$s en %5$s, %6$s en %7$s."
+
+#: R/texts.R
+msgid "%1$s: the performance of %2$s is within %3$s point of the average (a rule of thumb of this module), too close to set priorities by it."
+msgstr "%1$s: el desempeño de %2$s está a menos de %3$s punto del promedio (regla práctica de este módulo), demasiado cerca para fijar prioridades con él."
+
+#: R/texts.R
+msgid "Average performance: within %s point (of 100) of the mean of the constructs that affect the same target, a rule of thumb of this module. So small a difference does not set a priority."
+msgstr "Desempeño medio: a menos de %s punto (de 100) de la media de los constructos que afectan al mismo objetivo, una regla práctica de este módulo. Una diferencia tan pequeña no marca una prioridad."
+
+#: R/texts.R
+msgid "Important, average performance"
+msgstr "Importante, desempeño medio"
+
+#: R/texts.R
+msgid "Important, average performance; total effect not significant"
+msgstr "Importante, desempeño medio; efecto total no significativo"
+
+#: R/texts.R
+msgid "Less important, average performance"
+msgstr "Menos importante, desempeño medio"
+
+#: R/texts.R
+msgid "Less important, average performance; total effect not significant"
+msgstr "Menos importante, desempeño medio; efecto total no significativo"
+
+#: R/texts.R
+msgid "With more decimals: c = %s, 5%% quantile = %s. The two composites are almost identical; step 2 fails because the permuted values are even closer to 1."
+msgstr "Con más decimales: c = %s, cuantil del 5%% = %s. Los dos compuestos son casi idénticos; el paso 2 falla porque los valores permutados están aún más cerca de 1."
+
+#: R/texts.R
+msgid "Step 2 of MICOM is undecided for %1$s: with %2$d permutations its p could fall on either side of .05. Use at least 1000 permutations, or more if you already do, before concluding."
+msgstr "El paso 2 de MICOM no queda decidido para %1$s: con %2$d permutaciones, su p podría caer a un lado u otro de .05. Use al menos 1000 permutaciones, o más si ya usa esas, antes de concluir."
+
+#: R/texts.R
+msgid "Discriminant validity: %d of %d pair(s) of reflective constructs have the bootstrap upper bound of HTMT below 0.85."
+msgstr "Validez discriminante: %d de %d par(es) de constructos reflectivos tienen el límite superior bootstrap del HTMT por debajo de 0.85."
+
+#: R/texts.R
+msgid "Read the specific indirect effects too, each with its interval and its type of mediation."
+msgstr "Lea también los efectos indirectos específicos, cada uno con su intervalo y su tipo de mediación."
+
+#: R/texts.R
+msgid "If prediction matters, run PLSpredict and CVPAT in the Prediction box."
+msgstr "Si la predicción importa, ejecute PLSpredict y CVPAT en la caja Predicción."
+
+#: R/texts.R
+msgid "To compare groups, use the Multigroup Analysis box."
+msgstr "Para comparar grupos, use la caja Análisis multigrupo."

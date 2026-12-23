@@ -110,6 +110,20 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.initStructural(blocks, paths)
             private$.initOptional(blocks, paths)
             private$.initVisibility(blocks, hocs, paths)
+            private$.initRefs()
+        },
+
+        # Only the references of the methods chosen, not those of every method
+        # a table can use.
+        # ES: Solo las referencias de los métodos elegidos.
+        .initRefs = function() {
+            ms <- self$results$measurementSection
+            leave <- function(item, refs) item$setRefs(setdiff(item$getRefs(), refs))
+            wa <- self$options$weightApproach
+            leave(ms$measurement, c(if (wa != "gsca") c("hwang_2004", "hwang_2017"),
+                                    if (!wa %in% c("sumcorr", "maxvar")) "kettenring_1971",
+                                    if (wa != "pls") "tenenhaus_2005"))
+            if (self$options$indicatorScale != "ordinal") leave(ms$reliability, c("schuberth_2018", "chalmers_2018"))
         },
 
         # Records a part of the report that does not apply (see .na).
@@ -1144,6 +1158,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             table$setNote("range", sprintf(txt("boot", "ipma_note"), .pl_fmt(range[1]), .pl_fmt(range[2]),
                                            txt("labels", paste0("ipma_range_", self$options$ipmaRange))))
             if (isTRUE(r$value$negative)) table$setNote("negative", txt("footnotes", "ipma_negative"))
+            if (any(startsWith(ip$quadrant, "q_even"))) table$setNote("even", sprintf(txt("footnotes", "ipma_even"), format(.PL_IPMA_EVEN)))
             if (any(ip$importance < 0)) table$setNote("effect", txt("footnotes", "ipma_negative_effect"))
             lang <- .pl_lang(self$options)
             for (tg in unique(ip$to)) {
@@ -1803,6 +1818,20 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     mt$setRow(rowKey = paste(mi$pair[k], mi$label[k], sep = "::"), values = list(
                         c = mi$c[k], c5 = mi$c5[k], pC = mi$p_c[k], meanDiff = mi$mean[k], pMean = mi$p_mean[k],
                         logVar = mi$var[k], pVar = mi$p_var[k], invariance = lab(mi$verdict[k])))
+                # c and its quantile can both show as 1.000 where step 2 fails
+                # ES: c y su cuantil pueden verse ambos como 1.000 donde falla
+                more <- function(x) formatC(x, format = "f", digits = 6)
+                for (k in which(mi$verdict == "inv_none" & round(mi$c, 3) == round(mi$c5, 3)))
+                    mt$addFootnote(rowKey = paste(mi$pair[k], mi$label[k], sep = "::"), col = "c",
+                                   sprintf(txt("boot", "micom_exact"), more(mi$c[k]), more(mi$c5[k])))
+                near <- .pl_perm_unsure(mi$p_c, s[["micom"]]$admissible)
+                if (any(near)) {
+                    parts <- vapply(unique(mi$pair[near]), function(p)
+                        sprintf("%s (%s)", paste(mi$label[near & mi$pair == p], collapse = ", "), cmp_of(p)), "")
+                    out$micom_unsure <- sprintf(txt("boot", "micom_unsure"), paste(parts, collapse = "; "),
+                                                as.integer(s[["micom"]]$admissible))
+                    mt$setNote("unsure", out$micom_unsure)
+                }
                 mt$setNote("micom", sprintf(txt("boot", "micom_note"), perms, s[["micom"]]$admissible, seed, round(s$s_micom)))
                 mt$setNote("inv", txt("boot", "micom_invariance_note"))
                 single <- vapply(Filter(function(b) length(b$vars) == 1, blocks), `[[`, "", "label")
@@ -1882,6 +1911,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                   else if (length(part)) sprintf(txt("micom_partial"), cmp, paste(part, collapse = ", "))
                                   else sprintf(txt("micom_full"), cmp))
                 }
+                if (!is.null(mga$micom_unsure)) out <- c(out, mga$micom_unsure)
             } else out <- c(out, sprintf(txt("micom_not"), mga$why_micom))
             out <- c(out, mcl)
             t <- mga$mgd
@@ -1891,7 +1921,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 sig <- r$decision != "mgd_none"
                 if (!any(sig)) out <- c(out, sprintf(txt("mgd_no_diff"), cmp))
                 for (k in which(sig))
-                    out <- c(out, sprintf(txt("mgd_sig"), cmp, r$label[k], txt(tests[[r$decision[k]]]),
+                    out <- c(out, sprintf(txt(if (r$decision[k] == "mgd_both") "mgd_sig" else "mgd_one"), cmp, r$label[k], txt(tests[[r$decision[k]]]),
                                           .pl_fmt(r$est1[k]), r$l1[k], .pl_fmt(r$est2[k]), r$l2[k]))
             }
             dis <- t$decision %in% c("mgd_perm_only", "mgd_hens_only")
@@ -1900,7 +1930,6 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 items <- if (many) sprintf("%s (%s)", t$label[dis], t$comparison[dis]) else t$label[dis]
                 out <- c(out, sprintf(txt("mgd_disagree"), paste(items, collapse = ", ")))
             }
-            if (!is.null(mga$fail_micom)) out <- c(out, mga$fail_micom)
             if (min(mga$n) < 100) out <- c(out, sprintf(txt("mgd_small"), min(mga$n)))
             if (mga$adjust == "none" && nrow(t) > 1) out <- c(out, sprintf(txt("mgd_multiple"), nrow(t)))
             c(out, txt("mga_caution"), txt("mga_next"))
@@ -2475,8 +2504,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 section(nlines, "title_nca", "misread_nca", !is.null(nca$table)),
                 section(glines, "title_mga", "misread_mga", !is.null(mga$mgd)),
                 section(flines, "title_fit", "misread_fit", !is.null(omf$table)),
-                .pl_md_block(txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
-                                     "next_steps_jk" else "next_steps_boot"), txt("title_next")))
+                .pl_md_block(paste(c(
+                    txt(if (is.null(sm)) "next_steps" else if (identical(sm$method, "jackknife"))
+                            "next_steps_jk" else "next_steps_boot"),
+                    # only what applies and was not run yet
+                    # ES: solo lo que procede y aún no se ha ejecutado
+                    if (!is.null(sm)) c(if (length(dlines)) txt("next_mediation"),
+                                        if (!self$options$predictRun) txt("next_predict"),
+                                        if (!self$options$mgaRun) txt("next_mga"))), collapse = " "), txt("title_next")))
             self$results$interpretation$setContent(html)
         },
 
@@ -2686,9 +2721,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 pr <- r$from[r$quadrant == "q_priority" & !ns]
                 pr_ns <- r$from[r$quadrant == "q_priority" & ns]
                 neg <- r$importance < 0
+                even <- startsWith(r$quadrant, "q_even")
                 j <- which.max(abs(r$importance))
                 out <- c(out, if (length(pr)) sprintf(txt("ipma_priority"), tg, paste(pr, collapse = ", "))
                               else if (!all(neg)) sprintf(txt("ipma_no_priority"), tg),
+                         if (any(even)) sprintf(txt("ipma_even"), tg, paste(r$from[even], collapse = ", "), format(.PL_IPMA_EVEN)),
                          if (length(pr_ns)) sprintf(txt("ipma_priority_ns"), paste(pr_ns, collapse = ", ")),
                          sprintf(txt(if (neg[j]) "ipma_top_neg" else "ipma_top"), r$from[j], .pl_fmt(r$importance[j]), tg),
                          if (any(neg)) sprintf(txt("ipma_neg"), tg, paste(r$from[neg], collapse = ", ")))
@@ -2990,8 +3027,15 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                 sum(av >= 0.50), length(av)))
             }
             h <- quality$htmt
-            if (!is.null(h))
-                findings <- c(findings, sprintf(txt("htmt"), sum(!is.na(h$htmt) & h$htmt < 0.85), nrow(h)))
+            if (!is.null(h)) {
+                # with the bootstrap the test is the upper bound, as in the table
+                # ES: con bootstrap la prueba es el límite superior, como en la tabla
+                up <- sm$HTMT$upper
+                findings <- c(findings, if (length(up)) {
+                    line <- sprintf(txt("htmt_ci"), sum(!is.na(up) & up < 0.85), nrow(h))
+                    if (identical(sm$method, "jackknife")) gsub("bootstrap", "jackknife", line, fixed = TRUE) else line
+                } else sprintf(txt("htmt"), sum(!is.na(h$htmt) & h$htmt < 0.85), nrow(h)))
+            }
             v <- quality$vif
             if (!is.null(v) && any(!is.na(v$vif))) {
                 j <- which.max(v$vif)
@@ -3068,7 +3112,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                         else sprintf(txt("fit_keep"), lv, sr))
             }
             pairs <- .pl_htmt_pairs(quality, sm, model, hocq)
-            uncertain <- private$.uncertainties(txt, pt, sm, pairs, prep, nca, prd, lang)
+            uncertain <- private$.uncertainties(txt, pt, sm, pairs, prep, nca, prd, lang, mga)
+            # Kock and Hadaya (2018) only where the detectable path is given
+            # ES: Kock y Hadaya (2018) solo donde se da la ruta detectable
+            if (!any(grepl("Kock", uncertain, fixed = TRUE))) self$results$keySummary$setRefs(character(0))
             warnings <- private$.keyWarnings(txt, admissible, loadings, quality, structural, sm, pairs, hocq, mga, prd, lang)
             section <- function(title, items)
                 .pl_md_join(.pl_md_strong(title),
@@ -3108,7 +3155,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # limit, the non-significant ones, HTMT on the lenient threshold, and
         # the verdicts that depend on a choice.
         # ES: Lo que los resultados dejan abierto.
-        .uncertainties = function(txt, pt, sm, pairs, prep, nca, prd, lang) {
+        .uncertainties = function(txt, pt, sm, pairs, prep, nca, prd, lang, mga = NULL) {
             level <- as.numeric(self$options$ciLevel)
             jack <- identical(sm$method, "jackknife")
             named <- function(x) if (jack) gsub("bootstrap", "jackknife", x, fixed = TRUE) else x
@@ -3140,6 +3187,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 k <- nt$necessary != nt$necessary_other
                 out <- c(out, sprintf(txt("nca_ceiling"), paste(sprintf("%s \u2192 %s", nt$from[k], nt$to[k]), collapse = ", ")))
             }
+            if (!is.null(mga$micom_unsure)) out <- c(out, mga$micom_unsure)
             if (isTRUE(prd$small$small))
                 out <- c(out, sprintf(.pl_text(lang, "interp", "predict_small_interp"), prd$small$test, prd$small$train, prd$small$n_exog))
             out
@@ -3219,7 +3267,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                                                          txt("nca_combined"))))
             self$results$predictSection$predictGuide$setContent(.pl_md_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
                                                                  txt("predict_power"), txt("cvpat"))))
-            self$results$mgaSection$mgaGuide$setContent(.pl_md_block(c(txt("mga"), txt("micom"), txt("mgcfa"), txt("mgd"),
+            self$results$mgaSection$mgaGuide$setContent(.pl_md_block(c(txt("mga"), txt("micom"), if (self$options$mgcfa) txt("mgcfa"), txt("mgd"),
                                                                                     txt("mga_cautions"))))
             self$results$fitSection$fitGuide$setContent(.pl_md_block(c(txt("fit"), txt("fit_saturated"), txt("fit_not_shown"))))
         },
@@ -3309,7 +3357,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             code <- c(code, private$.reproOptional(model, paths, q, modes, blocks),
                       private$.reproQuality(model, blocks, paths, q, modes_of))
-            self$results$reproducibilityCode$setContent(paste(code, collapse = "\n"))
+            self$results$reproducibilityCode$setContent(paste(.pl_wrap_code(code), collapse = "\n"))
         },
 
         # Equivalent R code of the optional sections that ran: bootstrap,
@@ -3363,7 +3411,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     alt <- .pl_build_syntax(blocks, keep, self$options$estimator)$syntax
                     code <- c(code, "",
                         sprintf("# Model comparison: the competing model leaves out %s", paste(drop$from, "->", drop$to, collapse = ", ")),
-                        sprintf("model_alt <- \"%s\"", gsub("\n", "\\\\n", alt)),
+                        sprintf("model_alt <- \"%s\"", alt),
                         sprintf("fit_alt <- cSEM::csem(d, model_alt, .PLS_modes = %s, .disattenuate = %s, .PLS_weight_scheme_inner = \"%s\")",
                                 modes, if (self$options$estimator == "plsc") "TRUE" else "FALSE", self$options$innerScheme),
                         "sapply(list(main = fit, competing = fit_alt), function(f) unlist(cSEM::calculateModelSelectionCriteria(f, .by_equation = TRUE, .only_structural = TRUE)[c(\"BIC\", \"GM\")]))",
@@ -3443,7 +3491,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                         sprintf("cSEM::testMICOM(fit_g, .R = %d, .seed = %d)", perms, seed),
                     if (valid("mga")) c(sprintf("mgd <- cSEM::testMGD(fit_g, .approach_mgd = c(\"Henseler\", \"Chin\"), .R_permutation = %d, .R_bootstrap = %d, .seed = %d,",
                             perms, as.integer(self$options$mgaBoot), seed),
-                    sprintf("                     .parameters_to_compare = \"%s\")", gsub("\n", "\\\\n", .pl_mga_compare(paths, model$cmap))),
+                    sprintf("                     .parameters_to_compare = \"%s\")", .pl_mga_compare(paths, model$cmap)),
                     "mgd$Chin$P_value$none  # permutation p",
                     "lapply(mgd$Henseler$P_value$none, function(P) 2 * pmin(P, 1 - P))  # PLS-MGA, two-sided p",
                     if (self$options$mgaAdjust != "none")
@@ -3454,7 +3502,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     est <- self$options$mgcfaEstimator
                     code <- c(code, "",
                         "# Measurement invariance of the reflective constructs as common factors (multigroup CFA, lavaan)",
-                        sprintf("cfa_model <- \"%s\"", gsub("\n", "\\\\n", syn)),
+                        sprintf("cfa_model <- \"%s\"", syn),
                         sprintf("mi <- lapply(list(configural = character(0), metric = \"loadings\", scalar = c(\"loadings\", \"intercepts\")), function(eq) lavaan::cfa(cfa_model, data = dg, group = \"PLgroup\", estimator = \"%s\", meanstructure = TRUE, group.equal = eq))", est),
                         sprintf("sapply(mi, lavaan::fitMeasures, c(%s))", if (est == "MLR")
                             "\"chisq.scaled\", \"df.scaled\", \"pvalue.scaled\", \"cfi.robust\", \"rmsea.robust\", \"srmr\""

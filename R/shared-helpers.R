@@ -662,6 +662,69 @@
 }
 
 # -----------------------------------------------------------------------------
+# .pl_wrap_code()
+#
+# Breaks long lines of the equivalent R code: jamovi's PDF export cuts what
+# does not fit the page. A line is broken only after a comma, an opening
+# bracket or a binary operator outside strings, where R always reads on; the
+# lines of a multi-line string (the model) stay as they are, and a comment at
+# the end of a long line goes above it.
+# ES: Parte las líneas largas del código R equivalente: la exportación a PDF de
+# jamovi corta lo que no cabe. Solo se parte tras una coma, un paréntesis que
+# abre o un operador binario fuera de cadenas, donde R siempre sigue leyendo;
+# las líneas de una cadena de varias líneas (el modelo) no se tocan, y el
+# comentario final de una línea larga pasa a la línea de arriba.
+# -----------------------------------------------------------------------------
+.pl_wrap_code <- function(code, width = 100) {
+    out <- character(0)
+    open <- ""                       # quote of a string still open / comilla abierta
+    for (line in unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))) {
+        ch <- strsplit(line, "")[[1]]
+        started <- open
+        inside <- logical(length(ch))
+        comment <- NA_integer_
+        i <- 1
+        while (i <= length(ch)) {
+            inside[i] <- nzchar(open)
+            if (nzchar(open)) {
+                if (ch[i] == "\\") { if (i < length(ch)) inside[i + 1] <- TRUE; i <- i + 1 }
+                else if (ch[i] == open) open <- ""
+            } else if (ch[i] %in% c("\"", "'", "`")) open <- ch[i]
+            else if (ch[i] == "#") { comment <- i; break }
+            i <- i + 1
+        }
+        if (length(ch) <= width || nzchar(started)) { out <- c(out, line); next }
+        pad <- sub("^( *).*$", "\\1", line)
+        if (!is.na(comment)) {
+            out <- c(out, strwrap(sub("^#+ *", "", substring(line, comment)), width - nchar(pad),
+                                  initial = paste0(pad, "# "), prefix = paste0(pad, "#   ")))
+            line <- sub(" +$", "", substring(line, 1, comment - 1))
+            if (!nzchar(line)) next
+        }
+        inside <- inside[seq_len(nchar(line))]
+        first <- TRUE
+        repeat {
+            if (nchar(line) <= width) break
+            at <- function(pattern) {
+                m <- gregexpr(pattern, line, perl = TRUE)[[1]]
+                end <- m + attr(m, "match.length") - 1
+                end[m > nchar(pad) + 4 & end <= width & !inside[pmax(m, 1)]]
+            }
+            cut <- at(", ")
+            if (!length(cut) || max(cut) < width / 2) cut <- c(cut, at("\\((?=[^)])| (\\+|-|\\*|/|<-|&|%\\*%) "))
+            if (!length(cut)) break
+            cut <- max(cut)
+            out <- c(out, sub(" +$", "", substring(line, 1, cut)))
+            if (first) { pad <- paste0(pad, "    "); first <- FALSE }
+            line <- paste0(pad, substring(line, cut + 1))
+            inside <- c(rep(FALSE, nchar(pad)), inside[-seq_len(cut)])
+        }
+        out <- c(out, line)
+    }
+    out
+}
+
+# -----------------------------------------------------------------------------
 # .pl_rng_guard()
 #
 # Sets R's default random number generator (Mersenne-Twister, Inversion,

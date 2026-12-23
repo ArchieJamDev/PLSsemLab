@@ -34,6 +34,14 @@
     NULL
 }
 
+# Performance within this many points (of 100) of the mean of the constructs
+# compared is read as average: a construct 0.2 points below it is not a
+# priority. A rule of thumb of this module, declared in the report.
+# ES: Un desempeño a menos de estos puntos (de 100) de la media se lee como
+# medio: estar 0.2 puntos por debajo no hace a un constructo prioritario.
+# Regla práctica de este módulo, declarada en el informe.
+.PL_IPMA_EVEN <- 1
+
 # Importance and performance per target and predictor. range: c(min, max)
 # of the scale. Returns a data.frame (target, construct, importance,
 # perf_raw, performance, quadrant) and whether some weight is negative.
@@ -62,6 +70,8 @@
         out$quadrant[k] <- ifelse(hi_imp & !hi_perf, "q_priority",
                                   ifelse(hi_imp & hi_perf, "q_keep",
                                          ifelse(!hi_imp & hi_perf, "q_overkill", "q_low")))
+        even <- abs(out$performance[k] - mean(out$performance[k])) < .PL_IPMA_EVEN
+        out$quadrant[k][even] <- ifelse(hi_imp[even], "q_even_high", "q_even_low")
         neg <- out$importance[k] < 0
         out$quadrant[k][neg] <- ifelse(hi_imp[neg], "q_neg_high", "q_neg_low")
     }

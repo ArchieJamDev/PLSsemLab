@@ -31,6 +31,24 @@
   Coefficient", translated.
 * Two texts no longer mention a later version of the module nor a column that
   does not exist. Labels of the IPMA map that nearly coincide no longer overlap.
+* **IPMA.** A performance within 1 point (of 100) of the mean is read as average,
+  a rule of thumb of this module stated in the report: a construct at 71.7 with a
+  mean of 71.9 is no longer something to "improve first".
+* **MICOM.** When c and its quantile both show as 1.000 and step 2 fails, a
+  footnote gives more decimals. When the permutations are too few to tell on
+  which side of .05 the p lies, the report says so. The text no longer states that
+  the paths cannot be interpreted.
+* A path difference found by only one of the two tests is described as such, not
+  as a difference between the groups.
+* With the bootstrap, the main finding on discriminant validity counts the upper
+  bounds, as the table does. An f² below 0.02 is "negligible", not "no effect".
+* The next steps no longer recommend analyses that already ran, the guide
+  explains the MGCFA only when it was asked for, and the references leave out the
+  methods that were not chosen.
+
+## Equivalent R code
+
+* Long lines are broken so that the PDF export of jamovi does not cut them.
 
 ## Path diagram
 
@@ -47,6 +65,7 @@
   covers it.
 * The rule covers both trees and the circle. *Spring* keeps its free placement.
 * Large models get a larger image, so their boxes no longer overlap.
+* The value of a loading no longer covers the arrowhead next to its indicator.
 
 ## Numbers outside their limits
 

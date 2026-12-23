@@ -50,6 +50,11 @@ carry every rule below in full.
   and, depending on locale, with accents — use internal C1..Ck / V1..Vp.
 - Category A failures -> `jmvcore::reject()` with the real reason; Category B
   -> the row stays, "Not computable" + specific footnote. Never drop rows.
+- No `min:`/`max:` in `.a.yaml` for the numbers of an optional analysis: jmvcore
+  checks them before `.init()`, even with the analysis unticked, and replaces
+  the whole report with an English error that names the internal option. The
+  limits live in `.PL_LIMITS` and `.pl_limits_reason()` (R/shared-helpers.R):
+  only that section is "Not computable", with a notice (Archie, 2026-12-22).
 - Tables keep their shape: rows/columns known from options are declared in
   `.r.yaml` or `.init()`; a section whose data fail keeps its place and
   explains why. What cannot apply by definition (settings, model) is hidden

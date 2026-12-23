@@ -224,8 +224,6 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..bootReps <- jmvcore::OptionInteger$new(
                 "bootReps",
                 bootReps,
-                min=100,
-                max=100000,
                 default=2000)
             private$..bootSeed <- jmvcore::OptionInteger$new(
                 "bootSeed",
@@ -234,8 +232,6 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..ciLevel <- jmvcore::OptionNumber$new(
                 "ciLevel",
                 ciLevel,
-                min=0.5,
-                max=0.999,
                 default=0.95)
             private$..fitTest <- jmvcore::OptionBool$new(
                 "fitTest",
@@ -244,14 +240,10 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..fitReps <- jmvcore::OptionInteger$new(
                 "fitReps",
                 fitReps,
-                min=99,
-                max=100000,
                 default=499)
             private$..fitLevel <- jmvcore::OptionNumber$new(
                 "fitLevel",
                 fitLevel,
-                min=0.8,
-                max=0.999,
                 default=0.95)
             private$..predictRun <- jmvcore::OptionBool$new(
                 "predictRun",
@@ -260,14 +252,10 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..predictFolds <- jmvcore::OptionInteger$new(
                 "predictFolds",
                 predictFolds,
-                min=2,
-                max=20,
                 default=10)
             private$..predictReps <- jmvcore::OptionInteger$new(
                 "predictReps",
                 predictReps,
-                min=1,
-                max=100,
                 default=10)
             private$..predictBenchmark <- jmvcore::OptionList$new(
                 "predictBenchmark",
@@ -315,8 +303,6 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..ncaPerm <- jmvcore::OptionInteger$new(
                 "ncaPerm",
                 ncaPerm,
-                min=99,
-                max=100000,
                 default=10000)
             private$..ncaCeiling <- jmvcore::OptionList$new(
                 "ncaCeiling",
@@ -349,14 +335,10 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..mgaPerm <- jmvcore::OptionInteger$new(
                 "mgaPerm",
                 mgaPerm,
-                min=99,
-                max=100000,
                 default=1000)
             private$..mgaBoot <- jmvcore::OptionInteger$new(
                 "mgaBoot",
                 mgaBoot,
-                min=99,
-                max=100000,
                 default=1000)
             private$..mgaAdjust <- jmvcore::OptionList$new(
                 "mgaAdjust",
@@ -3124,7 +3106,7 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             super$initialize(
                 package = "PLSsemLab",
                 name = "plssem",
-                version = c(1,3,0),
+                version = c(1,3,1),
                 options = options,
                 results = plssemResults$new(options=options),
                 data = data,

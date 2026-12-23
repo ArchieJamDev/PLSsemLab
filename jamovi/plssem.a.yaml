@@ -27,7 +27,7 @@ name: plssem
 title: PLS-SEM
 menuGroup: PLS-SEM Lab
 menuTitle: PLS-SEM
-version: '1.3.0'
+version: '1.3.1'
 jas: '1.2'
 
 description:
@@ -305,11 +305,17 @@ options:
         name: jackknife
     default: bootstrap
 
+  # No min/max in the numbers of resamples, permutations, folds and levels:
+  # with them jamovi replaces the whole report with an error that names the
+  # internal option, even if its analysis is not ticked. The limits are in
+  # .PL_LIMITS (R/shared-helpers.R) and leave out only their own section.
+  # ES: Sin min/max en réplicas, permutaciones, particiones y niveles: con
+  # ellos jamovi sustituye todo el informe por un error con el nombre interno
+  # de la opción, aunque su análisis no esté marcado. Los límites están en
+  # .PL_LIMITS (R/shared-helpers.R) y solo dejan fuera su propia sección.
   - name: bootReps
     title: Resamples
     type: Integer
-    min: 100
-    max: 100000
     default: 2000
 
   - name: bootSeed
@@ -320,8 +326,6 @@ options:
   - name: ciLevel
     title: Confidence level
     type: Number
-    min: 0.5
-    max: 0.999
     default: 0.95
 
   # Overall model fit (phase 5): the bootstrap test of exact fit (Beran &
@@ -339,15 +343,11 @@ options:
   - name: fitReps
     title: Resamples
     type: Integer
-    min: 99
-    max: 100000
     default: 499
 
   - name: fitLevel
     title: Level of the critical value
     type: Number
-    min: 0.8
-    max: 0.999
     default: 0.95
 
   # Out-of-sample prediction (phase 6): PLSpredict and CVPAT from one
@@ -364,15 +364,11 @@ options:
   - name: predictFolds
     title: Folds
     type: Integer
-    min: 2
-    max: 20
     default: 10
 
   - name: predictReps
     title: Repetitions
     type: Integer
-    min: 1
-    max: 100
     default: 10
 
   # Extra PLSpredict benchmark (1.2.0): the same model estimated with
@@ -465,8 +461,6 @@ options:
   - name: ncaPerm
     title: Permutations
     type: Integer
-    min: 99
-    max: 100000
     default: 10000
 
   - name: ncaCeiling
@@ -513,15 +507,11 @@ options:
   - name: mgaPerm
     title: Permutations (MICOM and permutation test)
     type: Integer
-    min: 99
-    max: 100000
     default: 1000
 
   - name: mgaBoot
     title: Bootstrap resamples per group (PLS-MGA)
     type: Integer
-    min: 99
-    max: 100000
     default: 1000
 
   - name: mgaAdjust

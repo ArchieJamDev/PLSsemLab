@@ -108,6 +108,24 @@
             na_loadings_plot = .("The loadings plot shows the indicators of reflective constructs, and this model has none."),
             na_htmt_plot = .("The HTMT plot needs at least two reflective constructs.")
         ),
+        # A number of the panel outside its limits (.PL_LIMITS): least, most and
+        # the value in the panel. Whole sentences: they are a notice at the
+        # top, the note of the empty table and part of the interpretation.
+        # ES: Un número del panel fuera de sus límites (.PL_LIMITS): mínimo,
+        # máximo y valor del panel. Frases completas: van en el aviso, en la
+        # nota de la tabla vacía y en la interpretación.
+        limits = list(
+            bootReps = .("The bootstrap needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Bootstrap box to get standard errors and intervals."),
+            ciLevel = .("The confidence level is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change Confidence level in the Bootstrap box to get standard errors and intervals."),
+            fitReps = .("The overall fit test needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Model Fit box to run the test."),
+            fitLevel = .("The level of the critical value is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change it in the Model Fit box to run the overall fit test."),
+            predictFolds = .("The cross-validation needs between %1$s and %2$s folds and the panel has %3$s. Change Folds in the Prediction box to run PLSpredict and CVPAT."),
+            predictReps = .("The cross-validation needs between %1$s and %2$s repetitions and the panel has %3$s. Change Repetitions in the Prediction box to run PLSpredict and CVPAT."),
+            ncaPerm = .("The necessary condition analysis needs between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in its box to run the analysis."),
+            mgaPerm = .("MICOM and the permutation test need between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in the Multigroup Analysis box to compare the groups."),
+            mgaBoot = .("PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups.")
+        ),
+
         notices = list(
             mga_missing_group = .("%1$d case(s) without a value of %2$s were left out of the multigroup analysis."),
             mga_failed = .("The multigroup analysis could not be run: %s"),

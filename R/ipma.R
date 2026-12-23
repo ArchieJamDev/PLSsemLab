@@ -107,6 +107,7 @@
         ggplot2::scale_y_continuous(limits = c(min(0, d$performance), max(100, d$performance))) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.2)) +
         ggplot2::labs(x = state$x_lab, y = state$y_lab, title = state$title,
-                      caption = paste(strwrap(state$caption, 95), collapse = "\n")) +
-        ggtheme
+                      caption = paste(strwrap(state$caption, 85), collapse = "\n")) +
+        ggtheme +
+        ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 9))
 }

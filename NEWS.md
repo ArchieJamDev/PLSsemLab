@@ -32,6 +32,22 @@
 * Two texts no longer mention a later version of the module nor a column that
   does not exist. Labels of the IPMA map that nearly coincide no longer overlap.
 
+## Path diagram
+
+* **No path runs over the indicators.** With two mediators in one column, the
+  indicators of the upper one were drawn below it, across the other mediator and
+  the paths. The diagram now follows one rule for every model: the constructs
+  stand on the outline of the structural model, the paths run inside it and the
+  indicators always point outward. No path passes behind another construct
+  either.
+* Constructs are ordered so that the fewest paths cross each other. Some models
+  cannot be drawn without any crossing between paths (for example, several
+  predictors that all explain the same two constructs).
+* The coefficient of a path is placed where no other line, construct or number
+  covers it.
+* The rule covers both trees and the circle. *Spring* keeps its free placement.
+* Large models get a larger image, so their boxes no longer overlap.
+
 # PLSsemLab 1.3.0
 
 Clearer interpretation, a more readable path diagram and no empty tables or

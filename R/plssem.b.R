@@ -2150,21 +2150,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             st <- .pl_sem_state(blocks, loadings, path_tab, r2_tab, sm, model,
                                 indicators = isTRUE(self$options$diagramIndicators), caption = caption,
                                 hocq = hocq, digits = as.integer(self$options$edgeDigits))
-            # Size: wider with more layers of constructs, taller with more
-            # indicators per layer (left to right) or the reverse.
-            # ES: Tamaño según capas de constructos e indicadores.
-            # Size from the extent of the layout (about 50 px per indicator
-            # step, 95 px per unit across), so boxes keep their size.
-            # ES: Tamaño según la extensión de la disposición.
-            span_x <- diff(range(st$x)) + 1.6
-            span_y <- diff(range(st$y)) + 1
-            long <- max(560, min(1500, 78 * span_x + 120))
-            wide <- max(360, min(1100, 62 * span_y + (if (isTRUE(self$options$diagramCaption)) 170 else 110)))
-            if (identical(self$options$diagramLayout, "treeTB")) {
-                tx <- diff(range(st$x_tb)) + 1.6
-                ty <- diff(range(st$y_tb)) + 1
-                image$setSize(max(560, min(1100, 62 * tx + 120)), max(360, min(1100, 75 * ty + 170)))
-            } else image$setSize(long, wide)
+            size <- .pl_sem_size(st, self$options$diagramLayout, isTRUE(self$options$diagramCaption))
+            image$setSize(size[1], size[2])
             image$setState(st)
         },
 

@@ -1,4 +1,54 @@
-# PLSsemLab (next version)
+# PLSsemLab 1.3.1 (in development)
+
+## Negative relationships are read correctly
+
+* **Upper bound of the HTMT.** With two constructs that correlate negatively,
+  the bootstrap bound kept the sign (HTMT 0.422, bound -0.359), so the pair was
+  always read as distinct, also with an HTMT of 0.95. The bound is now that of
+  the size of the HTMT, in the table, the plot, the main findings and the
+  higher-order constructs, with the bootstrap and with the jackknife. Turning a
+  scale around no longer changes its discriminant validity. Pairs with a
+  positive correlation do not change. Files saved with an earlier version compute
+  the bootstrap again when their analysis is run, instead of reusing the old bounds.
+* **IPMA.** Importance is judged by the size of the total effect. A construct
+  with a negative effect is no longer something to "improve first" or "keep up":
+  the table, the map and the interpretation say that raising it lowers the
+  target.
+* **NCA combined with the paths.** A significant negative path is no longer read
+  as a "should-have" that raises the outcome.
+
+## Interpretation
+
+* **Overall fit.** When both models are rejected but only the estimated one has
+  an SRMR of 0.08 or more, the text now points to the structural model instead
+  of the measurement model.
+* **CVPAT.** It says when the linear model or the indicator averages predict
+  significantly better than PLS, not only that there is no evidence in favor of
+  PLS.
+* NCA: d < 0.1 is read as "Not necessary (d < 0.1)" ("Negligible" contradicted
+  the "Small" of the effect size), the note of the bottleneck tables explains the
+  empty cells of exported copies, and the column "Path" is now "Path
+  Coefficient", translated.
+* Two texts no longer mention a later version of the module nor a column that
+  does not exist. Labels of the IPMA map that nearly coincide no longer overlap.
+* **IPMA.** A performance within 1 point (of 100) of the mean is read as average,
+  a rule of thumb of this module stated in the report: a construct at 71.7 with a
+  mean of 71.9 is no longer something to "improve first".
+* **MICOM.** When c and its quantile both show as 1.000 and step 2 fails, a
+  footnote gives more decimals. When the permutations are too few to tell on
+  which side of .05 the p lies, the report says so. The text no longer states that
+  the paths cannot be interpreted.
+* A path difference found by only one of the two tests is described as such, not
+  as a difference between the groups.
+* With the bootstrap, the main finding on discriminant validity counts the upper
+  bounds, as the table does. An f² below 0.02 is "negligible", not "no effect".
+* The next steps no longer recommend analyses that already ran, the guide
+  explains the MGCFA only when it was asked for, and the references leave out the
+  methods that were not chosen.
+
+## Equivalent R code
+
+* Long lines are broken so that the PDF export of jamovi does not cut them.
 
 ## Path diagram
 
@@ -15,6 +65,21 @@
   covers it.
 * The rule covers both trees and the circle. *Spring* keeps its free placement.
 * Large models get a larger image, so their boxes no longer overlap.
+* The value of a loading no longer covers the arrowhead next to its indicator.
+
+## Numbers outside their limits
+
+* **A number of resamples below its least no longer blanks the report.** With
+  50 resamples in the overall fit test, jamovi replaced every result with
+  "fitReps must be between 99 and 1e+05 (is 50)", even when the test was not
+  ticked. Now only the affected section is left without results: its table keeps
+  its rows ("Not computable") with the reason, and a jamovi notice at the top
+  says, in the user's language, the limits, the value in the panel and the box to
+  change. The limits are the same (at least 99 for the fit test) and nothing is
+  computed outside them.
+* The same for the bootstrap, the confidence level, the level of the critical
+  value, the folds and repetitions of PLSpredict, and the permutations and
+  resamples of the NCA and of the multigroup analysis.
 
 # PLSsemLab 1.3.0
 

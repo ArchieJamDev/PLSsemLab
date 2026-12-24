@@ -370,3 +370,88 @@ test_that("no method of the analysis is very long (EGAnetLab and MokkenLab audit
     names(len) <- sub("^\\s+(\\.[A-Za-z]+) = function.*", "\\1", src[starts])
     expect_true(all(len <= 200), info = paste(names(len)[len > 200], collapse = ", "))
 })
+
+# Archie, 2026-12-22: 50 resamples in the fit test replaced the whole report
+# with "fitReps must be between 99 and 1e+05 (is 50)". A number outside its
+# limits leaves out its own section only, and the report says which one.
+# ES: 50 réplicas en la prueba de ajuste sustituían todo el informe por un
+# error. Un número fuera de sus límites deja fuera solo su propia sección.
+limitText <- function(section, key)
+    PLSsemLab:::.pl_text(PLSsemLab:::.pl_lang(get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()), section, key)
+
+allSections <- function(...) {
+    args <- utils::modifyList(list(bootstrap = TRUE, bootReps = 100, fitTest = TRUE, fitReps = 99,
+                                   predictRun = TRUE, predictFolds = 5, predictReps = 1,
+                                   ncaRun = TRUE, ncaPerm = 99), list(...))
+    do.call(runPlssem, c(list(corpRepData(), simpleModel()), args))
+}
+
+test_that("a number of resamples below its least leaves out its section only", {
+    a <- allSections(fitReps = 50)
+    expect_equal(a$status, "complete")
+    r <- a$results
+    expect_true(all(is.finite(r$structuralSection$paths$asDF$estimate)))
+    expect_true(all(is.finite(r$structuralSection$paths$asDF$lower)))
+    fit <- r$fitSection$fit
+    expect_equal(fit$rowCount, 8)
+    expect_true(all(fit$asDF$decision == "Not computable"))
+    why <- fit$notes[["reason"]]$note
+    expect_match(why, "between 99 and 100000 resamples", fixed = TRUE)
+    expect_match(why, "the panel has 50.", fixed = TRUE)
+    expect_equal(sum(noticesOf(a) == why), 1)
+    expect_false(any(grepl("fitReps", noticesOf(a))))
+})
+
+test_that("99 is a valid number of resamples for the fit test", {
+    a <- runPlssem(corpRepData(), simpleModel(), fitTest = TRUE, fitReps = 99)
+    expect_true(all(is.finite(a$results$fitSection$fit$asDF$critical)))
+    expect_null(a$results$fitSection$fit$notes[["reason"]])
+})
+
+test_that("every number with limits stops its own section and says so", {
+    a <- allSections(bootReps = 99, fitLevel = 95, predictFolds = 1, predictReps = 0, ncaPerm = 98, showRepro = TRUE)
+    expect_equal(a$status, "complete")
+    expected <- c(sprintf(limitText("limits", "bootReps"), "100", "100000", "99"),
+                  sprintf(limitText("limits", "fitLevel"), "0.8", "0.999", "95"),
+                  sprintf(limitText("limits", "predictFolds"), "2", "20", "1"),
+                  sprintf(limitText("limits", "predictReps"), "1", "100", "0"),
+                  sprintf(limitText("limits", "ncaPerm"), "99", "100000", "98"))
+    expect_true(all(expected %in% noticesOf(a)))
+    r <- a$results
+    expect_true(all(is.finite(r$structuralSection$paths$asDF$estimate)))
+    expect_true(all(is.na(r$structuralSection$paths$asDF$lower)))
+    expect_true(all(r$predictSection$cvpat$asDF$decision == "Not computable"))
+    expect_true(all(r$ncaSection$ncaTable$asDF$verdict == "Not computable"))
+    expect_equal(r$bootSummary$notes[["limits"]]$note, expected[1])
+    # the reproducibility code leaves out what was not computed
+    # ES: el código de reproducibilidad omite lo que no se calculó
+    code <- r$reproducibilityCode$content
+    expect_match(code, "cSEM::csem", fixed = TRUE)
+    expect_no_match(code, "testOMF|nca_analysis|# Bootstrap:")
+})
+
+test_that("a number outside its limits does nothing while its analysis is not ticked", {
+    a <- runPlssem(corpRepData(), simpleModel(), bootReps = 10, ciLevel = 95, fitReps = 50, fitLevel = 95,
+                   predictFolds = 1, ncaPerm = 5, mgaPerm = 5, mgaBoot = 5)
+    b <- runPlssem(corpRepData(), simpleModel())
+    expect_equal(a$status, "complete")
+    expect_equal(noticesOf(a), noticesOf(b))
+    expect_equal(a$results$structuralSection$paths$asDF, b$results$structuralSection$paths$asDF)
+})
+
+test_that("the multigroup analysis keeps the invariance models with too few permutations", {
+    a <- runPlssem(corpRepData(), simpleModel(), groupVar = "servicetype", mgaRun = TRUE, mgcfa = TRUE,
+                   mgaPerm = 98, mgaBoot = 98)
+    expect_equal(a$status, "complete")
+    s <- a$results$mgaSection
+    expect_true(all(s$mga$asDF$decision == "Not computable"))
+    expect_true(any(is.finite(s$mgcfa$asDF$cfi)))
+    expect_equal(sum(grepl("between 99 and 100000", noticesOf(a), fixed = TRUE)), 2)
+})
+
+test_that("the confidence level is checked for the jackknife, the number of resamples is not", {
+    reason <- PLSsemLab:::.pl_limits_reason
+    expect_null(reason("boot", list(resampleMethod = "jackknife", bootReps = 5, ciLevel = 0.95), limitText))
+    expect_length(reason("boot", list(resampleMethod = "jackknife", bootReps = 5, ciLevel = 95), limitText), 1)
+    expect_length(reason("boot", list(resampleMethod = "bootstrap", bootReps = 5, ciLevel = 95), limitText), 2)
+})

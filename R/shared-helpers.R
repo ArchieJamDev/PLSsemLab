@@ -268,6 +268,53 @@
 }
 
 # -----------------------------------------------------------------------------
+# .pl_out_of_limits() and .pl_limits_reason()
+#
+# Input: section - "boot", "fit", "predict", "nca" or "mga"; options - the
+#   analysis options; txt - function(section, key) of the report texts.
+# Output: .pl_out_of_limits() gives the names of that section's numbers that
+#   are outside their limits (empty when all are valid); .pl_limits_reason(),
+#   the sentences that say so, or NULL.
+#
+# A value outside the limits leaves out only its own section (Category B);
+# the rest of the report does not depend on it. 99 is the least number of
+# resamples or permutations that can give p = .01.
+# ES: .pl_out_of_limits() da los nombres de los números de esa sección fuera
+# de sus límites; .pl_limits_reason(), las frases que lo dicen, o NULL. Un
+# valor fuera de los límites deja fuera solo su propia sección (Categoría B);
+# el resto del informe no depende de él. 99 es el menor número de réplicas o
+# permutaciones que puede dar p = .01.
+# -----------------------------------------------------------------------------
+.PL_LIMITS <- list(
+    boot = list(bootReps = c(100, 100000), ciLevel = c(0.5, 0.999)),
+    fit = list(fitReps = c(99, 100000), fitLevel = c(0.8, 0.999)),
+    predict = list(predictFolds = c(2, 20), predictReps = c(1, 100)),
+    nca = list(ncaPerm = c(99, 100000)),
+    mga = list(mgaPerm = c(99, 100000), mgaBoot = c(99, 100000)))
+
+.pl_out_of_limits <- function(section, options) {
+    limits <- .PL_LIMITS[[section]]
+    # the jackknife has no number of resamples
+    # ES: el jackknife no tiene número de réplicas
+    if (section == "boot" && identical(options$resampleMethod, "jackknife")) limits$bootReps <- NULL
+    valid <- vapply(names(limits), function(name) {
+        value <- as.numeric(options[[name]])
+        length(value) == 1 && is.finite(value) && value >= limits[[name]][1] && value <= limits[[name]][2]
+    }, TRUE)
+    names(limits)[!valid]
+}
+
+.pl_limits_reason <- function(section, options, txt) {
+    out <- .pl_out_of_limits(section, options)
+    if (!length(out)) return(NULL)
+    num <- function(x) if (length(x) == 1 && is.finite(x)) format(x, scientific = FALSE, trim = TRUE, digits = 10) else "\u2014"
+    vapply(out, function(name) {
+        lim <- .PL_LIMITS[[section]][[name]]
+        sprintf(txt("limits", name), num(lim[1]), num(lim[2]), num(as.numeric(options[[name]])))
+    }, "", USE.NAMES = FALSE)
+}
+
+# -----------------------------------------------------------------------------
 # .pl_constructs()
 #
 # Input: options - with `reflective` and `formative` (lists of
@@ -612,6 +659,69 @@
 .pl_fmt_p <- function(p) {
     if (!is.finite(p)) return("= NA")
     if (p < 0.001) "< 0.001" else paste("=", formatC(p, format = "f", digits = 3))
+}
+
+# -----------------------------------------------------------------------------
+# .pl_wrap_code()
+#
+# Breaks long lines of the equivalent R code: jamovi's PDF export cuts what
+# does not fit the page. A line is broken only after a comma, an opening
+# bracket or a binary operator outside strings, where R always reads on; the
+# lines of a multi-line string (the model) stay as they are, and a comment at
+# the end of a long line goes above it.
+# ES: Parte las líneas largas del código R equivalente: la exportación a PDF de
+# jamovi corta lo que no cabe. Solo se parte tras una coma, un paréntesis que
+# abre o un operador binario fuera de cadenas, donde R siempre sigue leyendo;
+# las líneas de una cadena de varias líneas (el modelo) no se tocan, y el
+# comentario final de una línea larga pasa a la línea de arriba.
+# -----------------------------------------------------------------------------
+.pl_wrap_code <- function(code, width = 100) {
+    out <- character(0)
+    open <- ""                       # quote of a string still open / comilla abierta
+    for (line in unlist(strsplit(paste(code, collapse = "\n"), "\n", fixed = TRUE))) {
+        ch <- strsplit(line, "")[[1]]
+        started <- open
+        inside <- logical(length(ch))
+        comment <- NA_integer_
+        i <- 1
+        while (i <= length(ch)) {
+            inside[i] <- nzchar(open)
+            if (nzchar(open)) {
+                if (ch[i] == "\\") { if (i < length(ch)) inside[i + 1] <- TRUE; i <- i + 1 }
+                else if (ch[i] == open) open <- ""
+            } else if (ch[i] %in% c("\"", "'", "`")) open <- ch[i]
+            else if (ch[i] == "#") { comment <- i; break }
+            i <- i + 1
+        }
+        if (length(ch) <= width || nzchar(started)) { out <- c(out, line); next }
+        pad <- sub("^( *).*$", "\\1", line)
+        if (!is.na(comment)) {
+            out <- c(out, strwrap(sub("^#+ *", "", substring(line, comment)), width - nchar(pad),
+                                  initial = paste0(pad, "# "), prefix = paste0(pad, "#   ")))
+            line <- sub(" +$", "", substring(line, 1, comment - 1))
+            if (!nzchar(line)) next
+        }
+        inside <- inside[seq_len(nchar(line))]
+        first <- TRUE
+        repeat {
+            if (nchar(line) <= width) break
+            at <- function(pattern) {
+                m <- gregexpr(pattern, line, perl = TRUE)[[1]]
+                end <- m + attr(m, "match.length") - 1
+                end[m > nchar(pad) + 4 & end <= width & !inside[pmax(m, 1)]]
+            }
+            cut <- at(", ")
+            if (!length(cut) || max(cut) < width / 2) cut <- c(cut, at("\\((?=[^)])| (\\+|-|\\*|/|<-|&|%\\*%) "))
+            if (!length(cut)) break
+            cut <- max(cut)
+            out <- c(out, sub(" +$", "", substring(line, 1, cut)))
+            if (first) { pad <- paste0(pad, "    "); first <- FALSE }
+            line <- paste0(pad, substring(line, cut + 1))
+            inside <- c(rep(FALSE, nchar(pad)), inside[-seq_len(cut)])
+        }
+        out <- c(out, line)
+    }
+    out
 }
 
 # -----------------------------------------------------------------------------

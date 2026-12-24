@@ -1613,7 +1613,7 @@ items:
             title: Condition
             type: text
           - name: path
-            title: Path
+            title: Path Coefficient
             type: number
           - name: pathSig
             title: Path Significant

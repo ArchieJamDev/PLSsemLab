@@ -34,6 +34,14 @@
     NULL
 }
 
+# Performance within this many points (of 100) of the mean of the constructs
+# compared is read as average: a construct 0.2 points below it is not a
+# priority. A rule of thumb of this module, declared in the report.
+# ES: Un desempeño a menos de estos puntos (de 100) de la media se lee como
+# medio: estar 0.2 puntos por debajo no hace a un constructo prioritario.
+# Regla práctica de este módulo, declarada en el informe.
+.PL_IPMA_EVEN <- 1
+
 # Importance and performance per target and predictor. range: c(min, max)
 # of the scale. Returns a data.frame (target, construct, importance,
 # perf_raw, performance, quadrant) and whether some weight is negative.
@@ -52,11 +60,20 @@
         # one construct alone has no "above or below average"
         # ES: un solo constructo no está "por encima o por debajo del promedio"
         if (sum(k) == 1) { out$quadrant[k] <- "q_single"; next }
-        hi_imp <- out$importance[k] >= mean(out$importance[k])
+        # Importance is the size of the total effect. A construct with a
+        # negative one is never something to "improve first" or "keep up":
+        # raising it lowers the target.
+        # ES: La importancia es el tamaño del efecto total. Un constructo con
+        # efecto negativo nunca es algo que "mejorar" o "mantener".
+        hi_imp <- abs(out$importance[k]) >= mean(abs(out$importance[k]))
         hi_perf <- out$performance[k] >= mean(out$performance[k])
         out$quadrant[k] <- ifelse(hi_imp & !hi_perf, "q_priority",
                                   ifelse(hi_imp & hi_perf, "q_keep",
                                          ifelse(!hi_imp & hi_perf, "q_overkill", "q_low")))
+        even <- abs(out$performance[k] - mean(out$performance[k])) < .PL_IPMA_EVEN
+        out$quadrant[k][even] <- ifelse(hi_imp[even], "q_even_high", "q_even_low")
+        neg <- out$importance[k] < 0
+        out$quadrant[k][neg] <- ifelse(hi_imp[neg], "q_neg_high", "q_neg_low")
     }
     # significance of the importance: the bootstrap interval of the total
     # effect (NA without the bootstrap)
@@ -76,13 +93,31 @@
     d <- state$points
     ink <- theme$color[1]
     accent <- theme$color[2]
+    # importance is a size: with negative effects its mean is marked on each
+    # side of 0 that has constructs, and 0 is drawn
+    # ES: la importancia es un tamaño: con efectos negativos su media se marca
+    # a cada lado del 0 que tenga constructos, y se dibuja el 0
+    size <- mean(abs(d$importance))
+    lines <- c(if (any(d$importance >= 0)) size, if (any(d$importance < 0)) -size)
+    # of two constructs that nearly coincide, the lower one is named below
+    # ES: de dos constructos casi coincidentes, el de abajo se nombra debajo
+    wide <- diff(range(c(d$importance, lines, if (any(d$importance < 0)) 0)))
+    d$vjust <- vapply(seq_len(nrow(d)), function(i) {
+        near <- abs(d$importance - d$importance[i]) < 0.12 * wide & abs(d$performance - d$performance[i]) < 9
+        near[i] <- FALSE
+        over <- d$performance > d$performance[i] | (d$performance == d$performance[i] & seq_len(nrow(d)) < i)
+        if (any(near & over)) 2 else -1
+    }, 0)
     ggplot2::ggplot(d, ggplot2::aes(x = importance, y = performance, label = construct)) +
-        ggplot2::geom_vline(xintercept = mean(d$importance), linetype = "dashed", colour = ink, alpha = 0.6) +
+        (if (any(d$importance < 0)) ggplot2::geom_vline(xintercept = 0, colour = ink, alpha = 0.4)) +
+        ggplot2::geom_vline(xintercept = lines, linetype = "dashed", colour = ink, alpha = 0.6) +
         ggplot2::geom_hline(yintercept = mean(d$performance), linetype = "dashed", colour = ink, alpha = 0.6) +
         ggplot2::geom_point(size = 3, colour = accent) +
-        ggplot2::geom_text(vjust = -1, colour = ink, size = 3.6) +
+        ggplot2::geom_text(ggplot2::aes(vjust = vjust), colour = ink, size = 3.6) +
         ggplot2::scale_y_continuous(limits = c(min(0, d$performance), max(100, d$performance))) +
         ggplot2::scale_x_continuous(expand = ggplot2::expansion(mult = 0.2)) +
-        ggplot2::labs(x = state$x_lab, y = state$y_lab, title = state$title, caption = state$caption) +
-        ggtheme
+        ggplot2::labs(x = state$x_lab, y = state$y_lab, title = state$title,
+                      caption = paste(strwrap(state$caption, 85), collapse = "\n")) +
+        ggtheme +
+        ggplot2::theme(plot.caption = ggplot2::element_text(hjust = 0, size = 9))
 }

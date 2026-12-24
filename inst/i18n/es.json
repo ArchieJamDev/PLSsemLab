@@ -59,9 +59,6 @@
             "%1$s vs %2$s": [
                 "%1$s frente a %2$s"
             ],
-            "%1$s: no compositional invariance for %2$s (step 2 fails). These constructs are not formed the same way in both groups, so differences in their paths cannot be interpreted; review their indicators and weights in each group.": [
-                "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Estos constructos no se forman de la misma manera en ambos grupos, así que las diferencias en sus rutas no se pueden interpretar; revise sus indicadores y pesos en cada grupo."
-            ],
             "%1$s: partial invariance (step 2 holds for every construct); step 3 fails for %2$s, so the groups differ in the mean or the variance of these constructs. Compare the paths, but do not pool the groups.": [
                 "%1$s: invarianza parcial (el paso 2 se cumple en todos los constructos); el paso 3 falla en %2$s, así que los grupos difieren en la media o en la varianza de estos constructos. Compare las rutas, pero no junte los grupos."
             ],
@@ -130,9 +127,6 @@
             ],
             "%s: indirect effect %s, interval %s.": [
                 "%s: efecto indirecto %s, intervalo %s."
-            ],
-            "%s: no construct combines above-average importance with below-average performance.": [
-                "%s: ningún constructo combina importancia por encima del promedio con desempeño por debajo."
             ],
             "%s: no path differs significantly between the groups in either test.": [
                 "%s: ninguna ruta difiere significativamente entre los grupos en ninguna de las dos pruebas."
@@ -298,9 +292,6 @@
             ],
             "Because the configural model does not fit, the metric and scalar steps were not judged: the factor structure itself may differ between the groups. Check the loadings in each group before comparing them.": [
                 "Como el modelo configural no ajusta, los pasos métrico y escalar no se juzgaron: la propia estructura factorial puede diferir entre los grupos. Revise las cargas en cada grupo antes de compararlos."
-            ],
-            "Below 0.02: no effect": [
-                "Menor de 0.02: sin efecto"
             ],
             "Below 0.85: distinct constructs": [
                 "Menor de 0.85: constructos distintos"
@@ -688,9 +679,6 @@
             ],
             "Drawn": [
                 "Extraídas"
-            ],
-            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition.": [
-                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición."
             ],
             "Each coefficient is the change in the outcome construct, in standard deviations, when the predictor increases by one standard deviation and the other predictors of the same outcome stay constant. R² is the share of the outcome's variance explained by its predictors. Common misreading: treating a large coefficient as significant. Significance needs the bootstrap (Bootstrap box): a path is significant at the chosen level when its interval excludes 0.": [
                 "Cada coeficiente es el cambio del constructo resultado, en desviaciones estándar, cuando el predictor aumenta una desviación estándar y los demás predictores del mismo resultado se mantienen constantes. El R² es la proporción de la varianza del resultado explicada por sus predictores. Lectura errónea frecuente: tratar un coeficiente grande como significativo. La significación requiere el bootstrap (caja Bootstrap): una ruta es significativa al nivel elegido cuando su intervalo excluye el 0."
@@ -1082,9 +1070,6 @@
             "Interaction 0.025 or more: large": [
                 "Interacción 0.025 o más: grande"
             ],
-            "Interaction below 0.005: no effect": [
-                "Interacción menor de 0.005: sin efecto"
-            ],
             "Intervals from %d admissible of %d bootstrap resamples (seed %d).": [
                 "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d)."
             ],
@@ -1442,9 +1427,6 @@
             "NCA d": [
                 "d del NCA"
             ],
-            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020).": [
-                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020)."
-            ],
             "NCA p": [
                 "p del NCA"
             ],
@@ -1480,9 +1462,6 @@
             ],
             "Needs the bootstrap": [
                 "Necesita el bootstrap"
-            ],
-            "Negligible (d < 0.1)": [
-                "Despreciable (d < 0.1)"
             ],
             "Neither": [
                 "Ninguna de las dos"
@@ -1727,9 +1706,6 @@
             "Only construct with an effect: nothing to compare": [
                 "Único constructo con efecto: nada que comparar"
             ],
-            "Only one of the two tests finds a difference for %s: treat it as tentative and report both p values.": [
-                "Solo una de las dos pruebas encuentra una diferencia en %s: tómela como tentativa e informe ambas p."
-            ],
             "Open Structural Model: every construct has a row. Drag into a construct's row the constructs that predict it. A construct whose row stays empty is exogenous (only a predictor).": [
                 "Abra Modelo estructural: cada constructo tiene una fila. Arrastre a la fila de un constructo los constructos que lo predicen. Un constructo cuya fila queda vacía es exógeno (solo predictor)."
             ],
@@ -1961,12 +1937,6 @@
             "Range of the scale": [
                 "Rango de la escala"
             ],
-            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used. If the model has mediators, read the specific indirect effects; if prediction matters, run PLSpredict and CVPAT in the Prediction box; to compare groups, use the Multigroup Analysis box.": [
-                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó. Si el modelo tiene mediadores, lea los efectos indirectos específicos; si la predicción importa, ejecute PLSpredict y CVPAT en la caja Predicción; para comparar grupos, use la caja Análisis multigrupo."
-            ],
-            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM. If the model has mediators, read the specific indirect effects; if prediction matters, run PLSpredict and CVPAT in the Prediction box; to compare groups, use the Multigroup Analysis box.": [
-                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM. Si el modelo tiene mediadores, lea los efectos indirectos específicos; si importa la predicción, ejecute PLSpredict y CVPAT en la caja Predicción; para comparar grupos, use la caja Análisis Multigrupo."
-            ],
             "Reading": [
                 "Lectura"
             ],
@@ -2053,9 +2023,6 @@
             ],
             "Resampling: jackknife, %d leave-one-out estimations; t intervals at %s%% from the jackknife standard error (Efron & Tibshirani, 1993, see references). The jackknife is deterministic (no seed) but approximates the bootstrap only for smooth statistics and tends to give wider or less accurate intervals for skewed ones such as indirect effects and HTMT; the PLS-SEM literature recommends the bootstrap (Hair et al., 2019, see references), so use the jackknife to compare, not as the main result. Each estimation drops one case, so with large samples it takes as many estimations as cases.": [
                 "Remuestreo: jackknife, %d estimaciones dejando un caso fuera; intervalos t al %s%% a partir del error estándar jackknife (Efron y Tibshirani, 1993, véanse las referencias). El jackknife es determinista (sin semilla), pero aproxima al bootstrap solo en estadísticos suaves y tiende a dar intervalos más anchos o menos precisos en los asimétricos, como los efectos indirectos y el HTMT; la literatura de PLS-SEM recomienda el bootstrap (Hair et al., 2019, véanse las referencias), así que use el jackknife para comparar, no como resultado principal. Cada estimación deja fuera un caso, así que con muestras grandes requiere tantas estimaciones como casos."
-            ],
-            "Results reused from an earlier run with the same model, data and bootstrap options; Seconds is the time of that run.": [
-                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; Segundos es el tiempo de esa ejecución."
             ],
             "RMSE": [
                 "RMSE"
@@ -2278,9 +2245,6 @@
             ],
             "The CR-FDH line through the peers has a negative slope: there is no ceiling in the upper-left corner, so its effect size is not defined (the permutations that give such a line are left out of the test).": [
                 "La recta CR-FDH por los picos tiene pendiente negativa: no hay techo en la esquina superior izquierda, así que su tamaño del efecto no está definido (las permutaciones que dan una recta así quedan fuera de la prueba)."
-            ],
-            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect, as the mediation section of a later version explains. Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
-                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo, como explicará la sección de mediación de una versión posterior. Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
             ],
             "The effect of %1$s on %2$s is significant only for part of the range of %3$s; Johnson-Neyman points (in standard deviations of %3$s): %4$s.": [
                 "El efecto de %1$s sobre %2$s es significativo solo en parte del rango de %3$s; puntos de Johnson-Neyman (en desviaciones estándar de %3$s): %4$s."
@@ -2507,12 +2471,6 @@
             "Upper bound below 0.85: distinct constructs": [
                 "Límite superior menor de 0.85: constructos distintos"
             ],
-            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references).": [
-                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias)."
-            ],
-            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references).": [
-                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias)."
-            ],
             "Value": [
                 "Valor"
             ],
@@ -2581,9 +2539,6 @@
             ],
             "With the bootstrap, every upper bound of these HTMT values is below 0.85: discriminant validity is established for the %d pair(s).": [
                 "Con el bootstrap, todos los límites superiores de estos HTMT son menores de 0.85: la validez discriminante queda establecida para los %d par(es)."
-            ],
-            "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs, even if the estimate is lower.": [
-                "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares, aunque la estimación sea menor."
             ],
             "With the bootstrap, the upper bound of HTMT stays below 0.85 for all %d pairs: discriminant validity is established.": [
                 "Con el bootstrap, el límite superior del HTMT queda por debajo de 0.85 en los %d pares: la validez discriminante queda establecida."
@@ -2827,6 +2782,162 @@
             ],
             "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
                 "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
+            ],
+            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020). With a negative path, higher levels lower the outcome on average.": [
+                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020). Con una ruta negativa, los niveles más altos bajan el resultado en promedio."
+            ],
+            "Not necessary (d < 0.1)": [
+                "No necesaria (d < 0.1)"
+            ],
+            "Results reused from an earlier run with the same model, data and bootstrap options; the elapsed time is that of that run.": [
+                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; el tiempo indicado es el de aquella ejecución."
+            ],
+            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect (see the mediation table). Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
+                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo (vea la tabla de mediación). Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
+            ],
+            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
+            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
+            "Important, negative effect: raising it lowers the target": [
+                "Importante, efecto negativo: subirlo baja el objetivo"
+            ],
+            "Less important, negative effect: raising it lowers the target": [
+                "Menos importante, efecto negativo: subirlo baja el objetivo"
+            ],
+            "Important, negative effect: raising it lowers the target; total effect not significant": [
+                "Importante, efecto negativo: subirlo baja el objetivo; efecto total no significativo"
+            ],
+            "Less important, negative effect: raising it lowers the target; total effect not significant": [
+                "Menos importante, efecto negativo: subirlo baja el objetivo; efecto total no significativo"
+            ],
+            "Dashed lines: mean size of the importance, on each side of 0, and mean performance of the constructs shown. To the left of the solid line (0), raising the construct lowers the target.": [
+                "Líneas discontinuas: tamaño medio de la importancia, a cada lado del 0, y desempeño medio de los constructos mostrados. A la izquierda de la línea continua (0), subir el constructo baja el objetivo."
+            ],
+            "Negative importance: raising the construct lowers the target. Importance is judged by the size of the effect, without its sign.": [
+                "Importancia negativa: subir el constructo baja el objetivo. La importancia se juzga por el tamaño del efecto, sin su signo."
+            ],
+            "Not a should-have: negative path": [
+                "No es conveniente: ruta negativa"
+            ],
+            "Must-have, with a negative path": [
+                "Imprescindible, con ruta negativa"
+            ],
+            "The most important construct is %s (total effect %s): raising it one point on its scale lowers %s by that amount, on its own scale.": [
+                "El constructo más importante es %s (efecto total %s): subirlo un punto en su escala baja %s en esa cantidad, en su propia escala."
+            ],
+            "%s: constructs with a negative total effect: %s. A higher performance in them goes with a lower target, so raise them only if a lower target is what you want.": [
+                "%s: constructos con efecto total negativo: %s. Un desempeño mayor en ellos va con un objetivo más bajo, así que súbalos solo si lo que busca es bajar el objetivo."
+            ],
+            "Neither must-have nor should-have, with a significant negative path: %s. Raising these constructs lowers the outcome on average. The NCA asks here whether a high outcome needs a high level of the construct; whether it needs a low level is a different question, which this table does not test.": [
+                "Ni imprescindibles ni convenientes, con ruta negativa significativa: %s. Elevar estos constructos baja el resultado en promedio. El NCA pregunta aquí si un resultado alto necesita un nivel alto del constructo; si necesita un nivel bajo es otra pregunta, que esta tabla no prueba."
+            ],
+            "Must-have with a significant negative path: %s. The outcome cannot be high without a minimum level of these constructs, but above it raising them lowers the outcome on average.": [
+                "Imprescindibles con ruta negativa significativa: %s. El resultado no puede ser alto sin un nivel mínimo de estos constructos, pero por encima de él elevarlos baja el resultado en promedio."
+            ],
+            "Both models are rejected, but most of the misfit comes from the structural model: the SRMR is %s with the measurement model alone, below the descriptive 0.08 rule, and %s with your structural paths. Look first for theoretically justified paths that the model leaves out, not for paths that merely improve fit; then check the indicators with low loadings or cross-loadings.": [
+                "Se rechazan ambos modelos, pero la mayor parte del desajuste viene del modelo estructural: el SRMR es %s solo con el modelo de medida, menor que la regla descriptiva de 0.08, y %s con sus rutas estructurales. Busque primero rutas con justificación teórica que el modelo omite, no rutas que solo mejoren el ajuste; después revise los indicadores con cargas bajas o cargas cruzadas."
+            ],
+            "CVPAT: the model predicts significantly worse than %s (loss difference %s, t = %s, p %s in the one-sided test of that direction).": [
+                "CVPAT: el modelo predice significativamente peor que %s (diferencia de pérdida %s, t = %s, p %s en la prueba unilateral en esa dirección)."
+            ],
+            "Path Coefficient": [
+                "Coeficiente de ruta"
+            ],
+            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition. If an exported copy loses the marks, the empty cells above the first number are NN and those below the last one are NA.": [
+                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición. Si una copia exportada pierde las marcas, las celdas vacías por encima del primer número son NN y las de debajo del último son NA."
+            ],
+            "The bootstrap needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Bootstrap box to get standard errors and intervals.": [
+                "El bootstrap necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Bootstrap para obtener errores estándar e intervalos."
+            ],
+            "The confidence level is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change Confidence level in the Bootstrap box to get standard errors and intervals.": [
+                "El nivel de confianza es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cambie Nivel de confianza en la caja Bootstrap para obtener errores estándar e intervalos."
+            ],
+            "The overall fit test needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Model Fit box to run the test.": [
+                "La prueba de ajuste global necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Ajuste del Modelo para hacer la prueba."
+            ],
+            "The level of the critical value is a proportion between %1$s and %2$s (0.95 for 95%%) and the panel has %3$s. Change it in the Model Fit box to run the overall fit test.": [
+                "El nivel del valor crítico es una proporción entre %1$s y %2$s (0.95 para el 95%%) y el panel tiene %3$s. Cámbielo en la caja Ajuste del Modelo para hacer la prueba de ajuste global."
+            ],
+            "The cross-validation needs between %1$s and %2$s folds and the panel has %3$s. Change Folds in the Prediction box to run PLSpredict and CVPAT.": [
+                "La validación cruzada necesita entre %1$s y %2$s particiones y el panel tiene %3$s. Cambie Particiones en la caja Predicción para calcular PLSpredict y CVPAT."
+            ],
+            "The cross-validation needs between %1$s and %2$s repetitions and the panel has %3$s. Change Repetitions in the Prediction box to run PLSpredict and CVPAT.": [
+                "La validación cruzada necesita entre %1$s y %2$s repeticiones y el panel tiene %3$s. Cambie Repeticiones en la caja Predicción para calcular PLSpredict y CVPAT."
+            ],
+            "The necessary condition analysis needs between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in its box to run the analysis.": [
+                "El análisis de condición necesaria necesita entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en su caja para hacer el análisis."
+            ],
+            "MICOM and the permutation test need between %1$s and %2$s permutations and the panel has %3$s. Change Permutations in the Multigroup Analysis box to compare the groups.": [
+                "MICOM y la prueba de permutación necesitan entre %1$s y %2$s permutaciones y el panel tiene %3$s. Cambie Permutaciones en la caja Análisis multigrupo para comparar los grupos."
+            ],
+            "PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups.": [
+                "PLS-MGA necesita entre %1$s y %2$s réplicas bootstrap por grupo y el panel tiene %3$s. Cámbielas en la caja Análisis multigrupo para comparar los grupos."
+            ],
+            "%1$s: no compositional invariance for %2$s (step 2 fails). The groups weigh the indicators of these constructs differently, so a difference in one of their paths may come from the constructs meaning something different in each group, not from a different relationship. Compare their weights in each group before interpreting it.": [
+                "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Los grupos ponderan de forma distinta los indicadores de estos constructos, así que una diferencia en una de sus rutas puede deberse a que los constructos significan algo distinto en cada grupo, no a una relación distinta. Compare sus pesos en cada grupo antes de interpretarla."
+            ],
+            "%s: no construct combines above-average importance with a performance clearly below the average.": [
+                "%s: ningún constructo combina una importancia por encima del promedio con un desempeño claramente por debajo."
+            ],
+            "Below 0.02: negligible": [
+                "Menor de 0.02: despreciable"
+            ],
+            "Interaction below 0.005: negligible": [
+                "Interacción menor de 0.005: despreciable"
+            ],
+            "Treat the difference in %s as tentative, since the two tests disagree, and report both p values.": [
+                "Tome la diferencia en %s como tentativa, porque las dos pruebas no coinciden, e informe ambas p."
+            ],
+            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used.": [
+                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó."
+            ],
+            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM.": [
+                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM."
+            ],
+            "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs. The bound decides, not the estimate.": [
+                "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares. Decide el límite, no la estimación."
+            ],
+            "%1$s: only one of the two tests finds a difference in the path %2$s (%3$s): %4$s in %5$s, %6$s in %7$s.": [
+                "%1$s: solo una de las dos pruebas encuentra una diferencia en la ruta %2$s (%3$s): %4$s en %5$s, %6$s en %7$s."
+            ],
+            "%1$s: the performance of %2$s is within %3$s point of the average (a rule of thumb of this module), too close to set priorities by it.": [
+                "%1$s: el desempeño de %2$s está a menos de %3$s punto del promedio (regla práctica de este módulo), demasiado cerca para fijar prioridades con él."
+            ],
+            "Average performance: within %s point (of 100) of the mean of the constructs that affect the same target, a rule of thumb of this module. So small a difference does not set a priority.": [
+                "Desempeño medio: a menos de %s punto (de 100) de la media de los constructos que afectan al mismo objetivo, una regla práctica de este módulo. Una diferencia tan pequeña no marca una prioridad."
+            ],
+            "Important, average performance": [
+                "Importante, desempeño medio"
+            ],
+            "Important, average performance; total effect not significant": [
+                "Importante, desempeño medio; efecto total no significativo"
+            ],
+            "Less important, average performance": [
+                "Menos importante, desempeño medio"
+            ],
+            "Less important, average performance; total effect not significant": [
+                "Menos importante, desempeño medio; efecto total no significativo"
+            ],
+            "With more decimals: c = %s, 5%% quantile = %s. The two composites are almost identical; step 2 fails because the permuted values are even closer to 1.": [
+                "Con más decimales: c = %s, cuantil del 5%% = %s. Los dos compuestos son casi idénticos; el paso 2 falla porque los valores permutados están aún más cerca de 1."
+            ],
+            "Step 2 of MICOM is undecided for %1$s: with %2$d permutations its p could fall on either side of .05. Use at least 1000 permutations, or more if you already do, before concluding.": [
+                "El paso 2 de MICOM no queda decidido para %1$s: con %2$d permutaciones, su p podría caer a un lado u otro de .05. Use al menos 1000 permutaciones, o más si ya usa esas, antes de concluir."
+            ],
+            "Discriminant validity: %d of %d pair(s) of reflective constructs have the bootstrap upper bound of HTMT below 0.85.": [
+                "Validez discriminante: %d de %d par(es) de constructos reflectivos tienen el límite superior bootstrap del HTMT por debajo de 0.85."
+            ],
+            "Read the specific indirect effects too, each with its interval and its type of mediation.": [
+                "Lea también los efectos indirectos específicos, cada uno con su intervalo y su tipo de mediación."
+            ],
+            "If prediction matters, run PLSpredict and CVPAT in the Prediction box.": [
+                "Si la predicción importa, ejecute PLSpredict y CVPAT en la caja Predicción."
+            ],
+            "To compare groups, use the Multigroup Analysis box.": [
+                "Para comparar grupos, use la caja Análisis multigrupo."
             ]
         }
     }

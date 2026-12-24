@@ -50,6 +50,11 @@ carry every rule below in full.
   and, depending on locale, with accents — use internal C1..Ck / V1..Vp.
 - Category A failures -> `jmvcore::reject()` with the real reason; Category B
   -> the row stays, "Not computable" + specific footnote. Never drop rows.
+- No `min:`/`max:` in `.a.yaml` for the numbers of an optional analysis: jmvcore
+  checks them before `.init()`, even with the analysis unticked, and replaces
+  the whole report with an English error that names the internal option. The
+  limits live in `.PL_LIMITS` and `.pl_limits_reason()` (R/shared-helpers.R):
+  only that section is "Not computable", with a notice (Archie, 2026-12-22).
 - Tables keep their shape: rows/columns known from options are declared in
   `.r.yaml` or `.init()`; a section whose data fail keeps its place and
   explains why. What cannot apply by definition (settings, model) is hidden
@@ -179,6 +184,10 @@ carry every rule below in full.
 - cSEM 0.7.1 `predict(.test_data = ...)` returns the target residuals as
   the benchmark's (benchmark not applied); its CV mode applies it. The
   module refits the benchmark approach on each training fold.
+- Negative relationships: the resampled HTMT keeps its sign, so its upper bound
+  goes through `.pl_htmt_upper()`; any reading of a path or total effect
+  ("important", "should-have", "raises") must look at the sign.
+  `tests/testthat/test-negative-effects.R` turns a scale around and compares.
 - Path diagram (R/diagram-layout.R): constructs stand on the outline of the
   structural model and indicators point outward; never place a construct in
   the interior. `tests/testthat/test-diagram.R` measures it on the drawing

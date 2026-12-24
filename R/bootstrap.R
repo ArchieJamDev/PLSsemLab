@@ -321,7 +321,9 @@
         # ES: límite superior unilateral al 95% del HTMT de la etapa 2
         if (any(g == "hoc_htmt")) {
             q90 <- cSEM::infer(merged, .quantity = "CI_percentile", .alpha = 0.10)$S2$CI_percentile
-            out$hoc_htmt <- data.frame(name = spec$s2$names[g == "hoc_htmt"], upper = unname(q90[2, g == "hoc_htmt"]),
+            k <- which(g == "hoc_htmt")
+            out$hoc_htmt <- data.frame(name = spec$s2$names[k],
+                                       upper = .pl_htmt_upper(all$estimate[k], q90[1, k], q90[2, k]),
                                        stringsAsFactors = FALSE)
         }
     }
@@ -331,10 +333,23 @@
     # (2015), el percentil 95, leído del intervalo bilateral al 90% de cSEM.
     if (ncol(spec$pairs)) {
         h <- cSEM::infer(merged, .quantity = "CI_percentile", .alpha = 0.10)$HTMT$CI_percentile
-        out$HTMT <- data.frame(name = apply(spec$pairs, 2, paste, collapse = "~"), upper = unname(h[2, ]),
-                               stringsAsFactors = FALSE)
+        original <- merged$Estimates$Estimates_resample$Estimates1$HTMT$Original
+        out$HTMT <- data.frame(name = apply(spec$pairs, 2, paste, collapse = "~"),
+                               upper = .pl_htmt_upper(original, h[1, ], h[2, ]), stringsAsFactors = FALSE)
     }
     out
+}
+
+# The one-sided upper bound of the HTMT, whose size is what is judged. The
+# resamples keep the sign (cSEM advises .absolute = FALSE), so with a negative
+# estimate the bound of its size is the lower tail with the sign changed: the
+# upper tail is the bound nearest to 0 and would always look discriminant.
+# ES: El límite superior unilateral del HTMT, del que se juzga el tamaño. Las
+# remuestras conservan el signo, así que con una estimación negativa el límite
+# de su tamaño es la cola inferior cambiada de signo; la superior es la más
+# cercana a 0 y siempre parecería discriminante.
+.pl_htmt_upper <- function(estimate, lower, upper) {
+    unname(ifelse(!is.na(estimate) & estimate < 0, -lower, upper))
 }
 
 # Jackknife standard error, sqrt((n - 1) / n * sum((theta_i - mean)^2)), and
@@ -352,6 +367,7 @@
     list(estimate = unname(original), se = unname(se), t = unname(t),
          p = unname(2 * stats::pt(-abs(t), pmax(n - 1, 1))),
          lower = unname(original - q * se), upper = unname(original + q * se),
+         lower_one = unname(original - stats::qt(0.95, pmax(n - 1, 1)) * se),
          upper_one = unname(original + stats::qt(0.95, pmax(n - 1, 1)) * se))
 }
 
@@ -433,14 +449,17 @@
         out$hoc_vif <- part("hoc_vif")[, c("name", "lower", "upper")]
         out$hoc_rhoC <- part("hoc_rhoC")[, c("name", "lower", "upper")]
         out$hoc_ave <- part("hoc_ave")[, c("name", "lower", "upper")]
-        if (any(g == "hoc_htmt"))
-            out$hoc_htmt <- data.frame(name = spec$s2$names[g == "hoc_htmt"], upper = j$upper_one[g == "hoc_htmt"],
+        if (any(g == "hoc_htmt")) {
+            k <- which(g == "hoc_htmt")
+            out$hoc_htmt <- data.frame(name = spec$s2$names[k],
+                                       upper = .pl_htmt_upper(all$estimate[k], j$lower_one[k], j$upper_one[k]),
                                        stringsAsFactors = FALSE)
+        }
     }
     if (ncol(spec$pairs)) {
         j <- stats_of("HTMT")
-        out$HTMT <- data.frame(name = apply(spec$pairs, 2, paste, collapse = "~"), upper = j$upper_one,
-                               stringsAsFactors = FALSE)
+        out$HTMT <- data.frame(name = apply(spec$pairs, 2, paste, collapse = "~"),
+                               upper = .pl_htmt_upper(j$estimate, j$lower_one, j$upper_one), stringsAsFactors = FALSE)
     }
     out
 }

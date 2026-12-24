@@ -246,21 +246,3 @@ test_that("the width of every arrow is proportional to its coefficient", {
     expect_equal(unname(w), 1 + (PLSsemLab:::.PL_EDGE_MAX - 1) * unname(est) / max(1, est), tolerance = 1e-6)
     expect_equal(sort(unname(est)), sort(unname(abs(st$pars$est))), tolerance = 1e-6)
 })
-
-# In the bank model Comp -> Loy passes under Qual: Qual's row goes below it.
-# ES: En el modelo del banco Comp -> Loy pasa bajo Qual: su fila baja más.
-test_that("a row of indicators moves away from a path that crosses its coefficients", {
-    x <- c(A = 0, Q = 8, L = 16, q1 = 7.3, q2 = 8.7)
-    y <- c(A = -3, Q = 1, L = 3, q1 = -1.1, q2 = -1.1)
-    nodes <- data.frame(label = c("A", "Q", "L"))
-    node <- c(A = "A", Q = "Q", L = "L")
-    none <- list(top = character(0))
-    sides <- list(A = none, Q = list(top = c("q1", "q2")), L = none)
-    simple <- data.frame(from = c("A", "A", "Q"), to = c("L", "Q", "L"))
-    out <- PLSsemLab:::.pl_sem_push_rows(x, y, node, nodes, sides, simple, 1.4)
-    line <- function(at) -3 + 6 * at / 16
-    expect_true(all(out[c("q1", "q2")] + 0.9 < line(x[c("q1", "q2")])))
-    expect_equal(out[c("A", "Q", "L")], y[c("A", "Q", "L")])
-    # nothing in the way: the row stays / sin estorbos la fila se queda
-    expect_equal(PLSsemLab:::.pl_sem_push_rows(x, y, node, nodes, sides, simple[3, ], 1.4), y)
-})

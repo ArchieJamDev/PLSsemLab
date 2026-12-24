@@ -122,240 +122,32 @@
     lay_paths <- paths[!grepl(.PL_X, paths$from, fixed = TRUE), c("from", "to"), drop = FALSE]
     for (h in hocs) lay_paths <- rbind(lay_paths, data.frame(from = h$components, to = h$label, stringsAsFactors = FALSE))
     lay <- .pl_diagram_layout(blocks_all, lay_paths, paths, r2, NULL)
-    simple_lay <- lay_paths
-    xy <- .pl_sem_coords(lay$nodes, simple_lay, node, pars, vars)
-    # top to bottom: indicator boxes side by side need a wider step
-    # ES: de arriba abajo, las cajas lado a lado necesitan más separación
-    tb <- .pl_sem_coords(lay$nodes, simple_lay, node, pars, vars, gap = 1.3, step = 0.9, side = 1.7,
-                         row_off = 2.5, row_extra = 3.1, min_body = 2.3, layer = 1.4, push = FALSE)
-    list(vars = vars, pars = pars, mods = mods, caption = caption, x = xy$x, y = xy$y, x_tb = -tb$y, y_tb = -tb$x,
-         n_layers = length(unique(lay$nodes$layer)), n_rows = max(table(lay$nodes$layer)),
-         n_ind = length(unique(man)), boot = !is.null(sm))
-}
-
-# Coordinates for the left-to-right tree (SmartPLS-like): constructs in
-# columns by depth, ordered by the mean position of their predictors;
-# the indicators of exogenous constructs in a column to the left, those of
-# constructs that predict nothing in a column to the right, and those of
-# constructs in the middle in a row above (formative or reflective), so no
-# indicator sits on a structural arrow.
-# ES: Coordenadas del árbol de izquierda a derecha (como SmartPLS):
-# constructos en columnas por profundidad; indicadores de exógenos a la
-# izquierda, de terminales a la derecha y de intermedios (formativos o
-# reflectivos) en una fila arriba.
-.pl_sem_coords <- function(nodes, simple, node, pars, vars, gap = 0.62, step = 1.4, side = 4,
-                           row_off = 2.1, row_extra = 2.4, min_body = 1.5, layer = 1.6,
-                           push = TRUE) {
-    x <- stats::setNames(rep(0, nrow(vars)), vars$name)
-    y <- x
-    sides <- .pl_sem_sides(nodes, simple, node, pars)
-    body <- vapply(sides, function(sd) max(min_body, gap * length(sd$left), gap * length(sd$right)), 0)
-    order_y <- stats::setNames(rep(0, nrow(nodes)), nodes$label)
-    col_x <- .pl_sem_column_x(nodes, sides, side, step, layer)
-    lay_of <- stats::setNames(nodes$layer, nodes$label)
-    for (l in sort(unique(nodes$layer))) {
-        idx <- .pl_sem_column_order(which(nodes$layer == l), l, nodes, simple, order_y)
-        extra <- vapply(nodes$label[idx], function(cl) if (length(sides[[cl]]$top)) row_extra else 0, 0)
-        total <- sum(body[nodes$label[idx]] + extra) + 0.8 * (length(idx) - 1)
-        place <- .pl_sem_column_top(idx, l, nodes, simple, lay_of, order_y, body, extra, total)
-        top <- place$top
-        for (j in seq_along(idx)) {
-            cl <- nodes$label[idx[j]]
-            sd <- sides[[cl]]
-            nm <- node[[cl]]
-            above <- if (place$row_above[j]) extra[[j]] else 0
-            cy <- top - above - body[[cl]] / 2
-            cx <- col_x[[as.character(l)]]
-            x[[nm]] <- cx
-            y[[nm]] <- cy
-            order_y[[cl]] <- cy
-            p <- .pl_sem_set_side(x, y, sd$left, cx - side, cy, gap)
-            x <- p$x; y <- p$y
-            p <- .pl_sem_set_side(x, y, sd$right, cx + side, cy, gap)
-            x <- p$x; y <- p$y
-            if (length(sd$top)) {
-                x[sd$top] <- cx + (seq_along(sd$top) - (length(sd$top) + 1) / 2) * step
-                y[sd$top] <- cy + if (place$row_above[j]) row_off else -row_off
-            }
-            top <- top - body[[cl]] - extra[[j]] - 0.8
-        }
-    }
-    x <- .pl_sem_slide_rows(x, y, node, nodes, sides, simple, step)
-    if (push) y <- .pl_sem_push_rows(x, y, node, nodes, sides, simple, step)
-    list(x = unname(x), y = unname(y))
-}
-
-# The indicators of each construct, by side: left (exogenous), right (terminal)
-# or top (endogenous with predictors); an endogenous formative construct keeps
-# its indicators off the incoming paths too.
-# ES: Los indicadores de cada constructo, por lado: izquierda (exógeno), derecha
-# (terminal) o arriba (endógeno con predictores); un formativo endógeno también
-# saca sus indicadores de las rutas que llegan.
-.pl_sem_sides <- function(nodes, simple, node, pars) {
-    sides <- lapply(nodes$label, function(cl) {
-        nm <- node[[cl]]
-        into <- pars$lhs[pars$rhs == nm & pars$kind == "weight"]
-        outof <- pars$rhs[pars$lhs == nm & pars$kind == "loading"]
-        exo <- !(cl %in% simple$to)
-        term <- !(cl %in% simple$from)
-        own <- c(into, outof)
-        list(left = if (exo) own else character(0), right = if (!exo && term) own else character(0),
-             top = if (!exo && !term) own else character(0))
-    })
-    names(sides) <- nodes$label
-    sides
-}
-
-# Column positions: each column is as wide as what it holds (indicator columns
-# at the sides, rows above or below), plus `layer` between columns for the path
-# labels.
-# ES: Cada columna es tan ancha como lo que contiene (indicadores a los lados,
-# filas arriba o abajo), más `layer` entre columnas para las etiquetas de las rutas.
-.pl_sem_column_x <- function(nodes, sides, side, step, layer) {
-    layers <- sort(unique(nodes$layer))
-    ext <- function(l, which) {
-        cls <- nodes$label[nodes$layer == l]
-        has <- any(vapply(sides[cls], function(sd) length(sd[[which]]) > 0, TRUE))
-        row <- max(0, vapply(sides[cls], function(sd) (length(sd$top) - 1) * step / 2 + 0.6, 0))
-        max(1.1, row, if (has) side + 0.6 else 0)
-    }
-    col_x <- stats::setNames(numeric(length(layers)), layers)
-    for (k in seq_along(layers)[-1])
-        col_x[k] <- col_x[k - 1] + ext(layers[k - 1], "right") + layer + ext(layers[k], "left")
-    col_x
-}
-
-# Order of the constructs in a column: by the height of their predictors; in
-# the first column, constructs that feed the same constructs stay together (e.g.
-# the dimensions of a higher-order construct), so no other path runs between
-# them. Interaction terms go last.
-# ES: Orden de los constructos de una columna: por la altura de sus predictores;
-# en la primera, los que alimentan a los mismos constructos quedan juntos (p. ej.
-# las dimensiones de un constructo de orden superior). Los términos de interacción van al final.
-.pl_sem_column_order <- function(idx, l, nodes, simple, order_y) {
-    if (l > 0) {
-        key <- vapply(nodes$label[idx], function(cl) {
-            pr <- simple$from[simple$to == cl]
-            if (length(pr)) mean(order_y[pr]) else 0
-        }, 0)
-        idx <- idx[order(-key)]
-    } else {
-        succ <- vapply(nodes$label[idx], function(cl) paste(sort(simple$to[simple$from == cl]), collapse = "|"), "")
-        idx <- idx[order(match(succ, unique(succ)))]
-    }
-    c(idx[nodes$type[idx] != "interaction"], idx[nodes$type[idx] == "interaction"])
-}
-
-# Height of the first construct of a column. The first construct gets its row
-# of indicators above, the others below. A path that skips the column (e.g. Qual
-# -> Loy over Trust) runs near the middle: the column moves down and its rows go
-# below, so the path passes above. In a column crossed by a skipping path, a lone
-# construct sits at the mean height of its predictors, unless that path starts
-# near that height.
-# ES: Altura de la columna. El primer constructo lleva su fila arriba, los demás
-# abajo. Una ruta que salta la columna pasa por el centro: la columna baja y sus
-# filas van abajo, para que la ruta pase por encima. En una columna cruzada por una
-# ruta que la salta, un constructo solo va a la altura media de sus predictores,
-# salvo que esa ruta salga cerca de esa altura.
-.pl_sem_column_top <- function(idx, l, nodes, simple, lay_of, order_y, body, extra, total) {
-    row_above <- seq_along(idx) == 1
-    top <- total / 2
-    skip <- lay_of[simple$from] < l & lay_of[simple$to] > l
-    pr <- if (l > 0 && length(idx) == 1) simple$from[simple$to == nodes$label[idx]] else character(0)
-    centred <- FALSE
-    if (any(skip) && length(pr) && all(lay_of[pr] < l)) {
-        want <- mean(order_y[pr])
-        near <- any(abs(order_y[simple$from[skip]] - want) < body[[nodes$label[idx]]] / 2 + 0.8)
-        if (!near) {
-            top <- want + body[[nodes$label[idx]]] / 2 + (if (row_above[1]) extra[[1]] else 0)
-            centred <- TRUE
-        }
-    }
-    if (any(skip) && !centred) {
-        row_above <- rep(FALSE, length(idx))
-        top <- total / 2 - 1.4
-    }
-    list(top = top, row_above = row_above)
-}
-
-# Puts the indicators of one side of a construct in a vertical stack.
-# ES: Coloca los indicadores de un lado de un constructo en una columna vertical.
-.pl_sem_set_side <- function(x, y, v, xx, cy, gap) {
-    if (length(v)) {
-        x[v] <- xx
-        y[v] <- cy + rev(seq_along(v) - (length(v) + 1) / 2) * gap
-    }
-    list(x = x, y = y)
-}
-
-# A row of indicators can still lie on a path that arrives from a lower or
-# higher construct (e.g. Like -> Qual under Qual's row): each row slides sideways
-# to the nearest place that no path and no construct touches, keeping its height.
-# ES: Una fila de indicadores aún puede quedar sobre una ruta que llega desde un
-# constructo más bajo o más alto: cada fila se desliza al lugar más cercano que
-# ninguna ruta ni constructo toque, sin cambiar su altura.
-.pl_sem_slide_rows <- function(x, y, node, nodes, sides, simple, step) {
-    seg <- simple[simple$from %in% names(node) & simple$to %in% names(node), , drop = FALSE]
-    sx <- cbind(x[unlist(node[seg$from])], x[unlist(node[seg$to])])
-    sy <- cbind(y[unlist(node[seg$from])], y[unlist(node[seg$to])])
-    cons <- unlist(node[nodes$label])
-    hits <- function(bx, by, own) {
-        t <- seq(0.04, 0.96, length.out = 60)
-        n <- 0
-        for (i in seq_len(nrow(seg))) {
-            px <- sx[i, 1] + t * (sx[i, 2] - sx[i, 1])
-            py <- sy[i, 1] + t * (sy[i, 2] - sy[i, 1])
-            n <- n + sum(vapply(seq_along(bx), function(k) any(abs(px - bx[k]) < step * 0.45 & abs(py - by[k]) < 0.45), TRUE))
-        }
-        other <- setdiff(cons, own)
-        n + sum(vapply(seq_along(bx), function(k) any(abs(x[other] - bx[k]) < step * 0.45 + 1 & abs(y[other] - by[k]) < 0.9), TRUE))
-    }
-    for (cl in nodes$label) {
-        v <- sides[[cl]]$top
-        if (!length(v)) next
-        nm <- node[[cl]]
-        base <- x[v] - x[[nm]]
-        k <- 0:length(v)
-        shifts <- c(0, rbind(k[-1], -k[-1])) * step / 2
-        cost <- vapply(shifts, function(s) hits(x[[nm]] + base + s, y[v], nm), 0)
-        if (cost[1] > 0 && min(cost) < cost[1]) x[v] <- x[[nm]] + base + shifts[which.min(cost)]
-    }
-    x
-}
-
-# A path can still cross the coefficients of a row, which stand between the
-# boxes and the construct: the row moves away from its construct until no path
-# touches the boxes nor the band of the coefficients (left-to-right diagram).
-# ES: Una ruta aún puede cruzar los coeficientes de una fila, que van entre
-# las cajas y el constructo: la fila se aleja de su constructo hasta que
-# ninguna ruta toque las cajas ni la franja de los coeficientes.
-.pl_sem_push_rows <- function(x, y, node, nodes, sides, simple, step) {
-    seg <- simple[simple$from %in% names(node) & simple$to %in% names(node), , drop = FALSE]
-    t <- seq(0, 1, length.out = 200)
-    for (cl in nodes$label) {
-        v <- sides[[cl]]$top
-        if (!length(v)) next
-        nm <- node[[cl]]
-        dir <- if (y[[v[1]]] > y[[nm]]) 1 else -1
-        others <- setdiff(names(x), c(v, nm))
-        free <- function(yy) {
-            for (i in seq_len(nrow(seg))) {
-                a <- node[[seg$from[i]]]; b <- node[[seg$to[i]]]
-                px <- x[[a]] + t * (x[[b]] - x[[a]])
-                py <- y[[a]] + t * (y[[b]] - y[[a]])
-                near <- px > min(x[v]) - step * 0.6 & px < max(x[v]) + step * 0.6
-                # from 0.45 beyond the boxes to 0.95 toward the construct
-                # ES: de 0.45 por fuera de las cajas a 0.95 hacia el constructo
-                d <- (py - yy) * dir
-                if (any(near & d < 0.45 & d > -0.95)) return(FALSE)
-            }
-            !any(vapply(others, function(o) any(abs(x[[o]] - x[v]) < step + 0.5) && abs(y[[o]] - yy) < 1, TRUE))
-        }
-        y0 <- y[[v[1]]]
-        ok <- Filter(free, y0 + dir * seq(0, 4, by = 0.1))
-        if (length(ok)) y[v] <- ok[1]
-    }
-    y
+    layers <- length(unique(lay$nodes$layer))
+    rows <- max(table(lay$nodes$layer))
+    # the indicators of each construct, in the user's order
+    # ES: los indicadores de cada constructo, en el orden del usuario
+    ind <- lapply(stats::setNames(node, names(node)), function(nm)
+        c(pars$lhs[pars$rhs == nm & pars$kind == "weight"], pars$rhs[pars$lhs == nm & pars$kind == "loading"]))
+    names(ind) <- node
+    # node names are the keys: an indicator may be called like a construct
+    # ES: las claves son los nombres de los nodos: un indicador puede llamarse
+    # como un constructo
+    known <- lay_paths$from %in% names(node) & lay_paths$to %in% names(node)
+    links <- unique(data.frame(from = unname(node[lay_paths$from[known]]), to = unname(node[lay_paths$to[known]]),
+                               stringsAsFactors = FALSE))
+    places <- data.frame(label = unname(node[lay$nodes$label]), layer = lay$nodes$layer, stringsAsFactors = FALSE)
+    # a moderator near the predictor it moderates keeps its arrow short
+    # ES: un moderador cerca del predictor que modera acorta su flecha
+    pull <- data.frame(from = mods$mod, to = mods$pred, stringsAsFactors = FALSE)
+    arr <- .pl_sem_arrange(places, rbind(cbind(links, weight = rep(1, nrow(links))),
+                                         cbind(pull, weight = rep(0.5, nrow(pull)))), lengths(ind))
+    lr <- .pl_sem_tree(arr, links, mods, ind, .PL_TREE_LR)
+    tb <- .pl_sem_tree(arr, links, mods, ind, .PL_TREE_TB)
+    ci <- .pl_sem_circle(arr, ind)
+    at <- function(v) unname(v[vars$name])
+    list(vars = vars, pars = pars, mods = mods, caption = caption, x = at(lr$along), y = at(lr$across),
+         x_tb = -at(tb$across), y_tb = -at(tb$along), x_c = at(ci$x), y_c = at(ci$y),
+         n_layers = layers, n_rows = rows, n_ind = length(unique(man)), boot = !is.null(sm))
 }
 
 # A semPlotModel from the state; slots are filled by name so that a semPlot
@@ -415,8 +207,9 @@
     # spacing (pixels per layout unit, after qgraph's margins).
     # ES: Si la disposición queda apretada, los nodos se achican.
     tb <- identical(opts$diagramLayout, "treeTB")
-    gx <- if (tb) state$x_tb else state$x
-    gy <- if (tb) state$y_tb else state$y
+    circle <- identical(opts$diagramLayout, "circle") && !is.null(state$x_c)
+    gx <- if (tb) state$x_tb else if (circle) state$x_c else state$x
+    gy <- if (tb) state$y_tb else if (circle) state$y_c else state$y
     geo <- if (tb) list(side = 1.7, step = 1.3, gap = 0.6) else list(side = 4, step = 1.4, gap = 0.62)
     ppx <- 0.84 * width / (diff(range(gx)) + 1.6)
     ppy <- 0.80 * height / (diff(range(gy)) + 1)
@@ -424,6 +217,13 @@
     man_h <- max(16, min(24 * km, 0.75 * (if (tb) 0.6 else geo$gap) * ppy))
     lat_w <- max(70, min(115 * kl, 1.0 * (if (tb) 2.3 else geo$side) * ppx))
     lat_h <- max(34, min(56 * kl, 0.9 * ppy))
+    # an image at its largest size may still be tight for a very long model:
+    # boxes and ellipses never outgrow the room the layout gave them
+    # ES: en un modelo muy largo la imagen a su tamaño máximo aún puede quedar
+    # apretada: cajas y elipses nunca superan el espacio de la disposición
+    man_w <- min(man_w, 0.92 * (if (tb) 1.3 else 1.4) * ppx)
+    lat_w <- min(lat_w, 2 * ppx)
+    if (tb) lat_h <- min(lat_h, 1.1 * ppy)
     # Room for the measurement labels: in a crowded model (the image width is
     # capped in .prepareDiagram) the ellipse narrows so the gap between an
     # indicator column and its construct keeps about 100 px, twice the width
@@ -434,13 +234,13 @@
     # se achican si quedan menos de 66 px.
     meas_cex <- 0.9
     gap_px <- NA_real_
-    if (!tb) {
+    if (!tb && !circle) {
         side_px <- geo$side * ppx
         lat_w <- max(70, min(lat_w, 2 * (side_px - man_w / 2 - 100)))
         gap_px <- side_px - man_w / 2 - lat_w / 2
         meas_cex <- 0.9 * max(0.7, min(1, gap_px / 66))
     }
-    list(tb = tb, gx = gx, gy = gy, ppx = ppx, ppy = ppy, unit = unit,
+    list(tb = tb, circle = circle, gx = gx, gy = gy, ppx = ppx, ppy = ppy, unit = unit,
          lat_w = lat_w, lat_h = lat_h, man_w = man_w, man_h = man_h, meas_cex = meas_cex,
          gap_px = gap_px)
 }
@@ -478,33 +278,71 @@
         t_ind <- min(if (ux > 0) (man_w / 2) / ux else Inf, if (uy > 0) (man_h / 2) / uy else Inf)
         r_con <- 1 / sqrt((ux / (lat_w / 2))^2 + (uy / (lat_h / 2))^2)
         if (t_ind + r_con >= len) next
-        # rows of indicators above or below (steep arrows): just outside the
-        # box, where the arrows are spread out
-        # ES: filas de indicadores arriba o abajo: justo fuera de la caja,
-        # donde las flechas están separadas
+        # rows of indicators above or below (steep arrows) and the circle:
+        # near the box, where the arrows are spread out, but leaving the
+        # arrowhead in sight
+        # ES: filas de indicadores arriba o abajo y el círculo: cerca de la
+        # caja, donde las flechas están separadas, sin tapar la punta
         # (a row is recognised by its indicators sharing one height, or one
-        # x in the top-to-bottom tree, also when it slid sideways)
+        # x in the top-to-bottom tree)
         # ES: (una fila se reconoce porque sus indicadores comparten altura,
-        # o x en el árbol de arriba abajo, también si se desplazó)
+        # o x en el árbol de arriba abajo)
         own <- c(p$lhs[p$kind == "weight" & p$rhs == con], p$rhs[p$kind == "loading" & p$lhs == con])
         in_row <- length(own) > 1 && diff(range((if (tb) gx else gy)[pos_of[own]])) < 1e-9
-        mid <- if (uy > ux || in_row) min((t_ind + 11) / len, 0.5) else (t_ind + len - r_con) / 2 / len
+        mid <- (t_ind + len - r_con) / 2 / len
+        if (uy > ux || in_row || geom$circle)
+            mid <- min((t_ind + min(26 / uy, 38 / ux)) / len, mid)
         lab_pos[k] <- if (p$kind[k] == "weight") mid else 1 - mid
     }
-    # paths into the same construct alternate their label position so the
-    # labels of converging paths do not stack
-    # ES: las rutas hacia un mismo constructo alternan la posición de su
-    # etiqueta para que no se apilen
-    for (to in unique(p$rhs[p$kind == "path"])) {
-        k <- which(p$kind == "path" & p$rhs == to)
-        if (length(k) > 1) lab_pos[k] <- rep(c(0.36, 0.6), length.out = length(k))
-    }
-    # a moderated path keeps its label near the predictor: the moderation
-    # arrow ends further along it
-    # ES: una ruta moderada lleva su etiqueta cerca del predictor
+    .pl_sem_path_labels(state, p, geom, lab_pos)
+}
+
+# Position of the coefficients of the structural paths: of the points of the
+# visible part of each arrow, the one nearest to the middle where the number
+# lies on no other arrow, construct or number (paths that converge or cross
+# would hide it).
+# ES: Posición de los coeficientes de las rutas: de los puntos del tramo visible
+# de cada flecha, el más cercano al centro donde el número no queda sobre otra
+# flecha, constructo ni número.
+.pl_sem_path_labels <- function(state, p, geom, lab_pos) {
+    px <- stats::setNames(geom$gx * geom$ppx, state$vars$name)
+    py <- stats::setNames(geom$gy * geom$ppy, state$vars$name)
+    con <- state$vars$name[!state$vars$manifest]
+    rx <- geom$lat_w / 2
+    ry <- geom$lat_h / 2
+    # half size of a coefficient, with some room / medio coeficiente, con margen
+    hw <- 36
+    hh <- 13
+    t <- seq(0, 1, length.out = 200)
+    line <- function(x1, y1, x2, y2) cbind(x1 + t * (x2 - x1), y1 + t * (y2 - y1))
+    paths <- which(p$kind %in% c("path", "hoc"))
+    lines <- lapply(paths, function(k) line(px[[p$lhs[k]]], py[[p$lhs[k]]], px[[p$rhs[k]]], py[[p$rhs[k]]]))
     mods <- if (is.null(state$mods)) data.frame() else state$mods
-    for (j in seq_len(nrow(mods)))
-        lab_pos[p$kind == "path" & p$lhs == mods$pred[j] & p$rhs == mods$out[j]] <- 0.3
+    arrows <- lapply(seq_len(nrow(mods)), function(j)
+        line(px[[mods$mod[j]]], py[[mods$mod[j]]], (px[[mods$pred[j]]] + px[[mods$out[j]]]) / 2,
+             (py[[mods$pred[j]]] + py[[mods$out[j]]]) / 2))
+    # the number of a moderation goes at the middle of its arrow
+    # ES: el número de una moderación va al medio de su flecha
+    taken <- do.call(rbind, c(list(matrix(0, 0, 2)), lapply(arrows, function(a) a[120, , drop = FALSE])))
+    for (i in seq_along(paths)) {
+        own <- lines[[i]]
+        inside <- function(end) ((own[, 1] - end[1]) / (rx + hw * 0.6))^2 + ((own[, 2] - end[2]) / (ry + hh))^2 < 1
+        spots <- which(!inside(own[1, ]) & !inside(own[length(t), ]))
+        if (!length(spots)) next
+        others <- do.call(rbind, c(lines[-i], arrows))
+        bad <- vapply(spots, function(s) {
+            at <- own[s, ]
+            on_line <- if (is.null(others)) 0 else sum(abs(others[, 1] - at[1]) < hw & abs(others[, 2] - at[2]) < hh)
+            on_label <- sum(abs(taken[, 1] - at[1]) < 2 * hw & abs(taken[, 2] - at[2]) < 2 * hh)
+            on_node <- sum(abs(px[con] - at[1]) < rx + hw & abs(py[con] - at[2]) < ry + hh &
+                           !(con %in% c(p$lhs[paths[i]], p$rhs[paths[i]])))
+            on_line + 100 * on_label + 100 * on_node
+        }, 0)
+        middle <- mean(range(spots))
+        best <- spots[order(bad, abs(spots - middle))[1]]
+        lab_pos[paths[i]] <- t[best]
+        taken <- rbind(taken, own[best, ])
+    }
     lab_pos
 }
 
@@ -545,7 +383,8 @@
     xy <- cbind(state$x, state$y)
     layout <- switch(if (is.null(opts$diagramLayout)) "treeLR" else opts$diagramLayout,
                      treeLR = list(xy, 1), treeTB = list(cbind(state$x_tb, state$y_tb), 1),
-                     circle = list("circle2", 1), spring = list("spring", 1))
+                     circle = if (is.null(state$x_c)) list("circle2", 1) else list(cbind(state$x_c, state$y_c), 1),
+                     spring = list("spring", 1))
     if (is.null(state$x)) layout[[1]] <- "tree2"
     by_est <- !identical(opts$edgeWidth, "uniform")
     edge_max <- max(1, abs(p$est), abs(as.numeric(state$mods$est)), na.rm = TRUE)
@@ -553,6 +392,11 @@
     unit <- geom$unit; lat_w <- geom$lat_w; lat_h <- geom$lat_h
     man_w <- geom$man_w; man_h <- geom$man_h; meas_cex <- geom$meas_cex
     lab_pos <- .pl_sem_label_positions(state, p, geom)
+    # qgraph enlarges the coefficients with the image: past the size of an
+    # average diagram they stay as they are
+    # ES: qgraph agranda los coeficientes con la imagen: a partir del tamaño de
+    # un diagrama medio se quedan como están
+    edge_cex <- (if (is.null(opts$edgeLabelSize)) 0.6 else opts$edgeLabelSize) * min(1, 1500 / sqrt(width^2 + height^2))
     mods <- if (is.null(state$mods)) data.frame() else state$mods
     g <- semPlot::semPaths(m, what = if (by_est) "est" else "paths", whatLabels = "est", edgeLabels = labels,
                       layout = layout[[1]], rotation = layout[[2]], curve = 0,
@@ -560,8 +404,7 @@
                       sizeMan = man_w / unit, sizeMan2 = man_h / unit,
                       nCharNodes = 0, label.cex = if (is.null(opts$nodeLabelSize)) 1 else opts$nodeLabelSize,
                       label.scale = FALSE,
-                      edge.label.cex = (if (is.null(opts$edgeLabelSize)) 0.6 else opts$edgeLabelSize) *
-                          ifelse(p$kind == "path", 1, meas_cex),
+                      edge.label.cex = edge_cex * ifelse(p$kind == "path", 1, meas_cex),
                       residuals = FALSE, intercepts = FALSE, thresholds = FALSE, exoCov = FALSE,
                       color = list(lat = soft, man = back),
                       border.color = ink, label.color = ink, edge.color = edge_col,
@@ -584,7 +427,7 @@
                             dashed = !isFALSE(opts$nonsigDashed), col = ink, sig_col = sig_col, ink = ink, back = back,
                             lwd_max = if (by_est) edge_max else NA,
                             lat_w = lat_w, lat_h = lat_h,
-                            cex = if (is.null(opts$edgeLabelSize)) 0.6 else opts$edgeLabelSize)
+                            cex = edge_cex)
     if (nzchar(opts$diagramTitle %or% ""))
         graphics::title(main = opts$diagramTitle, col.main = ink, font.main = 1, cex.main = 1.1, line = 0.5)
     if (!isFALSE(opts$diagramCaption) && nzchar(state$caption))

@@ -179,6 +179,11 @@ carry every rule below in full.
 - cSEM 0.7.1 `predict(.test_data = ...)` returns the target residuals as
   the benchmark's (benchmark not applied); its CV mode applies it. The
   module refits the benchmark approach on each training fold.
+- Path diagram (R/diagram-layout.R): constructs stand on the outline of the
+  structural model and indicators point outward; never place a construct in
+  the interior. `tests/testthat/test-diagram.R` measures it on the drawing
+  (paths over boxes, loadings or constructs). Path-path crossings are only
+  minimized: some models cannot avoid them.
 - Keep private users' names out of the repository (credit only with their
   consent).
 

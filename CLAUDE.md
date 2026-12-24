@@ -9,9 +9,12 @@ benchmarks, model comparison, NCA and MGCFA, and jamovi's review of 1.0.0);
 1.1.0 (NCA, MGCFA) released 2026-11-23, DOI 10.5281/zenodo.24471195; all
 versions: 10.5281/zenodo.24259622. 1.2.0 is published in the official jamovi
 library (checked at library.jamovi.org on 2026-11-30); the reviewed version
-was 1.0.0. 1.3.0 (interpretation block, diagram, hidden sections, minApp 28.14.0) is the
-latest version, prepared for release on 2026-12-21; its .jmo comes from
-the pre-release dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
+was 1.0.0. 1.3.0 (interpretation block, diagram, hidden
+sections, minApp 28.14.0) released 2026-12-21, DOI 10.5281/zenodo.25507342.
+1.3.1 (HTMT bound of negative pairs, IPMA/NCA/MICOM readings, diagram without
+crossings, limits checked by the module) is the latest version, prepared for
+release on 2026-12-24; its .jmo comes from the pre-release
+dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
 
 ## Goal of v1
 

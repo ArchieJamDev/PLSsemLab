@@ -6,7 +6,7 @@ jms: '1.0'
 authors:
   - Arquímedes De León Chacón Chacón
 maintainer: Arquímedes De León Chacón Chacón <arquimedeschacon@gmail.com>
-date: '2026-12-21'
+date: '2026-12-24'
 type: R
 description: >
   PLSsemLab offers PLS-SEM with the cSEM package: measurement and structural

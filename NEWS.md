@@ -1,4 +1,9 @@
-# PLSsemLab 1.3.1 (in development)
+# PLSsemLab 1.3.1
+
+Corrections to the interpretation and to the path diagram. The estimates do not
+change, except the bootstrap and jackknife bound of the HTMT for constructs that
+correlate negatively: check again the discriminant validity of those pairs in
+analyses made with an earlier version.
 
 ## Negative relationships are read correctly
 

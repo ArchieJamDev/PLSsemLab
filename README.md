@@ -82,10 +82,25 @@ why, what it means and what to do next, in English and Spanish.
   frequent misreading of each section, applied to your own results.
 - **Reproducibility:** the equivalent R code of every analysis.
 
+## New in 1.3.1
+
+The latest version: corrections to 1.3.0.
+
+- **Negative relationships.** With constructs that correlate negatively, the
+  bootstrap bound of the HTMT kept its sign and the pair always looked distinct.
+  If your model has such pairs, check their discriminant validity again. IPMA and
+  NCA no longer recommend raising a construct that lowers the outcome.
+- **Path diagram:** the indicators always point outward and no path runs over
+  them.
+- **Milder readings:** no IPMA priority for a performance within 1 point of the
+  mean, and a warning when MICOM has too few permutations to decide.
+- **Limits:** a number of resamples below the minimum leaves out only its own
+  section, with the reason, instead of the whole report.
+- The equivalent R code is no longer cut in the PDF export.
+
 ## New in 1.3.0
 
-The latest version. The estimates do not change; what changes is how they are
-read and drawn.
+The estimates do not change; what changes is how they are read and drawn.
 
 - **Can the paths be interpreted?** *Key Findings* opens with the answer (not
   yet, with caution or yes) and the criteria behind it.
@@ -109,7 +124,7 @@ read and drawn.
 PLSsemLab is in the official jamovi Library. In jamovi,
 open **Modules** (the **+** at the right of the Analyses ribbon) ›
 **jamovi library**, find **PLSsemLab** and click **Install**. The Library
-may carry an earlier version than the latest release on GitHub (1.3.0, which
+may carry an earlier version than the latest release on GitHub (1.3.1, which
 needs jamovi 28.14 or later); the [release notes](NEWS.md) list what changed
 in each version.
 
@@ -165,7 +180,7 @@ which dataset and model to use to try each option.
 If you use PLSsemLab, please cite it:
 
 > Chacón Chacón, A. D. L. (2026). *PLSsemLab: A jamovi module for partial
-> least squares structural equation modeling* (Version 1.3.0) [Computer
+> least squares structural equation modeling* (Version 1.3.1) [Computer
 > software]. Zenodo. https://doi.org/10.5281/zenodo.24259622
 
 That is the general DOI: it covers all versions and always resolves to the
@@ -197,7 +212,23 @@ configural, métrica y escalar de los constructos reflectivos con un AFC
 multigrupo, PLS-MGA y prueba de permutación); y el código R equivalente de
 cada análisis.
 
-**Novedades de la 1.3.0, la última versión:** las estimaciones no cambian;
+**Novedades de la 1.3.1, la última versión:** correcciones a la 1.3.0.
+
+- **Relaciones negativas.** Con constructos que se correlacionan en negativo, el
+  límite bootstrap del HTMT conservaba el signo y el par siempre parecía
+  distinto. Si su modelo tiene pares así, revise de nuevo su validez
+  discriminante. El IPMA y el NCA ya no recomiendan subir un constructo que baja
+  el resultado.
+- **Diagrama de rutas:** los indicadores siempre apuntan hacia fuera y ninguna
+  ruta pasa por encima de ellos.
+- **Lecturas más prudentes:** sin prioridad en el IPMA cuando el desempeño está a
+  menos de 1 punto de la media, y un aviso cuando MICOM tiene muy pocas
+  permutaciones para decidir.
+- **Límites:** un número de réplicas menor que el mínimo deja fuera solo su
+  sección, con el motivo, y no todo el informe.
+- El código R equivalente ya no sale cortado al exportar a PDF.
+
+**Novedades de la 1.3.0:** las estimaciones no cambian;
 cambia cómo se leen y se dibujan.
 
 - **¿Se pueden interpretar las rutas?** Los hallazgos clave abren con la
@@ -225,7 +256,7 @@ cinta de Análisis) › **jamovi library**, buscar **PLSsemLab** y pulsar
 [última versión](https://github.com/ArchieJamDev/PLSsemLab/releases/latest)
 y abriéndolo en jamovi con **⋮ › Módulos › Instalar desde archivo**.
 Al instalar encima de una versión anterior, hay que reiniciar jamovi: hasta
-entonces sigue ejecutando el código previo. La 1.3.0 requiere jamovi 28.14 o
+entonces sigue ejecutando el código previo. La 1.3.1 requiere jamovi 28.14 o
 posterior.
 
 **Conjuntos de datos:** el módulo incluye cuatro (Abrir > Biblioteca de
@@ -236,7 +267,7 @@ tiene algo que mostrar. `data/README.md` indica la fuente, la licencia y qué
 conjunto usar para probar cada opción.
 
 **Cita:** Chacón Chacón, A. D. L. (2026). *PLSsemLab: A jamovi module for
-partial least squares structural equation modeling* (Versión 1.3.0)
+partial least squares structural equation modeling* (Versión 1.3.1)
 [Software]. Zenodo. https://doi.org/10.5281/zenodo.24259622 (DOI general: abarca
 todas las versiones y siempre apunta a la última; cada versión tiene además su
 propio DOI en esa página). Cite también cSEM y los métodos que reporte según `docs/Bibliography.md`.

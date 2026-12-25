@@ -125,8 +125,8 @@ PLSsemLab is in the official jamovi Library. In jamovi,
 open **Modules** (the **+** at the right of the Analyses ribbon) ›
 **jamovi library**, find **PLSsemLab** and click **Install**. The Library
 may carry an earlier version than the latest release on GitHub (1.3.1, which
-needs jamovi 28.14 or later); the [release notes](NEWS.md) list what changed
-in each version.
+needs jamovi 28.14 or later and has been submitted to the Library); the
+[release notes](NEWS.md) list what changed in each version.
 
 **Windows, from a release file:** download `PLSsemLab_<version>_win64.jmo`
 from the [latest release](https://github.com/ArchieJamDev/PLSsemLab/releases/latest)
@@ -166,6 +166,8 @@ which dataset and model to use to try each option.
 
 ## Documentation
 
+- [Manual and worked examples](https://imetric.es/index.php/en/plssemlab) on
+  imetric.es.
 - `docs/DESIGN.md` — the design (in Spanish): engine, interface,
   architecture and validation.
 - `ARCHITECTURE.md`, `DEVELOPER_GUIDE.md`, `CODE_STYLE.md`, `CONTRIBUTING.md`
@@ -206,7 +208,7 @@ datos; bootstrap o jackknife; comparación lado a lado con un modelo
 competidor; fiabilidad y validez (HTMT con intervalos bootstrap); modelo estructural con
 bootstrap por bloques; constructos de orden superior e interacciones con
 pendientes simples y Johnson-Neyman; ajuste global por bootstrap (SRMR, d_G,
-d_L); PLSpredict, CVPAT, mediación, IPMA, análisis de condición necesaria
+d_L, d_ML); PLSpredict, CVPAT, mediación, IPMA, análisis de condición necesaria
 (NCA) combinado con PLS-SEM y análisis multigrupo (MICOM, invarianza
 configural, métrica y escalar de los constructos reflectivos con un AFC
 multigrupo, PLS-MGA y prueba de permutación); y el código R equivalente de
@@ -249,7 +251,8 @@ cambia cómo se leen y se dibujan.
 La lista completa está en [NEWS.md](NEWS.md) (en inglés).
 
 **Instalación:** PLSsemLab está en la biblioteca oficial de jamovi, que puede
-tener una versión anterior a la última de GitHub. En jamovi, abrir **Módulos** (el **+** a la derecha de la
+tener una versión anterior a la última de GitHub (la 1.3.1, ya enviada a la
+biblioteca). En jamovi, abrir **Módulos** (el **+** a la derecha de la
 cinta de Análisis) › **jamovi library**, buscar **PLSsemLab** y pulsar
 **Instalar**. También se puede instalar en Windows descargando
 `PLSsemLab_<versión>_win64.jmo` de la
@@ -265,6 +268,9 @@ satisfacción ECSI, clientes de bancos (Damberg, 2023) y unos datos simulados
 para aprender, con un modelo poblacional conocido en el que cada opción
 tiene algo que mostrar. `data/README.md` indica la fuente, la licencia y qué
 conjunto usar para probar cada opción.
+
+**Manual y ejemplos resueltos:** en
+[imetric.es](https://imetric.es/index.php/en/plssemlab).
 
 **Cita:** Chacón Chacón, A. D. L. (2026). *PLSsemLab: A jamovi module for
 partial least squares structural equation modeling* (Versión 1.3.1)

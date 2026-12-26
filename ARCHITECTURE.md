@@ -604,15 +604,24 @@ hay opción de paleta propia.
 # 11. Methodological Library
 
 Teaching lives inside every analysis rather than in a separate library
-analysis: each table is preceded by a "How to read" block (option "How to
-read each table" in the Report Content box, off by default so the output
-stays compact) that says what the statistic measures, how
+analysis: each table is preceded by a "How to read" block (option "Help
+texts" in the Report Content box, off by default so the output stays compact) that says what the statistic measures, how
 it works, what values to expect and the most common misreading; an "About
 your choices" block explains every decision currently selected and when an
 alternative fits better; and the interpretation answers the four questions
 of §9. All of this is text in `texts.R` (sections `guide`, `choices` and one
 per analysis), wrapped in `.()` and translated through jamovi's catalog
 (§12).
+
+Fixed texts, the ones that do not change with the data, are meant for
+jamovi's help panel. Until it is available they follow one option, *Help
+texts* (`showHelp`, *Ayudas* in Spanish): the welcome text, the "How to read"
+blocks, the common misreadings, the general cautions and next steps of the
+interpretation, the introduction of the equivalent R code and the table notes
+that only teach (`private$.helpNote()`). What always stays: anything that
+depends on the data, the notes that say what a number is, how it was computed
+or why it is missing, and the sentence that says what an incomplete model
+needs. A new fixed text goes behind `private$.help()`.
 
 Per-analysis citations use jamovi's native mechanism (`jamovi/00refs.yaml` +
 `refs:` on each `Table`). The complete APA 7th edition reference list lives in

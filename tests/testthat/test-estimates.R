@@ -90,7 +90,7 @@ test_that("listwise deletion is the default and is reported", {
 
 test_that("the report blocks are filled and the reproducibility code runs", {
     data <- corpRepData()
-    a <- runPlssem(data, simpleModel(), showGuides = TRUE)
+    a <- runPlssem(data, simpleModel(), showHelp = TRUE)
     for (name in c("keySummary", "choicesGuide", "modelGuide", "measurementGuide", "pathsGuide",
                    "interpretation", "reproducibility"))
         expect_true(nzchar(res(a, name)$content), info = name)

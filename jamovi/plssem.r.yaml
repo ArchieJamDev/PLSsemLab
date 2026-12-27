@@ -1690,6 +1690,152 @@ items:
             - ncaPerm
             - bootSeed
 
+  # Section: combined importance-performance map (cIPMA; Hauff et al., 2024).
+  # Rows laid out in .init(): the pairs of the IPMA (every construct with an
+  # effect on each endogenous construct).
+  # ES: Sección: mapa importancia-desempeño combinado (cIPMA). Filas en
+  # .init(): los pares del IPMA.
+  - name: cipmaSection
+    title: Combined Importance-Performance Map
+    type: Group
+    visible: (cipmaRun)
+    items:
+      - name: cipmaGuide
+        title: How to Read the Combined Map
+        type: Text
+        visible: (showHelp && cipmaRun)
+
+      - name: cipmaTable
+        title: Combined Importance-Performance Map (cIPMA)
+        type: Table
+        rows: 0
+        visible: (cipmaRun)
+        refs:
+          - hauff_2024
+          - sarstedt_2024
+          - dul_2016
+          - dul_2020
+        clearWith:
+          - reflective
+          - formative
+          - reflectiveHoc
+          - formativeHoc
+          - hocApproach
+          - structural
+          - estimator
+          - innerScheme
+          - weightApproach
+          - indicatorScale
+          - missing
+          - ipmaRange
+          - ipmaMin
+          - ipmaMax
+          - ncaPerm
+          - bootSeed
+          - ncaCeiling
+          - cipmaLevel
+          - bootstrap
+          - bootReps
+          - resampleMethod
+          - ciLevel
+        columns:
+          - name: target
+            title: Target
+            type: text
+            combineBelow: true
+          - name: construct
+            title: Construct
+            type: text
+          - name: effect
+            title: Effect
+            type: text
+          - name: importance
+            title: Importance
+            type: number
+          - name: performance
+            title: Performance (0-100)
+            type: number
+          - name: d
+            title: NCA d
+            type: number
+          - name: p
+            title: NCA p
+            type: number
+            format: zto,pvalue
+          - name: level
+            title: Needed Level (0-100)
+            type: number
+          - name: below
+            title: Cases Below (%)
+            type: number
+          - name: reading
+            title: Reading
+            type: text
+
+      - name: cipmaPlots
+        title: Combined Maps
+        type: Array
+        items: 0
+        visible: (cipmaRun)
+        template:
+          title: $key
+          type: Image
+          width: 600
+          height: 500
+          renderFun: .plotCipma
+          clearWith:
+            - reflective
+            - formative
+            - reflectiveHoc
+            - formativeHoc
+            - hocApproach
+            - structural
+            - estimator
+            - innerScheme
+            - weightApproach
+            - indicatorScale
+            - missing
+            - ipmaRange
+            - ipmaMin
+            - ipmaMax
+            - ncaPerm
+            - bootSeed
+            - ncaCeiling
+            - cipmaLevel
+
+      - name: cipmaBottlenecks
+        title: Bottleneck Tables in 0-100 Scores
+        type: Array
+        items: 0
+        visible: (cipmaRun && cipmaBottleneck)
+        template:
+          title: $key
+          type: Table
+          rows: 0
+          clearWith:
+            - reflective
+            - formative
+            - reflectiveHoc
+            - formativeHoc
+            - hocApproach
+            - structural
+            - estimator
+            - innerScheme
+            - weightApproach
+            - indicatorScale
+            - missing
+            - ipmaRange
+            - ipmaMin
+            - ipmaMax
+            - ncaPerm
+            - bootSeed
+            - ncaCeiling
+            - cipmaLevel
+          columns:
+            - name: level
+              title: Outcome Level (0-100)
+              type: number
+
   # Section: Multigroup analysis. Groups give the report headings that tell the reader
   # where each part starts.
   # ES: Sección con título: da al informe encabezados que ubican al lector.

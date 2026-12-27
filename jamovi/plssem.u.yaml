@@ -291,7 +291,7 @@ children:
           - type: TextBox
             name: bootSeed
             format: number
-            enable: (bootstrap || fitTest || predictRun || mgaRun || ncaRun)
+            enable: (bootstrap || fitTest || predictRun || mgaRun || ncaRun || cipmaRun)
           - type: Label
             label: Seed for every random draw (the reproducibility code shows where).
   - type: CollapseBox
@@ -389,15 +389,15 @@ children:
             name: ipma
           - type: ComboBox
             name: ipmaRange
-            enable: (ipma || ncaRun)
+            enable: (ipma || ncaRun || cipmaRun)
           - type: TextBox
             name: ipmaMin
             format: number
-            enable: ((ipma || ncaRun) && ipmaRange:manual)
+            enable: ((ipma || ncaRun || cipmaRun) && ipmaRange:manual)
           - type: TextBox
             name: ipmaMax
             format: number
-            enable: ((ipma || ncaRun) && ipmaRange:manual)
+            enable: ((ipma || ncaRun || cipmaRun) && ipmaRange:manual)
   - type: CollapseBox
     label: Necessary Condition Analysis
     collapsed: true
@@ -411,10 +411,10 @@ children:
           - type: TextBox
             name: ncaPerm
             format: number
-            enable: (ncaRun)
+            enable: (ncaRun || cipmaRun)
           - type: ComboBox
             name: ncaCeiling
-            enable: (ncaRun)
+            enable: (ncaRun || cipmaRun)
           - type: CheckBox
             name: ncaBottleneck
             enable: (ncaRun)
@@ -423,6 +423,27 @@ children:
             enable: (ncaRun)
           - type: Label
             label: The range of the scores is the one of the Importance-Performance Map.
+  - type: CollapseBox
+    label: Combined Map (cIPMA)
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
+          - type: CheckBox
+            name: cipmaRun
+          - type: TextBox
+            name: cipmaLevel
+            format: number
+            enable: (cipmaRun)
+          - type: CheckBox
+            name: cipmaBottleneck
+            enable: (cipmaRun)
+          - type: Label
+            label: The scale range is set in Importance-Performance Map.
+          - type: Label
+            label: Permutations and ceiling line are set in Necessary Condition Analysis.
   - type: CollapseBox
     label: Multigroup Analysis
     collapsed: true

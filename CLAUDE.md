@@ -171,6 +171,14 @@ carry every rule below in full.
   (W / sd(x), normalized, 0-100 with the IPMA range). NCA is not in
   DESCRIPTION (jmc bundles Suggests into the .jmo); CI installs it for the
   validation only.
+- cIPMA (next version, R/cipma.R; Hauff et al., 2024): levels are actual 0-100
+  scores (not % of range as in the NCA section) and cases are counted strictly
+  below them, as `nca_analysis(bottleneck.x = "actual" / "percentile")`;
+  `steps` with one number means a number of steps, so the validation and the
+  equivalent code pass two levels. `.ncaResults()` caches the direct pairs once
+  for the NCA and the cIPMA (same p); indirect-only pairs are a second set. The
+  article tests direct antecedents only and gives no cut-off for the
+  percentage of cases: do not invent one.
 - MGCFA (1.1.0, R/invariance.R): lavaan configural/metric/scalar on the
   reflective constructs with 2+ indicators; MLR default; configural judged
   by CFI and SRMR (RMSEA inflates with few df), steps by Chen (2007).

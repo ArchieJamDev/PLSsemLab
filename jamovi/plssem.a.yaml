@@ -483,6 +483,29 @@ options:
     type: Bool
     default: true
 
+  # Combined importance-performance map (cIPMA; Hauff et al., 2024): the
+  # IPMA and the NCA on one map. It uses the range of the scale of the IPMA and
+  # the permutations and ceiling line of the NCA. The target level is the
+  # researcher's decision (0-100 scores); the default is only a starting point.
+  # ES: Mapa importancia-desempeño combinado (cIPMA): el IPMA y el NCA en un
+  # solo mapa. Usa el rango de la escala del IPMA y las permutaciones y el
+  # techo del NCA. El nivel objetivo lo decide quien investiga (puntuaciones
+  # 0-100); el valor por defecto es solo un punto de partida.
+  - name: cipmaRun
+    title: Run combined map (cIPMA)
+    type: Bool
+    default: false
+
+  - name: cipmaLevel
+    title: Target level of the outcome (0-100)
+    type: Number
+    default: 80
+
+  - name: cipmaBottleneck
+    title: Bottleneck tables in 0-100 scores
+    type: Bool
+    default: false
+
   # Multigroup analysis (phase 7): MICOM and the path differences between
   # the groups of a grouping variable. Long: its own Run checkbox; the seed
   # is the bootstrap's.

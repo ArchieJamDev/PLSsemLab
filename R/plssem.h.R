@@ -71,10 +71,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             edgeDigits = 3,
             omegaCfa = FALSE,
             mardia = FALSE,
+            showHelp = FALSE,
             showKeySummary = TRUE,
-            showExplanations = TRUE,
             showChoicesGuide = TRUE,
-            showGuides = FALSE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -459,22 +458,18 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 default=FALSE)
             private$..scoresOut <- jmvcore::OptionOutput$new(
                 "scoresOut")
+            private$..showHelp <- jmvcore::OptionBool$new(
+                "showHelp",
+                showHelp,
+                default=FALSE)
             private$..showKeySummary <- jmvcore::OptionBool$new(
                 "showKeySummary",
                 showKeySummary,
-                default=TRUE)
-            private$..showExplanations <- jmvcore::OptionBool$new(
-                "showExplanations",
-                showExplanations,
                 default=TRUE)
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
                 showChoicesGuide,
                 default=TRUE)
-            private$..showGuides <- jmvcore::OptionBool$new(
-                "showGuides",
-                showGuides,
-                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -543,10 +538,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..omegaCfa)
             self$.addOption(private$..mardia)
             self$.addOption(private$..scoresOut)
+            self$.addOption(private$..showHelp)
             self$.addOption(private$..showKeySummary)
-            self$.addOption(private$..showExplanations)
             self$.addOption(private$..showChoicesGuide)
-            self$.addOption(private$..showGuides)
             self$.addOption(private$..showRepro)
         }),
     active = list(
@@ -613,10 +607,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         omegaCfa = function() private$..omegaCfa$value,
         mardia = function() private$..mardia$value,
         scoresOut = function() private$..scoresOut$value,
+        showHelp = function() private$..showHelp$value,
         showKeySummary = function() private$..showKeySummary$value,
-        showExplanations = function() private$..showExplanations$value,
         showChoicesGuide = function() private$..showChoicesGuide$value,
-        showGuides = function() private$..showGuides$value,
         showRepro = function() private$..showRepro$value),
     private = list(
         ..reflective = NA,
@@ -682,10 +675,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..omegaCfa = NA,
         ..mardia = NA,
         ..scoresOut = NA,
+        ..showHelp = NA,
         ..showKeySummary = NA,
-        ..showExplanations = NA,
         ..showChoicesGuide = NA,
-        ..showGuides = NA,
         ..showRepro = NA)
 )
 
@@ -794,7 +786,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="choicesGuide",
                 title="About Your Choices",
-                visible="(showExplanations && showChoicesGuide)"))
+                visible="(showChoicesGuide)"))
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
@@ -825,7 +817,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="modelGuide",
                             title="How to Read the Model Summary",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="model",
@@ -871,7 +863,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="measurementGuide",
                             title="How to Read Loadings and Weights",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="measurement",
@@ -952,7 +944,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="reliabilityGuide",
                             title="How to Read Reliability and Convergent Validity",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="reliability",
@@ -1084,7 +1076,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="htmtGuide",
                             title="How to Read Discriminant Validity",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="htmt",
@@ -1172,7 +1164,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="vifGuide",
                             title="How to Read the Collinearity of Formative Indicators",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="vif",
@@ -1231,7 +1223,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="hocGuide",
                             title="How to Read Higher-Order Constructs",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="hocMeasurement",
@@ -1476,7 +1468,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="pathsGuide",
                             title="How to Read the Path Coefficients",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="paths",
@@ -1600,7 +1592,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="structuralGuide",
                             title="How to Read Effect Sizes, Collinearity and Effects",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="f2",
@@ -1775,7 +1767,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="mediationGuide",
                             title="How to Read the Mediation Analysis",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="mediation",
@@ -1840,7 +1832,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="moderationGuide",
                             title="How to Read a Moderation",
-                            visible="(showExplanations && showGuides)"))
+                            visible="(showHelp)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="simpleSlopes",
@@ -1947,7 +1939,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="fitGuide",
                             title="How to Read the Overall Fit Test",
-                            visible="(showExplanations && showGuides && fitTest)"))
+                            visible="(showHelp && fitTest)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="fit",
@@ -2018,7 +2010,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="predictGuide",
                             title="How to Read PLSpredict and CVPAT",
-                            visible="(showExplanations && showGuides && predictRun)"))
+                            visible="(showHelp && predictRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="predict",
@@ -2181,7 +2173,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="compareGuide",
                             title="How to Read the Model Comparison",
-                            visible="(showExplanations && showGuides && compareRun)"))
+                            visible="(showHelp && compareRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="compare",
@@ -2283,7 +2275,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="ipmaGuide",
                             title="How to Read the Importance-Performance Map",
-                            visible="(showExplanations && showGuides && ipma)"))
+                            visible="(showHelp && ipma)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="ipmaTable",
@@ -2384,7 +2376,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="ncaGuide",
                             title="How to Read the Necessary Condition Analysis",
-                            visible="(showExplanations && showGuides && ncaRun)"))
+                            visible="(showHelp && ncaRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="ncaTable",
@@ -2591,7 +2583,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                             options=options,
                             name="mgaGuide",
                             title="How to Read the Multigroup Analysis",
-                            visible="(showExplanations && showGuides && mgaRun)"))
+                            visible="(showHelp && mgaRun)"))
                         self$add(jmvcore::Table$new(
                             options=options,
                             name="mgaGroups",
@@ -3091,7 +3083,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 options=options,
                 name="reproducibility",
                 title="Reproducibility",
-                visible="(showRepro)"))
+                visible="(showRepro && showHelp)"))
             self$add(jmvcore::Preformatted$new(
                 options=options,
                 name="reproducibilityCode",
@@ -3192,10 +3184,9 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param edgeDigits .
 #' @param omegaCfa .
 #' @param mardia .
+#' @param showHelp .
 #' @param showKeySummary .
-#' @param showExplanations .
 #' @param showChoicesGuide .
-#' @param showGuides .
 #' @param showRepro .
 #' @return A results object containing:
 #' \tabular{llllll}{
@@ -3341,10 +3332,9 @@ plssem <- function(
     edgeDigits = 3,
     omegaCfa = FALSE,
     mardia = FALSE,
+    showHelp = FALSE,
     showKeySummary = TRUE,
-    showExplanations = TRUE,
     showChoicesGuide = TRUE,
-    showGuides = FALSE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))
@@ -3422,10 +3412,9 @@ plssem <- function(
         edgeDigits = edgeDigits,
         omegaCfa = omegaCfa,
         mardia = mardia,
+        showHelp = showHelp,
         showKeySummary = showKeySummary,
-        showExplanations = showExplanations,
         showChoicesGuide = showChoicesGuide,
-        showGuides = showGuides,
         showRepro = showRepro)
 
     analysis <- plssemClass$new(

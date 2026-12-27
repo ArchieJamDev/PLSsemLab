@@ -1409,7 +1409,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             note <- sprintf(txt("boot", "predict_note"), folds, reps, seed, round(res$seconds))
             pt$setNote("cv", note)
             pt$setNote("metric", txt("boot", "predict_metric_note"))
-            pt$setNote("q2", txt("boot", "q2_not_blindfolding"))
+            private$.helpNote(pt, "q2", txt("boot", "q2_not_blindfolding"))
             # sample size for the cross-validation
             # ES: tamaño de muestra para la validación cruzada
             n_exog <- length(unique(unlist(lapply(setdiff(unique(paths$from), unique(paths$to)), function(cn) {
@@ -1833,7 +1833,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     mt$setNote("unsure", out$micom_unsure)
                 }
                 mt$setNote("micom", sprintf(txt("boot", "micom_note"), perms, s[["micom"]]$admissible, seed, round(s$s_micom)))
-                mt$setNote("inv", txt("boot", "micom_invariance_note"))
+                private$.helpNote(mt, "inv", txt("boot", "micom_invariance_note"))
                 single <- vapply(Filter(function(b) length(b$vars) == 1, blocks), `[[`, "", "label")
                 if (length(single))
                     mt$setNote("single", sprintf(txt("boot", "micom_single"), paste(single, collapse = ", ")))
@@ -1873,7 +1873,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     est1 = tab$est1[k], est2 = tab$est2[k], diff = tab$diff[k], pPerm = tab$p_perm[k],
                     pOne = tab$p_one[k], pHens = tab$p_hens[k], decision = lab(tab$decision[k])))
             dt$setNote("mgd", sprintf(txt("boot", "mgd_note"), perms, s[["mgd"]]$admissible_perm, boots, seed, round(s$s_mgd)))
-            dt$setNote("smartpls", txt("boot", "mgd_smartpls"))
+            private$.helpNote(dt, "smartpls", txt("boot", "mgd_smartpls"))
             if (adjust != "none")
                 dt$setNote("adjust", sprintf(txt("boot", "mgd_adjust"), nrow(tab), lab(paste0("adjust_", adjust))))
             # Paths that involve a construct without compositional invariance
@@ -1932,7 +1932,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             }
             if (min(mga$n) < 100) out <- c(out, sprintf(txt("mgd_small"), min(mga$n)))
             if (mga$adjust == "none" && nrow(t) > 1) out <- c(out, sprintf(txt("mgd_multiple"), nrow(t)))
-            c(out, txt("mga_caution"), txt("mga_next"))
+            c(out, if (private$.help()) c(txt("mga_caution"), txt("mga_next")))
         },
 
         # TRUE when the configural RMSEA alone (> .08) would have called the
@@ -1975,7 +1975,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (length(k))
                 out <- c(out, sprintf(txt("mgcfa_chisq"), paste(tolower(lab(paste0("mgcfa_", t$step[k]))), collapse = ", "),
                                       paste(vapply(t$dp[k], .pl_fmt_p, ""), collapse = ", ")))
-            c(out, txt("mgcfa_vs_micom"))
+            c(out, if (private$.help()) txt("mgcfa_vs_micom"))
         },
 
         # ---------------------------------------------------------------------
@@ -2251,6 +2251,19 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             .pl_plot_sem(image$state, self$options, theme, width = image$width, height = image$height)
         },
 
+        # Help texts (option showHelp): TRUE when the fixed texts, the ones that
+        # do not change with the data, are wanted in the report. A table note
+        # that only teaches goes through .helpNote(); a note that says what a
+        # number is or why it is missing always stays (setNote).
+        # ES: Ayudas (opción showHelp): TRUE cuando se quieren en el informe los
+        # textos fijos, los que no cambian con los datos. Una nota de tabla que
+        # solo enseña pasa por .helpNote(); la que dice qué es un número o por
+        # qué falta siempre se queda (setNote).
+        .help = function() isTRUE(self$options$showHelp),
+
+        .helpNote = function(table, key, note)
+            table$setNote(key, if (private$.help()) note),
+
         .blocks = function() .pl_constructs(self$options)$blocks,
 
         # ---------------------------------------------------------------------
@@ -2259,10 +2272,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .showIntro = function(lang, need) {
             txt <- function(key) .pl_text(lang, "intro", key)
-            # What is missing is always said; the welcome text follows Explanations
-            # ES: lo que falta siempre se dice; el texto de bienvenida sigue a Explicaciones
+            # What is missing is always said; the welcome text is a help text
+            # ES: lo que falta siempre se dice; el texto de bienvenida es una ayuda
             html <- .pl_md_join(
-                if (isTRUE(self$options$showExplanations))
+                if (private$.help())
                     .pl_md_join(.pl_md_block(txt("what")),
                                 .pl_md_list(c(txt("step1"), txt("step2"), txt("step3")), ordered = TRUE)),
                 .pl_md_strong(txt(need)))
@@ -2482,14 +2495,14 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 dlines <- jk(dlines); ilines <- jk(ilines); nlines <- jk(nlines)
             }
             # Each section ends with its most frequent misreading; it is a
-            # fixed explanation, so the Explanations option hides it. A section
-            # without results has nothing to misread.
+            # fixed explanation, so it follows Help texts. A section without
+            # results has nothing to misread.
             # ES: Cada sección termina con su lectura errónea más frecuente;
-            # es una explicación fija y la oculta la opción Explicaciones.
+            # es una explicación fija y sigue a la opción Ayudas.
             section <- function(lines, title, misread, computed = TRUE) {
                 if (!length(lines)) return("")
                 .pl_md_join(.pl_md_block(lines, txt(title)),
-                            if (computed && self$options$showExplanations)
+                            if (computed && private$.help())
                                 paste(.pl_md_strong(txt("misread")), .pl_md_escape(txt(misread))) else "")
             }
             formative_only <- !any(loadings$type == "reflective")
@@ -2643,7 +2656,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                     else sprintf(txt("paths_sig"), sum(sig), nrow(paths), pct,
                                                  listed(lab[!sig], paths$estimate[!sig])))
             }
-            struct <- c(struct, r2_lines, txt("r2_note"))
+            struct <- c(struct, r2_lines, if (private$.help()) txt("r2_note"))
             if (!is.null(structural)) {
                 f <- structural$f2
                 f <- f[!grepl(.PL_X, f$from, fixed = TRUE), , drop = FALSE]
@@ -2702,7 +2715,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                     txt(paste0("med_", med$type[k]))))
             }
             multi <- any(duplicated(paste(med$from, med$to)))
-            c(out, if (multi) txt("med_multiple"), txt("med_caution"), txt("med_next"))
+            c(out, if (private$.help()) c(if (multi) txt("med_multiple"), txt("med_caution"), txt("med_next")))
         },
 
         # Interpretation of the IPMA: per target, the constructs to improve
@@ -2730,7 +2743,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                          sprintf(txt(if (neg[j]) "ipma_top_neg" else "ipma_top"), r$from[j], .pl_fmt(r$importance[j]), tg),
                          if (any(neg)) sprintf(txt("ipma_neg"), tg, paste(r$from[neg], collapse = ", ")))
             }
-            c(out, if (!isTRUE(ipm$boot)) txt("ipma_no_boot_interp"), txt("ipma_caution"), txt("ipma_next"))
+            c(out, if (!isTRUE(ipm$boot)) txt("ipma_no_boot_interp"),
+              if (private$.help()) c(txt("ipma_caution"), txt("ipma_next")))
         },
 
         # Interpretation of the NCA: which constructs are necessary for each
@@ -2776,7 +2790,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             } else {
                 out <- c(out, txt("nca_no_boot_interp"))
             }
-            c(out, txt("nca_caution"), txt("nca_next"))
+            c(out, if (private$.help()) c(txt("nca_caution"), txt("nca_next")))
         },
 
         # Does the verdict hold with the other ceiling line, and does the line
@@ -2845,7 +2859,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (isTRUE(prd$small$small))
                 out <- c(out, sprintf(txt("predict_small_interp"), prd$small$test, prd$small$train, prd$small$n_exog))
             ia <- cv[cv$bench == "IA", ]
-            c(out, txt("predict_caution"),
+            c(out, if (private$.help()) txt("predict_caution"),
               txt(if (any(m$q2 <= 0) || !(ia$p < 0.05 && ia$diff < 0)) "predict_next_weak" else "predict_next"))
         },
 
@@ -2870,7 +2884,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                     sprintf(txt("compare_both"), cn, pl(b), cmp$drop, txt(if (b == "main") "compare_drop_worse" else "compare_drop_better"))
                 else sprintf(txt("compare_split"), cn, pl(b), pl(g)))
             }
-            c(out, txt("compare_next"))
+            c(out, if (private$.help()) txt("compare_next"))
         },
 
         # Interpretation of the overall fit test: exact fit kept or rejected
@@ -3249,7 +3263,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         },
 
         .guides = function(lang) {
-            if (!self$options$showGuides) return()
+            if (!private$.help()) return()
             txt <- function(key) .pl_text(lang, "guide", key)
             self$results$measurementSection$modelGuide$setContent(.pl_md_block(txt("model")))
             self$results$measurementSection$measurementGuide$setContent(.pl_md_block(txt("measurement")))

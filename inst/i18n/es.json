@@ -905,9 +905,6 @@
             "How to Read Discriminant Validity": [
                 "Cómo leer la validez discriminante"
             ],
-            "How to read each table": [
-                "Cómo leer cada tabla"
-            ],
             "How to Read Effect Sizes, Collinearity and Effects": [
                 "Cómo leer los tamaños del efecto, la colinealidad y los efectos"
             ],
@@ -2007,7 +2004,7 @@
                 "Reemplazar por la media del indicador"
             ],
             "Report Content": [
-                "Contenido del informe"
+                "Contenido del reporte"
             ],
             "Reproducibility": [
                 "Reproducibilidad"
@@ -2630,8 +2627,8 @@
             "Measurement invariance (MGCFA)": [
                 "Invarianza de medida (AFCMG)"
             ],
-            "Explanations": [
-                "Explicaciones"
+            "Help texts": [
+                "Ayudas"
             ],
             "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain.": [
                 "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."

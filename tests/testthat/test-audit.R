@@ -144,7 +144,7 @@ test_that("the IPMA quadrant is one translatable sentence, also when not signifi
 
 test_that("the reading guides are off by default and plot settings wait for their plot", {
     opts <- get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()
-    expect_false(opts$showGuides)
+    expect_false(opts$showHelp)
     skip_if_not_installed("yaml")
     ui <- yaml::read_yaml(testthat::test_path("..", "..", "jamovi", "plssem.u.yaml"))
     flat <- function(x) if (is.list(x)) c(list(x), unlist(lapply(x, flat), recursive = FALSE)) else list()
@@ -244,7 +244,7 @@ test_that("before the model is complete only the introduction shows (EGAnetLab, 
     two <- list(reflective = list(block("COMP", paste0("comp_", 1:3)), block("LIKE", paste0("like_", 1:3))),
                 formative = list(), structural = list())
     for (m in list(one, two)) {
-        a <- runPlssem(corpRepData(), m, bootstrap = TRUE, ipma = TRUE, pathDiagram = TRUE, showGuides = TRUE, showRepro = TRUE)
+        a <- runPlssem(corpRepData(), m, bootstrap = TRUE, ipma = TRUE, pathDiagram = TRUE, showHelp = TRUE, showRepro = TRUE)
         expect_equal(setdiff(shown(a$results), "scoresOut"), "intro")
     }
 })
@@ -255,10 +255,8 @@ test_that("visibility is only ever switched off from R, so nobody sees a guide t
     expect_length(on, 0)
     a <- runPlssem(corpRepData(), extendedModel())
     expect_false(any(grepl("Guide$", setdiff(shown(a$results), "choicesGuide"))))
-    b <- runPlssem(corpRepData(), extendedModel(), showGuides = TRUE)
+    b <- runPlssem(corpRepData(), extendedModel(), showHelp = TRUE)
     expect_true(all(c("reliabilityGuide", "htmtGuide", "vifGuide", "mediationGuide") %in% shown(b$results)))
-    c <- runPlssem(corpRepData(), extendedModel(), showGuides = TRUE, showExplanations = FALSE)
-    expect_false(any(grepl("Guide$", shown(c$results))))
 })
 
 test_that("a section that lacks a choice, or a table the settings rule out, is hidden with its reason (ItemSemanticLab 1.7.0)", {

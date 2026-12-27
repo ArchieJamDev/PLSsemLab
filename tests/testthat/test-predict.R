@@ -105,7 +105,7 @@ test_that("CVPAT against a competing model through the options equals cSEM::test
 
 test_that("the comparison with LM uses the MAE when the errors are asymmetric", {
     s <- satModel()
-    a <- runPlssem(s$d, s$m, predictRun = TRUE, predictReps = 2, bootSeed = 3)
+    a <- runPlssem(s$d, s$m, predictRun = TRUE, predictReps = 2, bootSeed = 3, showHelp = TRUE)
     tab <- a$results$predictSection$predict$asDF
     expect_true(all(tab$metric == ifelse(abs(tab$skew) > 1, "MAE", "RMSE")))
     better <- ifelse(tab$metric == "MAE", tab$maePls < tab$maeLm, tab$rmsePls < tab$rmseLm)

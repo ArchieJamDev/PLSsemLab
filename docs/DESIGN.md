@@ -321,7 +321,7 @@ hace SEMLj (`semljgui.u.yaml` + `gui.events.js`, GPL).
 | Importance-Performance Map | Constructo objetivo |
 | Multigroup | Run MICOM, prueba de diferencias (Henseler, Chin), réplicas |
 | Plots | Diagrama de rutas, cargas, HTMT, IPMA, pendientes simples |
-| Report Content | Hallazgos clave, Acerca de sus elecciones, Cómo leer cada tabla (desactivado por defecto), registro de reproducibilidad |
+| Report Content | Hallazgos clave, Ayudas (todos los textos fijos; desactivada por defecto), Acerca de sus elecciones, registro de reproducibilidad |
 
 Reglas de la revisión de jamovi que aplican: Title Case en las cajas,
 opciones en mayúscula inicial, casillas sin "Show"; las tablas conservan su

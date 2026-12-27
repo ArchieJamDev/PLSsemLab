@@ -76,7 +76,7 @@ test_that("the detectable path follows Kock and Hadaya (2018)", {
 })
 
 test_that("the key findings say whether the paths can be read, and what stays open", {
-    a <- runPlssem(corpRep(), simpleModel(), missing = "mean", bootstrap = TRUE, bootReps = 200,
+    a <- runPlssem(corpRep(), simpleModel(), missing = "mean", showHelp = TRUE, bootstrap = TRUE, bootReps = 200,
                    ncaRun = TRUE, ncaPerm = 199)
     k <- a$results$keySummary$content
     expect_match(k, "Can the Paths Be Interpreted")
@@ -96,15 +96,15 @@ test_that("the key findings say whether the paths can be read, and what stays op
     expect_equal(lengths(regmatches(i, gregexpr("Common misreading:", i))), 4)
 })
 
-test_that("Explanations off removes the misreadings and keeps the interpretation", {
-    a <- runPlssem(corpRep(), simpleModel(), missing = "mean", showExplanations = FALSE)
+test_that("Help texts off removes the misreadings and keeps the interpretation", {
+    a <- runPlssem(corpRep(), simpleModel(), missing = "mean")
     expect_no_match(a$results$interpretation$content, "Common misreading")
     expect_match(a$results$interpretation$content, "The largest path is")
     expect_match(a$results$keySummary$content, "only descriptive")
 })
 
 test_that("a section without results has no misreading", {
-    a <- runPlssem(corpRep(), simpleModel(), missing = "mean")
+    a <- runPlssem(corpRep(), simpleModel(), missing = "mean", showHelp = TRUE)
     expect_match(a$results$interpretation$content, "need the bootstrap")
     expect_no_match(a$results$interpretation$content, "full mediation leaves no other")
 })

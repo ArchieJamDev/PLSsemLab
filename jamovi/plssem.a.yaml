@@ -712,21 +712,25 @@ options:
   # ES: Contenido del informe.
   # ---------------------------------------------------------------------------
 
+  # Help texts: every fixed text of the report, the one that does not change
+  # with the data (introduction, "How to Read" blocks, common misreadings,
+  # cautions and next steps, explanatory table notes). Off by default, so the
+  # report shows results; these texts are meant for jamovi's help panel. In R
+  # they follow private$.help().
+  # ES: Ayudas: todo texto fijo del informe, el que no cambia con los datos
+  # (introducción, bloques «Cómo leer», lecturas erróneas, precauciones y
+  # siguientes pasos, notas explicativas de tablas). Desactivada por defecto;
+  # estos textos irán en el panel de ayuda de jamovi. En R siguen a
+  # private$.help().
+  - name: showHelp
+    title: Help texts
+    type: Bool
+    default: false
+
   # Key findings summary at the top of the report.
   # ES: Resumen de hallazgos clave al inicio del informe.
   - name: showKeySummary
     title: Key findings
-    type: Bool
-    default: true
-
-  # Explanations: the introduction and the fixed explanation blocks. On by
-  # default; off for a compact report, as in AssumptionsLab. The interpretation
-  # of the user's own results stays either way.
-  # ES: Explicaciones: la introducción y los bloques de explicación fijos.
-  # Activada por defecto; desactivada da un informe compacto, como en
-  # AssumptionsLab. La interpretación de los resultados del usuario se mantiene.
-  - name: showExplanations
-    title: Explanations
     type: Bool
     default: true
 
@@ -736,15 +740,6 @@ options:
     title: About your choices
     type: Bool
     default: true
-
-  # "How to read" block before each table (off by default, as MokkenLab
-  # after jamovi's review, so the output stays compact).
-  # ES: Bloque "Cómo leer" antes de cada tabla (desactivado por defecto,
-  # como MokkenLab tras la revisión de jamovi, para una salida compacta).
-  - name: showGuides
-    title: How to read each table
-    type: Bool
-    default: false
 
   # Versions and the equivalent R code of this run.
   # ES: Versiones y el código R equivalente de esta ejecución.

@@ -1221,10 +1221,6 @@ msgstr "Cómo leer una moderación"
 msgid "How to Read Discriminant Validity"
 msgstr "Cómo leer la validez discriminante"
 
-#: plssem/options/showGuides.title
-msgid "How to read each table"
-msgstr "Cómo leer cada tabla"
-
 #: plssem/results/structuralSection/structuralGuide.title
 msgid "How to Read Effect Sizes, Collinearity and Effects"
 msgstr "Cómo leer los tamaños del efecto, la colinealidad y los efectos"
@@ -2715,7 +2711,7 @@ msgstr "Reemplazar por la media del indicador"
 
 #: plssem/ui[14].label
 msgid "Report Content"
-msgstr "Contenido del informe"
+msgstr "Contenido del reporte"
 
 #: plssem/results/reproducibility.title
 msgid "Reproducibility"
@@ -3563,8 +3559,9 @@ msgstr "Q²Predict"
 msgid "Measurement invariance (MGCFA)"
 msgstr "Invarianza de medida (AFCMG)"
 
-msgid "Explanations"
-msgstr "Explicaciones"
+#: plssem/options/showHelp.title
+msgid "Help texts"
+msgstr "Ayudas"
 
 msgid "An empty cell under Direct (X → Y): the model has no direct path from the first to the last construct of the chain."
 msgstr "Celda vacía en Directo (X → Y): el modelo no tiene una ruta directa del primer al último constructo de la cadena."

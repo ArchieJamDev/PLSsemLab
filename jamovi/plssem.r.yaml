@@ -99,7 +99,7 @@ items:
   - name: choicesGuide
     title: About Your Choices
     type: Text
-    visible: (showExplanations && showChoicesGuide)
+    visible: (showChoicesGuide)
 
   # Section: Measurement model. Groups give the report headings that tell the reader
   # where each part starts.
@@ -111,7 +111,7 @@ items:
       - name: modelGuide
         title: How to Read the Model Summary
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per construct defined in the boxes (rows laid out in .init()).
       # ES: Una fila por constructo definido en las cajas (filas en .init()).
@@ -154,7 +154,7 @@ items:
       - name: measurementGuide
         title: How to Read Loadings and Weights
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per indicator (rows laid out in .init()).
       # ES: Una fila por indicador (filas en .init()).
@@ -229,7 +229,7 @@ items:
       - name: reliabilityGuide
         title: How to Read Reliability and Convergent Validity
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per reflective construct (rows laid out in .init()).
       # ES: Una fila por constructo reflectivo (filas en .init()).
@@ -346,7 +346,7 @@ items:
       - name: htmtGuide
         title: How to Read Discriminant Validity
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per pair of reflective constructs (rows laid out in .init()).
       # ES: Una fila por par de constructos reflectivos (filas en .init()).
@@ -431,7 +431,7 @@ items:
       - name: vifGuide
         title: How to Read the Collinearity of Formative Indicators
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per indicator of a formative construct (rows laid out in .init()).
       # ES: Una fila por indicador de un constructo formativo.
@@ -489,7 +489,7 @@ items:
       - name: hocGuide
         title: How to Read Higher-Order Constructs
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       - name: hocMeasurement
         title: Higher-Order Constructs (Stage 2)
@@ -694,7 +694,7 @@ items:
       - name: pathsGuide
         title: How to Read the Path Coefficients
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -809,7 +809,7 @@ items:
       - name: structuralGuide
         title: How to Read Effect Sizes, Collinearity and Effects
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       # One row per structural path (rows laid out in .init()).
       # ES: Una fila por ruta estructural (filas en .init()).
@@ -974,7 +974,7 @@ items:
       - name: mediationGuide
         title: How to Read the Mediation Analysis
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       - name: mediation
         title: Mediation (Specific Indirect Effects)
@@ -1036,7 +1036,7 @@ items:
       - name: moderationGuide
         title: How to Read a Moderation
         type: Text
-        visible: (showExplanations && showGuides)
+        visible: (showHelp)
 
       - name: simpleSlopes
         title: Simple Effects (Moderation)
@@ -1135,7 +1135,7 @@ items:
       - name: fitGuide
         title: How to Read the Overall Fit Test
         type: Text
-        visible: (showExplanations && showGuides && fitTest)
+        visible: (showHelp && fitTest)
 
       - name: fit
         title: Overall Model Fit (Bootstrap Test of Exact Fit)
@@ -1199,7 +1199,7 @@ items:
       - name: predictGuide
         title: How to Read PLSpredict and CVPAT
         type: Text
-        visible: (showExplanations && showGuides && predictRun)
+        visible: (showHelp && predictRun)
 
       - name: predict
         title: PLSpredict (Out-of-Sample Prediction of the Endogenous Indicators)
@@ -1336,7 +1336,7 @@ items:
       - name: compareGuide
         title: How to Read the Model Comparison
         type: Text
-        visible: (showExplanations && showGuides && compareRun)
+        visible: (showHelp && compareRun)
 
       - name: compare
         title: Main and Competing Model
@@ -1428,7 +1428,7 @@ items:
       - name: ipmaGuide
         title: How to Read the Importance-Performance Map
         type: Text
-        visible: (showExplanations && showGuides && ipma)
+        visible: (showHelp && ipma)
 
       - name: ipmaTable
         title: Importance-Performance Map (IPMA)
@@ -1517,7 +1517,7 @@ items:
       - name: ncaGuide
         title: How to Read the Necessary Condition Analysis
         type: Text
-        visible: (showExplanations && showGuides && ncaRun)
+        visible: (showHelp && ncaRun)
 
       - name: ncaTable
         title: Necessary Conditions (NCA)
@@ -1706,7 +1706,7 @@ items:
       - name: mgaGuide
         title: How to Read the Multigroup Analysis
         type: Text
-        visible: (showExplanations && showGuides && mgaRun)
+        visible: (showHelp && mgaRun)
 
       - name: mgaGroups
         title: Groups
@@ -2176,7 +2176,7 @@ items:
   - name: reproducibility
     title: Reproducibility
     type: Text
-    visible: (showRepro)
+    visible: (showRepro && showHelp)
 
   # Preformatted, as jamovi shows any code. If the PDF export drops its line
   # breaks, that is a jamovi issue (see the review note in NEWS.md).

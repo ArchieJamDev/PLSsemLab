@@ -603,12 +603,10 @@ children:
         stretchFactor: 1
         children:
           - type: CheckBox
-            name: showExplanations
+            name: showHelp
           - type: CheckBox
             name: showKeySummary
           - type: CheckBox
             name: showChoicesGuide
-          - type: CheckBox
-            name: showGuides
           - type: CheckBox
             name: showRepro

@@ -1,3 +1,17 @@
+# PLSsemLab (next version)
+
+* **Help texts** (*Ayudas* in Spanish), in *Report Content*, is now the one
+  option for the fixed texts of the report, those that do not change with the
+  data: the introduction, the "How to Read" blocks, the common misreadings, the
+  general cautions and next steps, the introduction of the equivalent R code and
+  the table notes that only explain a concept. It is off by default and replaces
+  *Explanations* and *How to read each table*; these texts are meant for
+  jamovi's help panel. The estimates, the readings of your results and the notes
+  that say how a number was computed do not depend on it.
+* *About your choices* has its own option and no longer depends on another one.
+* The box is called *Contenido del reporte* in Spanish.
+* In R syntax, `showHelp` replaces `showExplanations` and `showGuides`.
+
 # PLSsemLab 1.3.1
 
 Corrections to the interpretation and to the path diagram. The estimates do not

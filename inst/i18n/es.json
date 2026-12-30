@@ -59,6 +59,9 @@
             "%1$s vs %2$s": [
                 "%1$s frente a %2$s"
             ],
+            "%1$s: no compositional invariance for %2$s (step 2 fails). The groups weigh the indicators of these constructs differently, so a difference in one of their paths may come from the constructs meaning something different in each group, not from a different relationship. Compare their weights in each group before interpreting it.": [
+                "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Los grupos ponderan de forma distinta los indicadores de estos constructos, así que una diferencia en una de sus rutas puede deberse a que los constructos significan algo distinto en cada grupo, no a una relación distinta. Compare sus pesos en cada grupo antes de interpretarla."
+            ],
             "%1$s: partial invariance (step 2 holds for every construct); step 3 fails for %2$s, so the groups differ in the mean or the variance of these constructs. Compare the paths, but do not pool the groups.": [
                 "%1$s: invarianza parcial (el paso 2 se cumple en todos los constructos); el paso 3 falla en %2$s, así que los grupos difieren en la media o en la varianza de estos constructos. Compare las rutas, pero no junte los grupos."
             ],
@@ -127,6 +130,9 @@
             ],
             "%s: indirect effect %s, interval %s.": [
                 "%s: efecto indirecto %s, intervalo %s."
+            ],
+            "%s: no construct combines above-average importance with a performance clearly below the average.": [
+                "%s: ningún constructo combina una importancia por encima del promedio con un desempeño claramente por debajo."
             ],
             "%s: no path differs significantly between the groups in either test.": [
                 "%s: ninguna ruta difiere significativamente entre los grupos en ninguna de las dos pruebas."
@@ -260,8 +266,8 @@
             "Arrow width": [
                 "Grosor de las flechas"
             ],
-            "Arrows": [
-                "Flechas"
+            "Diagram Arrows": [
+                "Flechas del Diagrama"
             ],
             "As a rough guide, R² values of 0.75, 0.50 and 0.25 are described as substantial, moderate and weak (Hair et al., 2019, see references), but what counts as high depends on the field: in consumer behavior an R² of 0.20 can be high.": [
                 "Como guía aproximada, valores de R² de 0.75, 0.50 y 0.25 se describen como sustanciales, moderados y débiles (Hair et al., 2019, ver referencias), pero lo que cuenta como alto depende del campo: en comportamiento del consumidor un R² de 0.20 puede ser alto."
@@ -292,6 +298,9 @@
             ],
             "Because the configural model does not fit, the metric and scalar steps were not judged: the factor structure itself may differ between the groups. Check the loadings in each group before comparing them.": [
                 "Como el modelo configural no ajusta, los pasos métrico y escalar no se juzgaron: la propia estructura factorial puede diferir entre los grupos. Revise las cargas en cada grupo antes de compararlos."
+            ],
+            "Below 0.02: negligible": [
+                "Menor de 0.02: despreciable"
             ],
             "Below 0.85: distinct constructs": [
                 "Menor de 0.85: constructos distintos"
@@ -383,8 +392,8 @@
             "Change from the previous model": [
                 "Cambio respecto del modelo anterior"
             ],
-            "Choose, in the Prediction box, the paths left out of the competing model: the comparison needs two different models.": [
-                "Elija, en la caja Predicción, las rutas que quedan fuera del modelo competidor: la comparación necesita dos modelos distintos."
+            "Choose, in the Model Comparison box, the paths left out of the competing model: the comparison needs two different models.": [
+                "Elija, en la caja Comparación de modelos, las rutas que quedan fuera del modelo competidor: la comparación necesita dos modelos distintos."
             ],
             "Circle": [
                 "Círculo"
@@ -398,8 +407,8 @@
             "Coefficient size": [
                 "Tamaño de los coeficientes"
             ],
-            "Coefficients": [
-                "Coeficientes"
+            "Diagram Coefficients": [
+                "Coeficientes del Diagrama"
             ],
             "Coefficients on the arrows": [
                 "Coeficientes sobre las flechas"
@@ -422,8 +431,8 @@
             "Collinearity of predictors: structural VIF of 3 or more for %s; their coefficients may be unstable.": [
                 "Colinealidad de los predictores: VIF estructural de 3 o más en %s; sus coeficientes pueden ser inestables."
             ],
-            "Compare the main and the competing model": [
-                "Comparar el modelo principal y el competidor"
+            "Model comparison": [
+                "Comparación de modelos"
             ],
             "Comparison": [
                 "Comparación"
@@ -572,8 +581,8 @@
             "CVPAT against the same model with %s weights: the model's own weighting approach predicts significantly better (loss difference %s, t = %s, p %s).": [
                 "CVPAT frente al mismo modelo con pesos %s: el enfoque de ponderación del propio modelo predice significativamente mejor (diferencia de pérdida %s, t = %s, p %s)."
             ],
-            "CVPAT turns the comparison into a test (Liengaard et al., 2021; Sharma et al., 2023). For each case it averages the squared prediction errors over the indicators and the repetitions (the loss), and tests with a paired t test whether the average loss of PLS is lower than that of each benchmark: IA (indicator averages, the same naive benchmark as Q²predict) and LM. Beating IA is the minimum for a model that claims predictive relevance; beating LM is strong evidence. The test is reported for all endogenous constructs together and for each one. You can also leave out paths of your model in the Prediction box: CVPAT then compares your model with that competing model, a two-sided test of which one predicts better.": [
-                "CVPAT convierte la comparación en una prueba (Liengaard et al., 2021; Sharma et al., 2023). Para cada caso promedia los errores de predicción al cuadrado sobre los indicadores y las repeticiones (la pérdida), y prueba con una t pareada si la pérdida promedio de PLS es menor que la de cada referencia: IA (promedios de los indicadores, la misma referencia ingenua que Q²predict) y LM. Superar a IA es el mínimo para un modelo que se atribuye relevancia predictiva; superar a LM es evidencia fuerte. La prueba se informa para todos los constructos endógenos juntos y para cada uno. También puede dejar fuera rutas de su modelo en la caja Predicción: CVPAT compara entonces su modelo con ese modelo competidor, con una prueba bilateral de cuál predice mejor."
+            "CVPAT turns the comparison into a test (Liengaard et al., 2021; Sharma et al., 2023). For each case it averages the squared prediction errors over the indicators and the repetitions (the loss), and tests with a paired t test whether the average loss of PLS is lower than that of each benchmark: IA (indicator averages, the same naive benchmark as Q²predict) and LM. Beating IA is the minimum for a model that claims predictive relevance; beating LM is strong evidence. The test is reported for all endogenous constructs together and for each one. You can also leave out paths of your model in the Model Comparison box: CVPAT then compares your model with that competing model, a two-sided test of which one predicts better.": [
+                "CVPAT convierte la comparación en una prueba (Liengaard et al., 2021; Sharma et al., 2023). Para cada caso promedia los errores de predicción al cuadrado sobre los indicadores y las repeticiones (la pérdida), y prueba con una t pareada si la pérdida promedio de PLS es menor que la de cada referencia: IA (promedios de los indicadores, la misma referencia ingenua que Q²predict) y LM. Superar a IA es el mínimo para un modelo que se atribuye relevancia predictiva; superar a LM es evidencia fuerte. La prueba se informa para todos los constructos endógenos juntos y para cada uno. También puede dejar fuera rutas de su modelo en la caja Comparación de modelos: CVPAT compara entonces su modelo con ese modelo competidor, con una prueba bilateral de cuál predice mejor."
             ],
             "CVPAT: the model predicts significantly better than %s (loss difference %s, t = %s, p %s).": [
                 "CVPAT: el modelo predice significativamente mejor que %s (diferencia de pérdida %s, t = %s, p %s)."
@@ -679,6 +688,9 @@
             ],
             "Drawn": [
                 "Extraídas"
+            ],
+            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition. If an exported copy loses the marks, the empty cells above the first number are NN and those below the last one are NA.": [
+                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición. Si una copia exportada pierde las marcas, las celdas vacías por encima del primer número son NN y las de debajo del último son NA."
             ],
             "Each coefficient is the change in the outcome construct, in standard deviations, when the predictor increases by one standard deviation and the other predictors of the same outcome stay constant. R² is the share of the outcome's variance explained by its predictors. Common misreading: treating a large coefficient as significant. Significance needs the bootstrap (Bootstrap box): a path is significant at the chosen level when its interval excludes 0.": [
                 "Cada coeficiente es el cambio del constructo resultado, en desviaciones estándar, cuando el predictor aumenta una desviación estándar y los demás predictores del mismo resultado se mantienen constantes. El R² es la proporción de la varianza del resultado explicada por sus predictores. Lectura errónea frecuente: tratar un coeficiente grande como significativo. La significación requiere el bootstrap (caja Bootstrap): una ruta es significativa al nivel elegido cuando su intervalo excluye el 0."
@@ -1067,6 +1079,9 @@
             "Interaction 0.025 or more: large": [
                 "Interacción 0.025 o más: grande"
             ],
+            "Interaction below 0.005: negligible": [
+                "Interacción menor de 0.005: despreciable"
+            ],
             "Intervals from %d admissible of %d bootstrap resamples (seed %d).": [
                 "Intervalos de %d réplicas bootstrap admisibles de %d (semilla %d)."
             ],
@@ -1424,6 +1439,9 @@
             "NCA d": [
                 "d del NCA"
             ],
+            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020). With a negative path, higher levels lower the outcome on average.": [
+                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020). Con una ruta negativa, los niveles más altos bajan el resultado en promedio."
+            ],
             "NCA p": [
                 "p del NCA"
             ],
@@ -1459,6 +1477,9 @@
             ],
             "Needs the bootstrap": [
                 "Necesita el bootstrap"
+            ],
+            "Not necessary (d < 0.1)": [
+                "No necesaria (d < 0.1)"
             ],
             "Neither": [
                 "Ninguna de las dos"
@@ -1517,8 +1538,8 @@
             "No: the other weighting approach predicts better": [
                 "No: el otro enfoque de ponderación predice mejor"
             ],
-            "Nodes and Labels": [
-                "Nodos y Etiquetas"
+            "Diagram Nodes and Labels": [
+                "Nodos y Etiquetas del Diagrama"
             ],
             "Non-significant paths dashed": [
                 "Rutas no significativas discontinuas"
@@ -1703,6 +1724,9 @@
             "Only construct with an effect: nothing to compare": [
                 "Único constructo con efecto: nada que comparar"
             ],
+            "Treat the difference in %s as tentative, since the two tests disagree, and report both p values.": [
+                "Tome la diferencia en %s como tentativa, porque las dos pruebas no coinciden, e informe ambas p."
+            ],
             "Open Structural Model: every construct has a row. Drag into a construct's row the constructs that predict it. A construct whose row stays empty is exogenous (only a predictor).": [
                 "Abra Modelo estructural: cada constructo tiene una fila. Arrastre a la fila de un constructo los constructos que lo predicen. Un constructo cuya fila queda vacía es exógeno (solo predictor)."
             ],
@@ -1871,8 +1895,8 @@
             "PLSpredict and CVPAT were not computed. %s": [
                 "PLSpredict y CVPAT no se calcularon. %s"
             ],
-            "PLSpredict asks how well the model predicts cases it has not seen (Shmueli et al., 2016, 2019, see references). The data are split into k folds; each fold is predicted by a model estimated on the others, and the whole procedure is repeated with new random folds. For every indicator of an endogenous construct, Q²predict compares the prediction errors with those of the naive benchmark that predicts each case by the training mean: above 0, the model predicts better than that mean. RMSE and MAE are the average sizes of the errors (in the metric of the indicator; MAE is less sensitive to a few large errors), shown for PLS and for LM, a linear regression of each indicator on all the indicators of the exogenous constructs. R² describes the sample at hand; PLSpredict says how far the model generalizes.": [
-                "PLSpredict pregunta qué tan bien predice el modelo casos que no ha visto (Shmueli et al., 2016, 2019, vea las referencias). Los datos se dividen en k particiones; cada partición se predice con un modelo estimado con las demás, y todo el procedimiento se repite con nuevas particiones aleatorias. Para cada indicador de un constructo endógeno, Q²predict compara los errores de predicción con los de la referencia ingenua que predice cada caso con la media de entrenamiento: por encima de 0, el modelo predice mejor que esa media. RMSE y MAE son el tamaño promedio de los errores (en la métrica del indicador; el MAE es menos sensible a unos pocos errores grandes), para PLS y para LM, una regresión lineal de cada indicador sobre todos los indicadores de los constructos exógenos. El R² describe la muestra disponible; PLSpredict dice hasta dónde generaliza el modelo."
+            "PLSpredict asks how well the model predicts cases it has not seen (Shmueli et al., 2016, 2019, see references). The data are split into k folds; each fold is predicted by a model estimated on the others, and the whole procedure is repeated with new random folds. For every indicator of an endogenous construct, Q²predict compares the prediction errors with those of the naive benchmark that predicts each case by the training mean: above 0, the model predicts better than that mean. RMSE and MAE are the average sizes of the errors (in the metric of the indicator; MAE is less sensitive to a few large errors), shown for PLS and for LM, a linear regression, with an intercept, of each indicator on all the indicators of the exogenous constructs. R² describes the sample at hand; PLSpredict says how far the model generalizes.": [
+                "PLSpredict pregunta qué tan bien predice el modelo casos que no ha visto (Shmueli et al., 2016, 2019, vea las referencias). Los datos se dividen en k particiones; cada partición se predice con un modelo estimado con las demás, y todo el procedimiento se repite con nuevas particiones aleatorias. Para cada indicador de un constructo endógeno, Q²predict compara los errores de predicción con los de la referencia ingenua que predice cada caso con la media de entrenamiento: por encima de 0, el modelo predice mejor que esa media. RMSE y MAE son el tamaño promedio de los errores (en la métrica del indicador; el MAE es menos sensible a unos pocos errores grandes), para PLS y para LM, una regresión lineal, con intercepto, de cada indicador sobre todos los indicadores de los constructos exógenos. El R² describe la muestra disponible; PLSpredict dice hasta dónde generaliza el modelo."
             ],
             "PLSsemLab brings partial least squares structural equation modeling (PLS-SEM) to jamovi with the cSEM package and pairs every result with evidence-based methodological guidance, interpretation and educational support. The model is built from boxes, never typed: reflective and formative constructs with their indicators, and for each construct the constructs that predict it. The model is checked before estimation, with messages that name the construct or indicator at fault.": [
                 "PLSsemLab lleva los modelos de ecuaciones estructurales por mínimos cuadrados parciales (PLS-SEM) a jamovi con el paquete cSEM y acompaña cada resultado con orientación metodológica basada en evidencia, interpretación y apoyo educativo. El modelo se arma con cajas, nunca escribiendo sintaxis: constructos reflectivos y formativos con sus indicadores y, para cada constructo, los constructos que lo predicen. El modelo se revisa antes de estimar, con mensajes que nombran el constructo o indicador con problemas."
@@ -1933,6 +1957,12 @@
             ],
             "Range of the scale": [
                 "Rango de la escala"
+            ],
+            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used.": [
+                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó."
+            ],
+            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM.": [
+                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM."
             ],
             "Reading": [
                 "Lectura"
@@ -2020,6 +2050,9 @@
             ],
             "Resampling: jackknife, %d leave-one-out estimations; t intervals at %s%% from the jackknife standard error (Efron & Tibshirani, 1993, see references). The jackknife is deterministic (no seed) but approximates the bootstrap only for smooth statistics and tends to give wider or less accurate intervals for skewed ones such as indirect effects and HTMT; the PLS-SEM literature recommends the bootstrap (Hair et al., 2019, see references), so use the jackknife to compare, not as the main result. Each estimation drops one case, so with large samples it takes as many estimations as cases.": [
                 "Remuestreo: jackknife, %d estimaciones dejando un caso fuera; intervalos t al %s%% a partir del error estándar jackknife (Efron y Tibshirani, 1993, véanse las referencias). El jackknife es determinista (sin semilla), pero aproxima al bootstrap solo en estadísticos suaves y tiende a dar intervalos más anchos o menos precisos en los asimétricos, como los efectos indirectos y el HTMT; la literatura de PLS-SEM recomienda el bootstrap (Hair et al., 2019, véanse las referencias), así que use el jackknife para comparar, no como resultado principal. Cada estimación deja fuera un caso, así que con muestras grandes requiere tantas estimaciones como casos."
+            ],
+            "Results reused from an earlier run with the same model, data and bootstrap options; the elapsed time is that of that run.": [
+                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; el tiempo indicado es el de aquella ejecución."
             ],
             "RMSE": [
                 "RMSE"
@@ -2243,6 +2276,9 @@
             "The CR-FDH line through the peers has a negative slope: there is no ceiling in the upper-left corner, so its effect size is not defined (the permutations that give such a line are left out of the test).": [
                 "La recta CR-FDH por los picos tiene pendiente negativa: no hay techo en la esquina superior izquierda, así que su tamaño del efecto no está definido (las permutaciones que dan una recta así quedan fuera de la prueba)."
             ],
+            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect (see the mediation table). Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
+                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo (vea la tabla de mediación). Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
+            ],
             "The effect of %1$s on %2$s is significant only for part of the range of %3$s; Johnson-Neyman points (in standard deviations of %3$s): %4$s.": [
                 "El efecto de %1$s sobre %2$s es significativo solo en parte del rango de %3$s; puntos de Johnson-Neyman (en desviaciones estándar de %3$s): %4$s."
             ],
@@ -2321,8 +2357,8 @@
             "The misfit is already present in the measurement model. Check indicators with low loadings or cross-loadings, and whether every indicator belongs to its construct; changing structural paths will not fix it.": [
                 "El desajuste ya está en el modelo de medida. Revise los indicadores con cargas bajas o cargas cruzadas, y si cada indicador pertenece a su constructo; cambiar rutas estructurales no lo resolverá."
             ],
-            "The model comparison sets the main model against a competing one, the same model without the paths you list in “Left out of the competing model” (Prediction box), estimated with the same settings. R² always favors the model with more paths, so the decision rests on the information criteria, which balance fit against the number of paths: Sharma et al. (2019, 2021, see references) found BIC and GM, computed for each structural equation, the most reliable for choosing among PLS-SEM models. The model with the lower BIC and GM is preferred; when they disagree, or the differences are small, theory decides. For predictive comparison, run CVPAT against the competing model in the same box.": [
-                "La comparación de modelos enfrenta el modelo principal con uno competidor, el mismo modelo sin las rutas que indique en “Excluidas del modelo competidor” (caja Predicción), estimado con los mismos ajustes. El R² siempre favorece al modelo con más rutas, así que la decisión descansa en los criterios de información, que equilibran ajuste y número de rutas: Sharma et al. (2019, 2021, véanse las referencias) hallaron que BIC y GM, calculados para cada ecuación estructural, son los más fiables para elegir entre modelos PLS-SEM. Se prefiere el modelo con menor BIC y GM; cuando discrepan, o las diferencias son pequeñas, decide la teoría. Para la comparación predictiva, ejecute CVPAT frente al modelo competidor en la misma caja."
+            "The model comparison sets the main model against a competing one, the same model without the paths you list in “Left out of the competing model” (Model Comparison box), estimated with the same settings. R² always favors the model with more paths, so the decision rests on the information criteria, which balance fit against the number of paths: Sharma et al. (2019, 2021, see references) found BIC and GM, computed for each structural equation, the most reliable for choosing among PLS-SEM models. The model with the lower BIC and GM is preferred; when they disagree, or the differences are small, theory decides. For predictive comparison, run CVPAT (Prediction box), which also uses these paths.": [
+                "La comparación de modelos enfrenta el modelo principal con uno competidor, el mismo modelo sin las rutas que indique en “Excluidas del modelo competidor” (caja Comparación de modelos), estimado con los mismos ajustes. El R² siempre favorece al modelo con más rutas, así que la decisión descansa en los criterios de información, que equilibran ajuste y número de rutas: Sharma et al. (2019, 2021, véanse las referencias) hallaron que BIC y GM, calculados para cada ecuación estructural, son los más fiables para elegir entre modelos PLS-SEM. Se prefiere el modelo con menor BIC y GM; cuando discrepan, o las diferencias son pequeñas, decide la teoría. Para la comparación predictiva, ejecute CVPAT (caja Predicción), que también usa estas rutas."
             ],
             "The model comparison was not computed. %s": [
                 "No se calculó la comparación de modelos. %s"
@@ -2468,6 +2504,12 @@
             "Upper bound below 0.85: distinct constructs": [
                 "Límite superior menor de 0.85: constructos distintos"
             ],
+            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
+            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
+                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
+            ],
             "Value": [
                 "Valor"
             ],
@@ -2536,6 +2578,9 @@
             ],
             "With the bootstrap, every upper bound of these HTMT values is below 0.85: discriminant validity is established for the %d pair(s).": [
                 "Con el bootstrap, todos los límites superiores de estos HTMT son menores de 0.85: la validez discriminante queda establecida para los %d par(es)."
+            ],
+            "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs. The bound decides, not the estimate.": [
+                "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares. Decide el límite, no la estimación."
             ],
             "With the bootstrap, the upper bound of HTMT stays below 0.85 for all %d pairs: discriminant validity is established.": [
                 "Con el bootstrap, el límite superior del HTMT queda por debajo de 0.85 en los %d pares: la validez discriminante queda establecida."
@@ -2780,24 +2825,6 @@
             "The model does not predict new cases of %s better than their mean (Q²predict of 0 or below): do not claim predictive relevance for these indicators.": [
                 "El modelo no predice los casos nuevos de %s mejor que su media (Q²predict de 0 o menor): no atribuya relevancia predictiva a estos indicadores."
             ],
-            "NCA d and p: the %s ceiling. Path significant: the bootstrap interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020). With a negative path, higher levels lower the outcome on average.": [
-                "d y p del NCA: el techo %s. Ruta significativa: el intervalo bootstrap del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020). Con una ruta negativa, los niveles más altos bajan el resultado en promedio."
-            ],
-            "Not necessary (d < 0.1)": [
-                "No necesaria (d < 0.1)"
-            ],
-            "Results reused from an earlier run with the same model, data and bootstrap options; the elapsed time is that of that run.": [
-                "Resultados reutilizados de una ejecución anterior con el mismo modelo, datos y opciones de bootstrap; el tiempo indicado es el de aquella ejecución."
-            ],
-            "The direct effect is the path itself; the indirect effect is the sum of all routes through other constructs (the product of the paths along each route); the total effect is their sum. An indirect effect whose bootstrap interval excludes 0 means mediation: whether it is full or partial depends on the direct effect (see the mediation table). Common misreading: testing mediation by the significance of each path separately instead of the indirect effect itself.": [
-                "El efecto directo es la ruta misma; el efecto indirecto es la suma de todos los caminos a través de otros constructos (el producto de las rutas de cada camino); el efecto total es su suma. Un efecto indirecto cuyo intervalo bootstrap excluye el 0 indica mediación: que sea completa o parcial depende del efecto directo (vea la tabla de mediación). Lectura errónea frecuente: probar la mediación por la significación de cada ruta por separado en lugar del efecto indirecto mismo."
-            ],
-            "Upper bound: the one-sided 95%% bootstrap upper bound (the 95th percentile of %d admissible resamples). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
-                "Límite superior: el límite superior bootstrap unilateral al 95%% (el percentil 95 de %d réplicas admisibles). Hay validez discriminante cuando queda por debajo del umbral (Henseler et al., 2015, vea las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
-            ],
-            "Upper bound: the one-sided 95%% jackknife upper bound (estimate + t × jackknife standard error, from %d admissible leave-one-out estimations). Discriminant validity holds when it stays below the threshold (Henseler et al., 2015, see references). When the constructs correlate negatively, the HTMT and its bound are shown without the sign.": [
-                "Límite superior: el límite superior jackknife unilateral al 95%% (estimación + t × error estándar jackknife, a partir de %d estimaciones admisibles dejando un caso fuera). La validez discriminante se sostiene cuando queda por debajo del umbral (Henseler et al., 2015, véanse las referencias). Cuando los constructos se relacionan en negativo, el HTMT y su límite se muestran sin el signo."
-            ],
             "Important, negative effect: raising it lowers the target": [
                 "Importante, efecto negativo: subirlo baja el objetivo"
             ],
@@ -2843,9 +2870,6 @@
             "Path Coefficient": [
                 "Coeficiente de ruta"
             ],
-            "Each cell is the minimum level of the condition (percentage of its range) needed for the level of the outcome in the row (percentage of its range). An empty cell marked NN: the condition is not necessary at that level. Marked NA: the ceiling line asks for more than the highest observed level of the condition. If an exported copy loses the marks, the empty cells above the first number are NN and those below the last one are NA.": [
-                "Cada celda es el nivel mínimo de la condición (porcentaje de su rango) necesario para el nivel del resultado de la fila (porcentaje de su rango). Una celda vacía marcada NN: la condición no es necesaria en ese nivel. Marcada NA: la línea de techo pide más que el nivel más alto observado de la condición. Si una copia exportada pierde las marcas, las celdas vacías por encima del primer número son NN y las de debajo del último son NA."
-            ],
             "The bootstrap needs between %1$s and %2$s resamples and the panel has %3$s. Change Resamples in the Bootstrap box to get standard errors and intervals.": [
                 "El bootstrap necesita entre %1$s y %2$s réplicas y el panel tiene %3$s. Cambie Réplicas en la caja Bootstrap para obtener errores estándar e intervalos."
             ],
@@ -2872,30 +2896,6 @@
             ],
             "PLS-MGA needs between %1$s and %2$s bootstrap resamples per group and the panel has %3$s. Change them in the Multigroup Analysis box to compare the groups.": [
                 "PLS-MGA necesita entre %1$s y %2$s réplicas bootstrap por grupo y el panel tiene %3$s. Cámbielas en la caja Análisis multigrupo para comparar los grupos."
-            ],
-            "%1$s: no compositional invariance for %2$s (step 2 fails). The groups weigh the indicators of these constructs differently, so a difference in one of their paths may come from the constructs meaning something different in each group, not from a different relationship. Compare their weights in each group before interpreting it.": [
-                "%1$s: no hay invarianza composicional para %2$s (falla el paso 2). Los grupos ponderan de forma distinta los indicadores de estos constructos, así que una diferencia en una de sus rutas puede deberse a que los constructos significan algo distinto en cada grupo, no a una relación distinta. Compare sus pesos en cada grupo antes de interpretarla."
-            ],
-            "%s: no construct combines above-average importance with a performance clearly below the average.": [
-                "%s: ningún constructo combina una importancia por encima del promedio con un desempeño claramente por debajo."
-            ],
-            "Below 0.02: negligible": [
-                "Menor de 0.02: despreciable"
-            ],
-            "Interaction below 0.005: negligible": [
-                "Interacción menor de 0.005: despreciable"
-            ],
-            "Treat the difference in %s as tentative, since the two tests disagree, and report both p values.": [
-                "Tome la diferencia en %s como tentativa, porque las dos pruebas no coinciden, e informe ambas p."
-            ],
-            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say how many bootstrap resamples and which seed you used.": [
-                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños de efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique cuántas réplicas bootstrap y qué semilla usó."
-            ],
-            "Read the measurement model first, then the significant paths and their effect sizes. Report each path with its coefficient, interval and f², and say that the intervals are jackknife t intervals; before reporting, run the bootstrap too and check that the conclusions agree, since the bootstrap is the standard of PLS-SEM.": [
-                "Lea primero el modelo de medida, luego las rutas significativas y sus tamaños del efecto. Informe cada ruta con su coeficiente, intervalo y f², e indique que los intervalos son intervalos t jackknife; antes de informar, ejecute también el bootstrap y compruebe que las conclusiones coinciden, ya que el bootstrap es el estándar de PLS-SEM."
-            ],
-            "With the bootstrap, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs. The bound decides, not the estimate.": [
-                "Con el bootstrap, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares. Decide el límite, no la estimación."
             ],
             "%1$s: only one of the two tests finds a difference in the path %2$s (%3$s): %4$s in %5$s, %6$s in %7$s.": [
                 "%1$s: solo una de las dos pruebas encuentra una diferencia en la ruta %2$s (%3$s): %4$s en %5$s, %6$s en %7$s."
@@ -2935,6 +2935,66 @@
             ],
             "To compare groups, use the Multigroup Analysis box.": [
                 "Para comparar grupos, use la caja Análisis multigrupo."
+            ],
+            "Rows marked “total effect not significant” have a total effect whose jackknife interval includes 0: their importance cannot be told apart from none, so they should not set priorities.": [
+                "Las filas marcadas con «efecto total no significativo» tienen un efecto total cuyo intervalo jackknife incluye el 0: su importancia no se distingue de ninguna, así que no deberían fijar prioridades."
+            ],
+            "NCA d and p: the %s ceiling. Path significant: the jackknife interval of the path coefficient excludes 0. Must-have: a necessary condition; should-have: a construct whose higher levels raise the outcome on average (Richter et al., 2020). With a negative path, higher levels lower the outcome on average.": [
+                "d y p del NCA: el techo %s. Ruta significativa: el intervalo jackknife del coeficiente de ruta excluye el 0. Imprescindible: una condición necesaria; conveniente: un constructo cuyos niveles más altos elevan el resultado en promedio (Richter et al., 2020). Con una ruta negativa, los niveles más altos bajan el resultado en promedio."
+            ],
+            "With the jackknife, these loadings of dimensions are not significant: %s.": [
+                "Con el jackknife, estas cargas de dimensiones no son significativas: %s."
+            ],
+            "With the jackknife, these weights of dimensions are not significant: %s. Keep a dimension whose loading is 0.50 or more: its absolute contribution matters even if its relative one does not (Hair et al., 2019).": [
+                "Con el jackknife, estos pesos de dimensiones no son significativos: %s. Conserve una dimensión cuya carga sea de 0.50 o más: su contribución absoluta importa aunque la relativa no (Hair et al., 2019)."
+            ],
+            "With the jackknife, every upper bound of these HTMT values is below 0.85: discriminant validity is established for the %d pair(s).": [
+                "Con el jackknife, todos los límites superiores de estos HTMT son menores de 0.85: la validez discriminante queda establecida para los %d par(es)."
+            ],
+            "With the jackknife, the upper bound of the HTMT reaches 0.85 or more in %s: discriminant validity is not established for these pairs.": [
+                "Con el jackknife, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares."
+            ],
+            "Formative constructs with negative weights: %s. A negative weight can come from collinearity among the indicators (see their VIF) or from an indicator that adds little beyond the others of its construct. Check the significance of the weights with the jackknife before removing any indicator: a formative indicator carries part of the content of the construct.": [
+                "Constructos formativos con pesos negativos: %s. Un peso negativo puede venir de la colinealidad entre los indicadores (vea su VIF) o de un indicador que aporta poco más allá de los demás de su constructo. Revise la significación de los pesos con el jackknife antes de quitar un indicador: un indicador formativo lleva parte del contenido del constructo."
+            ],
+            "With the jackknife, the upper bound of HTMT stays below 0.85 for all %d pairs: discriminant validity is established.": [
+                "Con el jackknife, el límite superior del HTMT queda por debajo de 0.85 en los %d pares: la validez discriminante queda establecida."
+            ],
+            "With the jackknife, the upper bound of HTMT reaches 0.85 or more for %s: discriminant validity is not established for these pairs. The bound decides, not the estimate.": [
+                "Con el jackknife, el límite superior del HTMT alcanza 0.85 o más en %s: no hay validez discriminante establecida para estos pares. Decide el límite, no la estimación."
+            ],
+            "With the jackknife, all %d paths are significant at %s%%: their intervals exclude 0.": [
+                "Con el jackknife, las %d rutas son significativas al %s%%: sus intervalos excluyen el 0."
+            ],
+            "With the jackknife, %d of %d paths are significant at %s%%. Not significant (interval includes 0): %s.": [
+                "Con el jackknife, %d de %d rutas son significativas al %s%%. No significativas (el intervalo incluye el 0): %s."
+            ],
+            "Discriminant validity depends on the threshold for %s: the jackknife upper bound of the HTMT is between 0.85 and 0.90, acceptable only if the constructs are conceptually similar.": [
+                "La validez discriminante depende del umbral para %s: el límite superior jackknife del HTMT está entre 0.85 y 0.90, aceptable solo si los constructos son conceptualmente similares."
+            ],
+            "Discriminant validity: %d of %d pair(s) of reflective constructs have the jackknife upper bound of HTMT below 0.85.": [
+                "Validez discriminante: %d de %d par(es) de constructos reflectivos tienen el límite superior jackknife del HTMT por debajo de 0.85."
+            ],
+            "Mediation: %d of %d specific indirect effects are significant (jackknife interval excludes 0).": [
+                "Mediación: %d de %d efectos indirectos específicos son significativos (el intervalo jackknife excluye el 0)."
+            ],
+            "No discriminant validity: the jackknife upper bound of the HTMT is 0.90 or more in %s. The data do not distinguish these constructs even on the lenient threshold; settle this before interpreting their paths.": [
+                "Sin validez discriminante: el límite superior jackknife del HTMT es de 0.90 o más en %s. Los datos no distinguen estos constructos ni siquiera con el umbral permisivo; resuélvalo antes de interpretar sus rutas."
+            ],
+            "Its jackknife interval excludes 0: %s moderates the effect of %s on %s.": [
+                "Su intervalo jackknife excluye el 0: %s modera el efecto de %s sobre %s."
+            ],
+            "Its jackknife interval includes 0: there is no evidence that %s moderates the effect of %s on %s, whatever the simple effects show.": [
+                "Su intervalo jackknife incluye el 0: no hay evidencia de que %s modere el efecto de %s sobre %s, muestren lo que muestren los efectos simples."
+            ],
+            "LM is fitted with an intercept (Shmueli et al., 2019). Tools that fit it through the origin, such as the cSEM package, usually report larger LM errors.": [
+                "LM se estima con intercepto (Shmueli et al., 2019). Las herramientas que lo ajustan por el origen, como el paquete cSEM, suelen dar errores de LM mayores."
+            ],
+            "Diagram Layout": [
+                "Disposición del Diagrama"
+            ],
+            "CVPAT, in the Prediction box, also uses the competing model.": [
+                "El CVPAT, en la caja Predicción, también usa el modelo competidor."
             ]
         }
     }

@@ -130,6 +130,20 @@ test_that("NCA with consistent PLS or an interaction stays as not computable", {
     expect_true(all(a$results$ncaSection$ncaCombined$asDF$reading == "Not computable"))
 })
 
+test_that("NCA plots keep their place when a setting is invalid", {
+    invalid <- list(list(ncaPerm = 5), list(ncaPerm = 99, ipmaRange = "manual", ipmaMin = 7, ipmaMax = 1))
+    for (bad in invalid) {
+        a <- do.call(runPlssem, c(list(corpRepData(), simpleModel(), ncaRun = TRUE, ncaPlots = TRUE), bad))
+        s <- a$results$ncaSection
+        expect_true(s$ncaPlots$visible)
+        expect_true(all(vapply(s$ncaPlots$items, function(i) i$visible, TRUE)))
+        expect_true(all(s$ncaTable$asDF$verdict == "Not computable"))
+        # the notice gives the same reason as the note of the table
+        # ES: el aviso da el mismo motivo que la nota de la tabla
+        expect_true(any(grepl(substr(s$ncaTable$notes$reason$note, 1, 40), noticesOf(a), fixed = TRUE)))
+    }
+})
+
 test_that("the NCA restores the session's random number generator", {
     RNGkind("L'Ecuyer-CMRG"); set.seed(1)
     on.exit(RNGkind("default", "default", "default"), add = TRUE)

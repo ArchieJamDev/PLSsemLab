@@ -401,7 +401,7 @@ options:
   # (Sharma et al., 2019), no resampling needed.
   # ES: Comparación lado a lado del modelo principal y el competidor (1.2.0).
   - name: compareRun
-    title: Compare the main and the competing model
+    title: Model comparison
     type: Bool
     default: false
 
@@ -734,12 +734,16 @@ options:
     type: Bool
     default: true
 
-  # Explains every choice currently selected and when another fits better.
-  # ES: Explica cada elección seleccionada y cuándo conviene otra.
+  # Explains every choice currently selected and when another fits better. Off
+  # by default: it sits above the tables of every report (jamovi's audit of
+  # 1.3.1).
+  # ES: Explica cada elección seleccionada y cuándo conviene otra. Desactivada
+  # por defecto: queda encima de las tablas de todo informe (auditoría de
+  # jamovi de la 1.3.1).
   - name: showChoicesGuide
     title: About your choices
     type: Bool
-    default: true
+    default: false
 
   # Versions and the equivalent R code of this run.
   # ES: Versiones y el código R equivalente de esta ejecución.

@@ -85,6 +85,38 @@ test_that("a reflective higher-order construct equals two direct cSEM stages (Mo
     expect_true(any(grepl("two-stage", noticesOf(a))))
 })
 
+# jamovi's audit of 1.3.1: the columns of the higher-order constructs were
+# left out without a word.
+# ES: Auditoría de jamovi de la 1.3.1: las columnas de los constructos de orden
+# superior se omitían sin avisar.
+test_that("the saved scores have one column per construct, higher-order ones included", {
+    model <- list(reflective = list(block("SAT", paste0("sat", 1:4)), block("LOY", paste0("loy", 1:4))),
+                  formative = list(block("IMAG", paste0("imag", 1:5)), block("EXPE", paste0("expe", 1:5))),
+                  structural = list(list("QUAL"), list("SAT", "QUAL"), list(), list(), list()))
+    hoc <- list(list(label = "QUAL", components = list("IMAG", "EXPE")))
+    all <- paste0(c("SAT", "LOY", "IMAG", "EXPE", "QUAL"), "_score")
+    for (type in c("reflective", "formative")) {
+        s <- do.call(savedScores, c(list(hocData()), model, stats::setNames(list(hoc), paste0(type, "Hoc"))))
+        ref <- directTwoStage(if (type == "reflective") "modeA" else "modeB")
+        expect_named(s, all)
+        expect_equal(s$QUAL_score, unname(ref$f2$Estimates$Construct_scores[, "QUAL"]), tolerance = 1e-10)
+        expect_equal(s$IMAG_score, unname(ref$f1$Estimates$Construct_scores[, "IMAG"]), tolerance = 1e-10)
+    }
+    # cSEM's own routine: the scores of its second stage
+    # ES: la rutina propia de cSEM: las puntuaciones de su segunda etapa
+    s <- do.call(savedScores, c(list(hocData()), model, list(reflectiveHoc = hoc, hocApproach = "csem")))
+    expect_named(s, all)
+    ref <- suppressWarnings(cSEM::csem(hocData(), "SAT <~ sat1 + sat2 + sat3 + sat4
+                                LOY <~ loy1 + loy2 + loy3 + loy4
+                                IMAG <~ imag1 + imag2 + imag3 + imag4 + imag5
+                                EXPE <~ expe1 + expe2 + expe3 + expe4 + expe5
+                                QUAL =~ IMAG + EXPE
+                                SAT ~ QUAL
+                                LOY ~ SAT + QUAL",
+                                .PLS_modes = list(SAT = "modeA", LOY = "modeA", IMAG = "modeB", EXPE = "modeB")))
+    expect_equal(s$QUAL_score, unname(ref$Second_stage$Estimates$Construct_scores[, "QUAL"]), tolerance = 1e-10)
+})
+
 test_that("a formative higher-order construct uses Mode B weights with VIF", {
     a <- runHoc("formative")
     ref <- directTwoStage("modeB")

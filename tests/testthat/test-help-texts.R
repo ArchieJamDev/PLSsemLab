@@ -87,7 +87,7 @@ test_that("the prose results are native Text with Markdown, no HTML", {
 })
 
 test_that("the prose of a run is Markdown", {
-  a <- runPlssem(corpRepData(), simpleModel())
+  a <- runPlssem(corpRepData(), simpleModel(), showChoicesGuide = TRUE)
   for (x in list(a$results$keySummary$content, a$results$interpretation$content,
                  a$results$choicesGuide$content))
     expect_false(grepl("<p>|<strong>|<li>|<ul>|<h3>|<div>", x))

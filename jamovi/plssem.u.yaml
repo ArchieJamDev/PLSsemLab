@@ -354,8 +354,18 @@ children:
           - type: ComboBox
             name: predictBenchmark
             enable: (predictRun)
+  - type: CollapseBox
+    label: Model Comparison
+    collapsed: true
+    children:
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        children:
           - type: CheckBox
             name: compareRun
+          - type: Label
+            label: CVPAT, in the Prediction box, also uses the competing model.
       - type: Supplier
         label: Paths of the Model
         name: pathSupplier
@@ -468,6 +478,9 @@ children:
       - type: LayoutBox
         margin: large
         stretchFactor: 1
+        cell:
+          column: 0
+          row: 0
         children:
           - type: CheckBox
             name: pathDiagram
@@ -477,99 +490,95 @@ children:
             name: htmtPlot
           - type: CheckBox
             name: moderationPlot
-      - type: CollapseBox
-        label: Path Diagram
-        collapsed: true
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 1
         children:
-          - type: LayoutBox
-            margin: large
-            stretchFactor: 1
-            cell:
-              column: 0
-              row: 0
+          - type: Label
+            label: Diagram Layout
             children:
-              - type: Label
-                label: Layout
-                children:
-                  - type: ComboBox
-                    name: diagramLayout
-                    enable: (pathDiagram)
-                  - type: TextBox
-                    name: diagramTitle
-                    format: string
-                    enable: (pathDiagram)
-                  - type: CheckBox
-                    name: diagramIndicators
-                    enable: (pathDiagram)
-                  - type: CheckBox
-                    name: diagramCaption
-                    enable: (pathDiagram)
-          - type: LayoutBox
-            margin: large
-            stretchFactor: 1
-            cell:
-              column: 0
-              row: 1
+              - type: ComboBox
+                name: diagramLayout
+                enable: (pathDiagram)
+              - type: TextBox
+                name: diagramTitle
+                format: string
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: diagramIndicators
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: diagramCaption
+                enable: (pathDiagram)
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 1
+          row: 1
+        children:
+          - type: Label
+            label: Diagram Nodes and Labels
             children:
-              - type: Label
-                label: Nodes and Labels
-                children:
-                  - type: TextBox
-                    name: latentSize
-                    format: number
-                    enable: (pathDiagram)
-                  - type: TextBox
-                    name: manifestSize
-                    format: number
-                    enable: (pathDiagram && diagramIndicators)
-                  - type: TextBox
-                    name: nodeLabelSize
-                    format: number
-                    enable: (pathDiagram)
-          - type: LayoutBox
-            margin: large
-            stretchFactor: 1
-            cell:
-              column: 0
-              row: 2
+              - type: TextBox
+                name: latentSize
+                format: number
+                enable: (pathDiagram)
+              - type: TextBox
+                name: manifestSize
+                format: number
+                enable: (pathDiagram && diagramIndicators)
+              - type: TextBox
+                name: nodeLabelSize
+                format: number
+                enable: (pathDiagram)
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 0
+          row: 2
+        children:
+          - type: Label
+            label: Diagram Arrows
             children:
-              - type: Label
-                label: Arrows
+              - type: ComboBox
+                name: edgeWidth
+                enable: (pathDiagram)
+              - type: CheckBox
+                name: nonsigDashed
+                enable: (pathDiagram && bootstrap)
+              - type: CheckBox
+                name: sigColorOn
+                enable: (pathDiagram && bootstrap)
                 children:
-                  - type: ComboBox
-                    name: edgeWidth
-                    enable: (pathDiagram)
-                  - type: CheckBox
-                    name: nonsigDashed
-                    enable: (pathDiagram && bootstrap)
-                  - type: CheckBox
-                    name: sigColorOn
-                    enable: (pathDiagram && bootstrap)
-                    children:
-                      - type: ColorPicker
-                        name: sigColor
-                        enable: (pathDiagram && bootstrap && sigColorOn)
-          - type: LayoutBox
-            margin: large
-            stretchFactor: 1
-            cell:
-              column: 0
-              row: 3
+                  - type: ColorPicker
+                    name: sigColor
+                    enable: (pathDiagram && bootstrap && sigColorOn)
+      - type: LayoutBox
+        margin: large
+        stretchFactor: 1
+        cell:
+          column: 1
+          row: 2
+        children:
+          - type: Label
+            label: Diagram Coefficients
             children:
-              - type: Label
-                label: Coefficients
-                children:
-                  - type: CheckBox
-                    name: edgeLabels
-                    enable: (pathDiagram)
-                  - type: TextBox
-                    name: edgeLabelSize
-                    format: number
-                    enable: (pathDiagram && edgeLabels)
-                  - type: TextBox
-                    name: edgeDigits
-                    format: number
-                    enable: (pathDiagram && edgeLabels)
+              - type: CheckBox
+                name: edgeLabels
+                enable: (pathDiagram)
+              - type: TextBox
+                name: edgeLabelSize
+                format: number
+                enable: (pathDiagram && edgeLabels)
+              - type: TextBox
+                name: edgeDigits
+                format: number
+                enable: (pathDiagram && edgeLabels)
   - type: CollapseBox
     label: Measurement Model
     collapsed: true

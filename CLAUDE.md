@@ -66,6 +66,12 @@ carry every rule below in full.
   `.r.yaml` and shows guides or plots nobody ticked. jamovi restores a table
   with its notes unless a `clearWith` option changed: list every option its
   notes depend on.
+- Hide a plot only in `.init()`, for what the model or the options rule out;
+  a plot whose section failed (an invalid setting included) keeps its place.
+- A sentence that names the resampling has a whole jackknife version (`_jk`
+  key, chosen with `.pl_jk()`); never replace words in a translated text.
+- No collapse box inside another; no function body over ~120 lines (one small
+  builder per section).
 - Package warnings become jamovi notices, not an end-of-report block.
 - Numeric table columns follow jamovi's decimal and p-value settings.
 - Long computations: explicit "Run" checkbox off by default, strict

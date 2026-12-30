@@ -73,7 +73,7 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             mardia = FALSE,
             showHelp = FALSE,
             showKeySummary = TRUE,
-            showChoicesGuide = TRUE,
+            showChoicesGuide = FALSE,
             showRepro = TRUE, ...) {
 
             super$initialize(
@@ -469,7 +469,7 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             private$..showChoicesGuide <- jmvcore::OptionBool$new(
                 "showChoicesGuide",
                 showChoicesGuide,
-                default=TRUE)
+                default=FALSE)
             private$..showRepro <- jmvcore::OptionBool$new(
                 "showRepro",
                 showRepro,
@@ -3334,7 +3334,7 @@ plssem <- function(
     mardia = FALSE,
     showHelp = FALSE,
     showKeySummary = TRUE,
-    showChoicesGuide = TRUE,
+    showChoicesGuide = FALSE,
     showRepro = TRUE) {
 
     if ( ! requireNamespace("jmvcore", quietly=TRUE))

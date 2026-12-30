@@ -81,6 +81,23 @@ runPlssem <- function(data, model, ...) {
     analysis
 }
 
+# Runs an analysis with "Construct scores" ticked in the Save box and returns
+# the saved columns as a data frame, one column per construct. Output options
+# are not arguments of the options class: jamovi sets them, as done here.
+# ES: Ejecuta un análisis con "Puntuaciones de los constructos" marcado y
+# devuelve las columnas guardadas, una por constructo.
+savedScores <- function(data, ...) {
+    ns <- asNamespace("PLSsemLab")
+    o <- get("plssemOptions", envir = ns)$new(...)
+    save <- o$option("scoresOut")
+    save$value <- list(value = TRUE, synced = list())
+    a <- get("plssemClass", envir = ns)$new(options = o, data = data)
+    a$init()
+    a$run()
+    out <- a$results$scoresOut$.__enclos_env__$private
+    stats::setNames(as.data.frame(out$.values), unlist(out$.titles))
+}
+
 # The analysis' notices (cSEM warnings and data notes), as text.
 # ES: Los avisos del análisis, como texto.
 noticesOf <- function(analysis) {

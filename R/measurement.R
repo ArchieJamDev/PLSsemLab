@@ -50,138 +50,157 @@
 .pl_measurement_quality <- function(fit, blocks, paths, model, data, options) {
     refl <- Filter(function(b) b$type == "reflective", blocks)
     form <- Filter(function(b) b$type == "formative", blocks)
-    rlab <- vapply(refl, `[[`, "", "label")
-    rint <- unname(model$cmap[rlab])
     errors <- list()
     warnings <- character(0)
     explained <- "monotrait|Intra-block|NaNs produced|different signs"
+    # evaluates one criterion; its error or warnings are kept, not raised
+    # ES: evalúa un criterio; su error o sus avisos se guardan, no se lanzan
     grab <- function(name, expr) {
         r <- .pl_capture(expr)
         warnings <<- c(warnings, r$warnings[!grepl(explained, r$warnings)])
         if (!is.null(r$error)) errors[[name]] <<- r$error
         r$value
     }
+    reliability <- if (length(refl)) .pl_quality_reliability(fit, refl, blocks, paths, model, data, options, grab)
+    htmt <- if (length(refl) >= 2) .pl_quality_htmt(fit, refl, model, grab)
+    vif <- if (length(form)) .pl_quality_vif(fit, form, model, grab)
+    list(reliability = reliability, htmt = htmt,
+         fl = if (length(refl)) .pl_quality_fornell(fit, reliability, model),
+         vif = vif, errors = errors, warnings = unique(warnings))
+}
+
+# Reliability and convergent validity of the reflective constructs, one row
+# each. grab: see .pl_measurement_quality().
+# ES: Fiabilidad y validez convergente de los constructos reflectivos, una
+# fila por constructo.
+.pl_quality_reliability <- function(fit, refl, blocks, paths, model, data, options, grab) {
+    rlab <- vapply(refl, `[[`, "", "label")
+    rint <- unname(model$cmap[rlab])
     pick <- function(v, ids) {
         if (is.null(v)) return(rep(NA_real_, length(ids)))
         out <- unname(v[ids])
         out[!is.finite(out)] <- NA_real_
         out
     }
-
-    out <- list(reliability = NULL, htmt = NULL, fl = NULL, vif = NULL)
-    if (length(refl)) {
-        alpha <- grab("alpha", cSEM::calculateRhoT(fit, .only_common_factors = FALSE))
-        # With an interaction cSEM cannot build the model-implied matrix
-        # calculateRhoC() relies on; rho_C is then computed from the
-        # loadings, (sum l)^2 / ((sum l)^2 + sum(1 - l^2)), which equals
-        # calculateRhoC() in linear models (test-interaction.R).
-        # ES: Con una interacción cSEM no puede armar la matriz implicada que
-        # usa calculateRhoC(); rho_C sale entonces de las cargas, igual que
-        # calculateRhoC() en modelos lineales.
-        rhoC <- if (isTRUE(model$nonlinear)) grab("rhoC", .pl_rhoC_loadings(fit, rint))
-                else grab("rhoC", cSEM::calculateRhoC(fit, .only_common_factors = FALSE))
-        ave <- grab("ave", cSEM::calculateAVE(fit, .only_common_factors = FALSE))
-        # rho_A is defined for PLS-PM weights (Dijkstra & Henseler, 2015):
-        # with another weighting approach it is not computed (1.2.0).
-        # ES: rho_A se define para los pesos de PLS-PM: con otro enfoque de
-        # ponderación no se calcula (1.2.0).
-        rhoA <- if (!is.null(options$weightApproach) && options$weightApproach != "pls") {
-            NULL
-        } else if (options$estimator == "plsc") {
-            fit$Estimates$Reliabilities
-        } else {
-            plsc <- .pl_build_syntax(blocks, paths, "plsc")
-            refit <- grab("rhoA", cSEM::csem(
-                .data = data, .model = plsc$syntax,
-                .PLS_modes = if (length(plsc$modes)) plsc$modes else NULL,
-                .disattenuate = TRUE, .PLS_weight_scheme_inner = options$innerScheme))
-            if (is.null(refit)) NULL else refit$Estimates$Reliabilities
-        }
-        single <- vapply(refl, function(b) length(b$vars) == 1, TRUE)
-        out$reliability <- data.frame(construct = rlab, single = single,
-                                      alpha = pick(alpha, rint), rhoA = pick(rhoA, rint),
-                                      rhoC = pick(rhoC, rint), ave = pick(ave, rint),
-                                      stringsAsFactors = FALSE)
-        # A single indicator has no internal consistency: alpha is NaN in cSEM
-        # and rho_C, rho_A and AVE are 1 by definition. They are not shown.
-        # ES: Un solo indicador no tiene consistencia interna: no se muestran.
-        out$reliability[single, c("alpha", "rhoA", "rhoC", "ave")] <- NA_real_
-
-        # McDonald's omega from a one-factor CFA per construct (optional).
-        # ES: Omega de McDonald de un AFC de un factor por constructo.
-        out$reliability$omega <- NA_real_
-        out$reliability$omega_reason <- NA_character_
-        if (isTRUE(options$omegaCfa)) {
-            for (k in which(!single)) {
-                vars <- unname(model$vmap[refl[[k]]$vars])
-                o <- .pl_omega_cfa(data[, vars, drop = FALSE], options$indicatorScale == "ordinal")
-                out$reliability$omega[k] <- o$value
-                out$reliability$omega_reason[k] <- o$reason
-            }
-        }
-
-        vcv <- fit$Estimates$Construct_VCV[rint, rint, drop = FALSE]
-        dimnames(vcv) <- list(rlab, rlab)
-        out$fl <- list(cor = vcv, sqrt_ave = stats::setNames(sqrt(out$reliability$ave), rlab))
+    alpha <- grab("alpha", cSEM::calculateRhoT(fit, .only_common_factors = FALSE))
+    # With an interaction cSEM cannot build the model-implied matrix
+    # calculateRhoC() relies on; rho_C is then computed from the
+    # loadings, (sum l)^2 / ((sum l)^2 + sum(1 - l^2)), which equals
+    # calculateRhoC() in linear models (test-interaction.R).
+    # ES: Con una interacción cSEM no puede armar la matriz implicada que
+    # usa calculateRhoC(); rho_C sale entonces de las cargas, igual que
+    # calculateRhoC() en modelos lineales.
+    rhoC <- if (isTRUE(model$nonlinear)) grab("rhoC", .pl_rhoC_loadings(fit, rint))
+            else grab("rhoC", cSEM::calculateRhoC(fit, .only_common_factors = FALSE))
+    ave <- grab("ave", cSEM::calculateAVE(fit, .only_common_factors = FALSE))
+    # rho_A is defined for PLS-PM weights (Dijkstra & Henseler, 2015):
+    # with another weighting approach it is not computed (1.2.0).
+    # ES: rho_A se define para los pesos de PLS-PM: con otro enfoque de
+    # ponderación no se calcula (1.2.0).
+    rhoA <- if (!is.null(options$weightApproach) && options$weightApproach != "pls") {
+        NULL
+    } else if (options$estimator == "plsc") {
+        fit$Estimates$Reliabilities
+    } else {
+        plsc <- .pl_build_syntax(blocks, paths, "plsc")
+        refit <- grab("rhoA", cSEM::csem(
+            .data = data, .model = plsc$syntax,
+            .PLS_modes = if (length(plsc$modes)) plsc$modes else NULL,
+            .disattenuate = TRUE, .PLS_weight_scheme_inner = options$innerScheme))
+        if (is.null(refit)) NULL else refit$Estimates$Reliabilities
     }
+    single <- vapply(refl, function(b) length(b$vars) == 1, TRUE)
+    out <- data.frame(construct = rlab, single = single,
+                      alpha = pick(alpha, rint), rhoA = pick(rhoA, rint),
+                      rhoC = pick(rhoC, rint), ave = pick(ave, rint),
+                      stringsAsFactors = FALSE)
+    # A single indicator has no internal consistency: alpha is NaN in cSEM
+    # and rho_C, rho_A and AVE are 1 by definition. They are not shown.
+    # ES: Un solo indicador no tiene consistencia interna: no se muestran.
+    out[single, c("alpha", "rhoA", "rhoC", "ave")] <- NA_real_
 
-    if (length(refl) >= 2) {
-        h <- grab("htmt", cSEM::calculateHTMT(fit, .only_common_factors = FALSE))
-        h2 <- grab("htmt2", cSEM::calculateHTMT(fit, .type_htmt = "htmt2", .only_common_factors = FALSE))
-        # Without inference cSEM returns the ratio in the lower triangle, in the
-        # order of the constructs of the fit.
-        # ES: Sin inferencia cSEM da la razón en el triángulo inferior, en el
-        # orden de los constructos del ajuste.
-        cell <- function(m, a, b) {
-            if (is.null(m)) return(NA_real_)
-            m <- if (is.list(m)) m$htmts else m
-            ia <- match(a, rownames(m))
-            ib <- match(b, rownames(m))
-            v <- if (ia > ib) m[ia, ib] else m[ib, ia]
-            if (is.finite(v)) v else NA_real_
+    # McDonald's omega from a one-factor CFA per construct (optional).
+    # ES: Omega de McDonald de un AFC de un factor por constructo.
+    out$omega <- NA_real_
+    out$omega_reason <- NA_character_
+    if (isTRUE(options$omegaCfa)) {
+        for (k in which(!single)) {
+            vars <- unname(model$vmap[refl[[k]]$vars])
+            o <- .pl_omega_cfa(data[, vars, drop = FALSE], options$indicatorScale == "ordinal")
+            out$omega[k] <- o$value
+            out$omega_reason[k] <- o$reason
         }
-        pairs <- utils::combn(seq_along(refl), 2)
-        out$htmt <- data.frame(
-            c1 = rlab[pairs[1, ]], c2 = rlab[pairs[2, ]],
-            htmt = vapply(seq_len(ncol(pairs)), function(k) cell(h, rint[pairs[1, k]], rint[pairs[2, k]]), 0),
-            htmt2 = vapply(seq_len(ncol(pairs)), function(k) cell(h2, rint[pairs[1, k]], rint[pairs[2, k]]), 0),
-            stringsAsFactors = FALSE)
     }
-
-    # VIF of formative indicators: the diagonal of the inverse of the
-    # indicator correlation matrix of each block, the matrix the model was
-    # estimated with. With continuous indicators it equals
-    # cSEM::calculateVIFModeB() (difference below 1e-15); with ordinal ones
-    # it uses the polychoric correlations, while calculateVIFModeB() would
-    # regress the raw category codes (Pearson), inconsistent with the model.
-    # ES: VIF de los indicadores formativos: la diagonal de la inversa de la
-    # matriz de correlaciones de cada bloque, la misma con que se estimó el
-    # modelo. Con indicadores continuos es igual a calculateVIFModeB(); con
-    # ordinales usa las policóricas, mientras que calculateVIFModeB()
-    # regresaría los códigos crudos (Pearson), inconsistente con el modelo.
-    if (length(form)) {
-        S <- fit$Estimates$Indicator_VCV
-        v <- lapply(form, function(b) {
-            if (length(b$vars) < 2) return(NULL)
-            ids <- unname(model$vmap[b$vars])
-            r <- grab("vif", diag(solve(S[ids, ids, drop = FALSE])))
-            if (is.null(r)) NULL else stats::setNames(r, ids)
-        })
-        names(v) <- vapply(form, `[[`, "", "label")
-        rows <- list()
-        for (b in form) for (x in b$vars) {
-            vb <- v[[b$label]]
-            value <- if (is.null(vb)) NA_real_ else vb[[model$vmap[[x]]]]
-            rows[[length(rows) + 1]] <- data.frame(construct = b$label, indicator = x,
-                                                   single = length(b$vars) == 1,
-                                                   vif = if (is.finite(value)) value else NA_real_,
-                                                   stringsAsFactors = FALSE)
-        }
-        out$vif <- do.call(rbind, rows)
-    }
-    out$errors <- errors
-    out$warnings <- unique(warnings)
     out
+}
+
+# Fornell-Larcker: construct correlations and the square root of the AVE.
+# ES: Fornell-Larcker: correlaciones entre constructos y raíz de la AVE.
+.pl_quality_fornell <- function(fit, reliability, model) {
+    rlab <- reliability$construct
+    rint <- unname(model$cmap[rlab])
+    vcv <- fit$Estimates$Construct_VCV[rint, rint, drop = FALSE]
+    dimnames(vcv) <- list(rlab, rlab)
+    list(cor = vcv, sqrt_ave = stats::setNames(sqrt(reliability$ave), rlab))
+}
+
+# HTMT and HTMT2, one row per pair of reflective constructs.
+# ES: HTMT y HTMT2, una fila por par de constructos reflectivos.
+.pl_quality_htmt <- function(fit, refl, model, grab) {
+    rlab <- vapply(refl, `[[`, "", "label")
+    rint <- unname(model$cmap[rlab])
+    h <- grab("htmt", cSEM::calculateHTMT(fit, .only_common_factors = FALSE))
+    h2 <- grab("htmt2", cSEM::calculateHTMT(fit, .type_htmt = "htmt2", .only_common_factors = FALSE))
+    # Without inference cSEM returns the ratio in the lower triangle, in the
+    # order of the constructs of the fit.
+    # ES: Sin inferencia cSEM da la razón en el triángulo inferior, en el
+    # orden de los constructos del ajuste.
+    cell <- function(m, a, b) {
+        if (is.null(m)) return(NA_real_)
+        m <- if (is.list(m)) m$htmts else m
+        ia <- match(a, rownames(m))
+        ib <- match(b, rownames(m))
+        v <- if (ia > ib) m[ia, ib] else m[ib, ia]
+        if (is.finite(v)) v else NA_real_
+    }
+    pairs <- utils::combn(seq_along(refl), 2)
+    data.frame(
+        c1 = rlab[pairs[1, ]], c2 = rlab[pairs[2, ]],
+        htmt = vapply(seq_len(ncol(pairs)), function(k) cell(h, rint[pairs[1, k]], rint[pairs[2, k]]), 0),
+        htmt2 = vapply(seq_len(ncol(pairs)), function(k) cell(h2, rint[pairs[1, k]], rint[pairs[2, k]]), 0),
+        stringsAsFactors = FALSE)
+}
+
+# VIF of formative indicators: the diagonal of the inverse of the
+# indicator correlation matrix of each block, the matrix the model was
+# estimated with. With continuous indicators it equals
+# cSEM::calculateVIFModeB() (difference below 1e-15); with ordinal ones
+# it uses the polychoric correlations, while calculateVIFModeB() would
+# regress the raw category codes (Pearson), inconsistent with the model.
+# ES: VIF de los indicadores formativos: la diagonal de la inversa de la
+# matriz de correlaciones de cada bloque, la misma con que se estimó el
+# modelo. Con indicadores continuos es igual a calculateVIFModeB(); con
+# ordinales usa las policóricas, mientras que calculateVIFModeB()
+# regresaría los códigos crudos (Pearson), inconsistente con el modelo.
+.pl_quality_vif <- function(fit, form, model, grab) {
+    S <- fit$Estimates$Indicator_VCV
+    v <- lapply(form, function(b) {
+        if (length(b$vars) < 2) return(NULL)
+        ids <- unname(model$vmap[b$vars])
+        r <- grab("vif", diag(solve(S[ids, ids, drop = FALSE])))
+        if (is.null(r)) NULL else stats::setNames(r, ids)
+    })
+    names(v) <- vapply(form, `[[`, "", "label")
+    rows <- list()
+    for (b in form) for (x in b$vars) {
+        vb <- v[[b$label]]
+        value <- if (is.null(vb)) NA_real_ else vb[[model$vmap[[x]]]]
+        rows[[length(rows) + 1]] <- data.frame(construct = b$label, indicator = x,
+                                               single = length(b$vars) == 1,
+                                               vif = if (is.finite(value)) value else NA_real_,
+                                               stringsAsFactors = FALSE)
+    }
+    do.call(rbind, rows)
 }
 
 # rho_C from the standardized loadings of each construct in ids.

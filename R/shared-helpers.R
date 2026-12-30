@@ -245,6 +245,16 @@
     NULL
 }
 
+# The key of a text that names the resampling: its jackknife version (_jk)
+# when the intervals come from the jackknife. Each version is a whole sentence
+# in texts.R, so translators see both; never replace a word in a translated
+# text (jamovi's audit of 1.3.1). sm: the summary of the resampling, or NULL.
+# ES: La clave de un texto que nombra el remuestreo: su versión jackknife (_jk)
+# cuando los intervalos vienen del jackknife. Cada versión es una frase entera
+# en texts.R, y el traductor ve las dos; nunca se cambia una palabra de un
+# texto ya traducido (auditoría de jamovi de la 1.3.1).
+.pl_jk <- function(key, sm) if (identical(sm$method, "jackknife")) paste0(key, "_jk") else key
+
 # Every result but the introduction and the internal caches: what stays hidden
 # until the model is complete.
 # ES: Todo resultado salvo la introducción y las cachés internas: lo que queda

@@ -12,6 +12,28 @@
 * The box is called *Contenido del reporte* in Spanish.
 * In R syntax, `showHelp` replaces `showExplanations` and `showGuides`.
 
+## jamovi's audit of 1.3.1
+
+* **Saved scores of higher-order constructs.** *Construct scores*, in the Save
+  box, left out the columns of the higher-order constructs without a word; it now
+  saves one column per construct, with either two-stage approach. If you saved
+  scores of a model with higher-order constructs with an earlier version, save
+  them again to get the missing columns. The other columns were right.
+* **Plots keep their place when a setting is not valid.** The importance-performance
+  maps and the ceiling plots no longer disappear while a range or a number of
+  permutations is being typed. The table says "Not computable" in every row and a
+  notice gives the reason.
+* **Options panel.** The settings of the path diagram are now directly in *Plots*,
+  in two columns. *Model Comparison* has its own box, with the paths left out of
+  the competing model, which CVPAT also uses. No option changes its name, so saved
+  analyses open as before.
+* **PLSpredict.** The table and its guide say that LM is fitted with an intercept.
+* *About your choices* is off by default.
+* Each sentence that names the jackknife is a text of its own instead of the
+  bootstrap sentence with a word replaced after the translation.
+* Internal: the longest functions are split into one builder per section. The
+  estimates do not change.
+
 # PLSsemLab 1.3.1
 
 Corrections to the interpretation and to the path diagram. The estimates do not

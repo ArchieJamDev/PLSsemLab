@@ -1,4 +1,28 @@
-# PLSsemLab (next version)
+# PLSsemLab 1.3.2
+
+The combined importance-performance map (cIPMA), corrections from jamovi's audit
+of 1.3.1 and one option for the help texts. The estimates do not change. If you saved the scores of a model with higher-order
+constructs, save them again: their columns were missing.
+
+## Combined importance-performance map (cIPMA)
+
+* **Combined importance-performance map (cIPMA)** (Hauff et al., 2024), a new
+  section with its own box. You set the target level of the outcome (0-100) and
+  the report gives, for every construct with an effect on it: importance and
+  performance (IPMA), d and p (NCA), the level needed to reach the target and
+  the percentage of cases below it. The map draws the necessary constructs as
+  hollow bubbles, as large as that percentage, and the interpretation orders
+  them by the cases they hold back and names those the IPMA alone would pass
+  over. Optional bottleneck tables in actual 0-100 scores show other levels.
+  * It uses the scale range of the IPMA box and the permutations and ceiling line
+    of the NCA box; the p values are those of the NCA section, computed once.
+  * Two differences from the article, stated in the report: the ceiling line is
+    the one you choose (CR-FDH by default; the article's example uses CE-FDH),
+    and constructs whose only effect is indirect are tested too, as exploratory.
+  * The report sets no cut-off between "many" and "few" cases below the level:
+    the article gives none.
+
+## Help texts
 
 * **Help texts** (*Ayudas* in Spanish), in *Report Content*, is now the one
   option for the fixed texts of the report, those that do not change with the
@@ -11,6 +35,28 @@
 * *About your choices* has its own option and no longer depends on another one.
 * The box is called *Contenido del reporte* in Spanish.
 * In R syntax, `showHelp` replaces `showExplanations` and `showGuides`.
+
+## jamovi's audit of 1.3.1
+
+* **Saved scores of higher-order constructs.** *Construct scores*, in the Save
+  box, left out the columns of the higher-order constructs without a word; it now
+  saves one column per construct, with either two-stage approach. If you saved
+  scores of a model with higher-order constructs with an earlier version, save
+  them again to get the missing columns. The other columns were right.
+* **Plots keep their place when a setting is not valid.** The importance-performance
+  maps and the ceiling plots no longer disappear while a range or a number of
+  permutations is being typed. The table says "Not computable" in every row and a
+  notice gives the reason.
+* **Options panel.** The settings of the path diagram are now directly in *Plots*,
+  in two columns. *Model Comparison* has its own box, with the paths left out of
+  the competing model, which CVPAT also uses. No option changes its name, so saved
+  analyses open as before.
+* **PLSpredict.** The table and its guide say that LM is fitted with an intercept.
+* *About your choices* is off by default.
+* Each sentence that names the jackknife is a text of its own instead of the
+  bootstrap sentence with a word replaced after the translation.
+* Internal: the longest functions are split into one builder per section. The
+  estimates do not change.
 
 # PLSsemLab 1.3.1
 

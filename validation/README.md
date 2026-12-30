@@ -64,14 +64,23 @@ effect sizes, CR-FDH accuracy, both bottleneck tables and the permuted
 effect sizes and p values with the package's own permutations (its offsets
 are read with a trace on its internal `p_test`). Three scenarios: corporate
 reputation, cSEM's satisfaction data and 300 random data sets with heavy
-ties; 135 checks and 23 897 values, largest difference 4.9e-16 (bottlenecks
-within 0.05: the package prints one decimal).
+ties; largest difference 7.4e-16 (bottlenecks within 0.05: the package prints
+one decimal).
+
+The combined map (cIPMA; Hauff et al., 2024) is checked in the same script: the
+level needed for a target, in actual 0-100 scores, and the percentage of cases
+strictly below it, against the package's bottleneck tables in actual values and
+in percentiles, for the module's table on corporate reputation (both ceilings)
+and for 200 random data sets with a random target. Both agree within the
+decimals the package prints (three for levels, one for percentages). The
+article's own example (e-book readers, 174 cases) cannot be repeated: its data
+are not published with it. In all: 143 checks and 24 717 values.
 
 Permutations often rebuild the same peers, so many permuted effects equal
 the observed one exactly. The module counts those ties as "at least as
 large" with a tolerance of 1e-10; the package compares raw floating-point
 values, and rounding noise drops some ties, so its own p can be lower (by up
-to 0.08 in the random data sets with very few distinct values; 0.012 on
+to 0.08 in the random data sets with very few distinct values; 0.022 on
 corporate reputation). The script reports that difference as an informative
 row and checks the module's p against the p computed from the package's
 permuted effects with the ties counted. The module's own p values (its own
@@ -101,8 +110,10 @@ error si una verificación falla.
   (0.0854) y queda como fila orientativa con esa nota.
 - `nca_equivalence.R`: el NCA del módulo frente a `NCA::nca_analysis()`:
   puntuaciones 0-100, tamaños del efecto, precisión, cuellos de botella y
-  valores p con las mismas permutaciones del paquete; 135 verificaciones y
-  23 897 valores, diferencia máxima 4.9e-16. El módulo cuenta como empates
+  valores p con las mismas permutaciones del paquete, y el nivel necesario y el
+  porcentaje de casos por debajo del mapa combinado (cIPMA); 143 verificaciones
+  y 24 717 valores, diferencia máxima 7.4e-16 (salvo los decimales que imprime
+  el paquete en los cuellos de botella). El módulo cuenta como empates
   los efectos permutados iguales al observado (tolerancia 1e-10); el paquete
   pierde algunos por ruido de redondeo, así que su propio p puede ser menor
   (hasta 0.08 con datos de muy pocos valores distintos), lo que queda como

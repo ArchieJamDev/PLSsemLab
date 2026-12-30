@@ -236,6 +236,9 @@
     # the data; only higher-order constructs rule it out
     # ES: el multigrupo admite interacciones; solo lo descarta el orden superior
     if (section == "mga") return(if (isTRUE(has_hoc)) "mga_hoc")
+    # the combined map needs what the IPMA needs and gives the same reasons
+    # ES: el mapa combinado necesita lo mismo que el IPMA y da sus motivos
+    if (section == "cipma") section <- "ipma"
     if (section %in% c("ipma", "nca")) {
         if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
         if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))
@@ -245,12 +248,23 @@
     NULL
 }
 
+# The key of a text that names the resampling: its jackknife version (_jk)
+# when the intervals come from the jackknife. Each version is a whole sentence
+# in texts.R, so translators see both; never replace a word in a translated
+# text (jamovi's audit of 1.3.1). sm: the summary of the resampling, or NULL.
+# ES: La clave de un texto que nombra el remuestreo: su versión jackknife (_jk)
+# cuando los intervalos vienen del jackknife. Cada versión es una frase entera
+# en texts.R, y el traductor ve las dos; nunca se cambia una palabra de un
+# texto ya traducido (auditoría de jamovi de la 1.3.1).
+.pl_jk <- function(key, sm) if (identical(sm$method, "jackknife")) paste0(key, "_jk") else key
+
 # Every result but the introduction and the internal caches: what stays hidden
 # until the model is complete.
 # ES: Todo resultado salvo la introducción y las cachés internas: lo que queda
 # oculto hasta que el modelo esté completo.
 .PL_REPORT <- c("keySummary", "bootStatus", "bootSummary", "choicesGuide", "measurementSection", "structuralSection",
-                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection", "mgaSection",
+                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection",
+                "cipmaSection", "mgaSection",
                 "plotsSection", "interpretation", "reproducibility", "reproducibilityCode")
 
 .pl_notice_before <- function(group, options, before, content, type = jmvcore::NoticeType$INFO) {
@@ -270,7 +284,7 @@
 # -----------------------------------------------------------------------------
 # .pl_out_of_limits() and .pl_limits_reason()
 #
-# Input: section - "boot", "fit", "predict", "nca" or "mga"; options - the
+# Input: section - "boot", "fit", "predict", "nca", "cipma" or "mga"; options - the
 #   analysis options; txt - function(section, key) of the report texts.
 # Output: .pl_out_of_limits() gives the names of that section's numbers that
 #   are outside their limits (empty when all are valid); .pl_limits_reason(),
@@ -290,6 +304,7 @@
     fit = list(fitReps = c(99, 100000), fitLevel = c(0.8, 0.999)),
     predict = list(predictFolds = c(2, 20), predictReps = c(1, 100)),
     nca = list(ncaPerm = c(99, 100000)),
+    cipma = list(cipmaLevel = c(1, 100), ncaPerm = c(99, 100000)),
     mga = list(mgaPerm = c(99, 100000), mgaBoot = c(99, 100000)))
 
 .pl_out_of_limits <- function(section, options) {

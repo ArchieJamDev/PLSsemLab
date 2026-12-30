@@ -110,7 +110,9 @@ test_that("the comparison with LM uses the MAE when the errors are asymmetric", 
     expect_true(all(tab$metric == ifelse(abs(tab$skew) > 1, "MAE", "RMSE")))
     better <- ifelse(tab$metric == "MAE", tab$maePls < tab$maeLm, tab$rmsePls < tab$rmseLm)
     expect_equal(tab$lower, ifelse(better, "PLS", "LM"))
-    expect_true(all(c("metric", "q2") %in% names(a$results$predictSection$predict$notes)))
+    expect_true(all(c("metric", "q2", "lm") %in% names(a$results$predictSection$predict$notes)))
+    expect_match(a$results$predictSection$predict$notes$lm$note, "fitted with an intercept")
+    expect_match(a$results$predictSection$predictGuide$content, "a linear regression, with an intercept, of each indicator")
     # 250 cases, 10 folds: 25 per fold and 225 training cases for 5 predictors of LM
     # ES: 250 casos, 10 particiones: 25 por partición, 225 de entrenamiento
     expect_false("small" %in% names(a$results$predictSection$predict$notes))

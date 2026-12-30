@@ -44,9 +44,11 @@ test_that("IPMA warns without the bootstrap and tests importance with it", {
 })
 
 # Hidden when the definition rules it out; kept, with its reason, when the data
-# fail; plots without their data never show as empty frames.
+# or a setting fail: a value that is invalid for a moment while the user types
+# must not make the maps come and go (jamovi's audit of 1.3.1).
 # ES: Oculta cuando la definición lo descarta; con su motivo cuando fallan los
-# datos; los gráficos sin datos nunca salen como recuadros vacíos.
+# datos o un ajuste: un valor no válido por un momento, mientras se escribe, no
+# debe hacer que los mapas aparezcan y desaparezcan (auditoría de la 1.3.1).
 test_that("IPMA is hidden when it cannot apply and keeps its table when the data fail", {
     a <- runPlssem(corpRepData(), simpleModel(), ipma = TRUE, estimator = "plsc")
     expect_false(a$results$ipmaSection$ipmaTable$visible)
@@ -60,5 +62,9 @@ test_that("IPMA is hidden when it cannot apply and keeps its table when the data
     bad <- runPlssem(corpRepData(), simpleModel(), ipma = TRUE, ipmaRange = "manual", ipmaMin = 3, ipmaMax = 3)
     expect_true(bad$results$ipmaSection$ipmaTable$visible)
     expect_true("reason" %in% names(bad$results$ipmaSection$ipmaTable$notes))
-    expect_false(bad$results$ipmaSection$ipmaPlots$visible)
+    expect_true(all(bad$results$ipmaSection$ipmaTable$asDF$quadrant == "Not computable"))
+    expect_true(bad$results$ipmaSection$ipmaPlots$visible)
+    expect_true(all(vapply(bad$results$ipmaSection$ipmaPlots$items, function(i) i$visible, TRUE)))
+    expect_true(any(grepl("maximum of the scale must be larger", noticesOf(bad))))
+    expect_match(bad$results$interpretation$content, "was not computed")
 })

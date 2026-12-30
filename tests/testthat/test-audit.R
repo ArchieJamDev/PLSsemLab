@@ -145,6 +145,7 @@ test_that("the IPMA quadrant is one translatable sentence, also when not signifi
 test_that("the reading guides are off by default and plot settings wait for their plot", {
     opts <- get("plssemOptions", envir = asNamespace("PLSsemLab"))$new()
     expect_false(opts$showHelp)
+    expect_false(opts$showChoicesGuide)
     skip_if_not_installed("yaml")
     ui <- yaml::read_yaml(testthat::test_path("..", "..", "jamovi", "plssem.u.yaml"))
     flat <- function(x) if (is.list(x)) c(list(x), unlist(lapply(x, flat), recursive = FALSE)) else list()
@@ -452,4 +453,45 @@ test_that("the confidence level is checked for the jackknife, the number of resa
     expect_null(reason("boot", list(resampleMethod = "jackknife", bootReps = 5, ciLevel = 0.95), limitText))
     expect_length(reason("boot", list(resampleMethod = "jackknife", bootReps = 5, ciLevel = 95), limitText), 1)
     expect_length(reason("boot", list(resampleMethod = "bootstrap", bootReps = 5, ciLevel = 95), limitText), 2)
+})
+
+# -----------------------------------------------------------------------------
+# jamovi's audit of 1.3.1 (2026-12-24): the options panel and the texts that
+# name the resampling.
+# ES: Auditoría de jamovi de la 1.3.1: el panel de opciones y los textos que
+# nombran el remuestreo.
+# -----------------------------------------------------------------------------
+test_that("no collapse box sits inside another, and the model comparison has its own", {
+    path <- testthat::test_path("..", "..", "jamovi", "plssem.u.yaml")
+    skip_if_not(file.exists(path))
+    u <- readLines(path, warn = FALSE)
+    boxes <- grep("type: CollapseBox", u)
+    expect_true(all(grepl("^  - type: CollapseBox", u[boxes])))
+    box_of <- function(name) {
+        k <- grep(paste0("name: ", name, "$"), u)
+        sub("^ *label: ", "", u[max(boxes[boxes < k]) + 1])
+    }
+    expect_equal(box_of("compareRun"), "Model Comparison")
+    expect_equal(box_of("cvpatDrop"), "Model Comparison")
+    expect_equal(box_of("predictRun"), "Prediction")
+    expect_equal(box_of("diagramLayout"), "Plots")
+})
+
+test_that("every text that names the jackknife is a sentence of its own", {
+    skip_if_not(dir.exists(testthat::test_path("..", "..", "R")))
+    src <- unlist(lapply(list.files(testthat::test_path("..", "..", "R"), "[.]R$", full.names = TRUE), readLines, warn = FALSE))
+    expect_false(any(grepl('sub("bootstrap"', src, fixed = TRUE)))
+    # each key asked for with .pl_jk() exists in both versions
+    # ES: cada clave pedida con .pl_jk() existe en sus dos versiones
+    keys <- unique(unlist(regmatches(src, gregexpr('(?<=[.]pl_jk[(]")[a-z0-9_]+', src, perl = TRUE))))
+    expect_gt(length(keys), 20)
+    text_of <- function(key) grep(paste0("^ +", key, " = [.][(]"), src, value = TRUE)
+    for (k in keys) {
+        expect_gte(length(text_of(k)), 1)
+        expect_match(text_of(paste0(k, "_jk")), "jackknife|leave-one-out", info = k)
+    }
+    jk <- PLSsemLab:::.pl_jk
+    expect_equal(jk("med", NULL), "med")
+    expect_equal(jk("med", list(method = "bootstrap")), "med")
+    expect_equal(jk("med", list(method = "jackknife")), "med_jk")
 })

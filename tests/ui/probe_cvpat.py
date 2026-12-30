@@ -1,7 +1,7 @@
-# Prediction box in a real jamovi (docker): two reflective constructs (A, B),
+# Prediction and Model Comparison boxes in a real jamovi (docker): two reflective constructs (A, B),
 # the path Construct 1 -> Construct 2, then the path supplier of the
-# Prediction box must offer it and let it move to the competing model.
-# ES: Caja Predicción en un jamovi real: dos constructos reflectivos, la ruta
+# Model Comparison box must offer it and let it move to the competing model.
+# ES: Cajas Predicción y Comparación de modelos en un jamovi real: dos constructos reflectivos, la ruta
 # Construct 1 -> Construct 2, y el supplier de rutas debe ofrecerla y dejarla
 # pasar al modelo competidor.
 import json, re, sys, time
@@ -97,6 +97,8 @@ with sync_playwright() as p:
     state(opts, page, "c3-prediction-open")
     step("tick Run PLSpredict and CVPAT", lambda: opts.get_by_text("Run PLSpredict and CVPAT", exact=True).first.click(timeout=5000))
     time.sleep(3)
+    step("open Model Comparison", lambda: opts.get_by_text("Model Comparison", exact=True).first.click(timeout=5000))
+    time.sleep(4)
     step("select the path in the path supplier", lambda: visible_item(opts, "Construct 1 \u2192 Construct 2").click(timeout=5000))
     vis = [i for i in range(transfer.count()) if transfer.nth(i).is_visible()]
     log.append(f"visible transfers: {vis}")

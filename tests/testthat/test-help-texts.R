@@ -19,7 +19,7 @@ test_that("Help texts is one checkbox of Report Content, off by default", {
 
 test_that("every guide block follows Help texts, and the choices have their own option", {
   r <- paste(read_jamovi("plssem.r.yaml"), collapse = "\n")
-  expect_equal(lengths(regmatches(r, gregexpr("Guide\n +title: [^\n]+\n +type: Text\n +visible: \\(showHelp", r))), 16)
+  expect_equal(lengths(regmatches(r, gregexpr("Guide\n +title: [^\n]+\n +type: Text\n +visible: \\(showHelp", r))), 17)
   expect_match(r, "visible: \\(showChoicesGuide\\)")
   # The introduction says what is missing, so its block is always there.
   # ES: la introducción dice qué falta, así que su bloque siempre está.
@@ -75,7 +75,7 @@ test_that("the prose results are native Text with Markdown, no HTML", {
   for (nm in c("intro", "keySummary", "bootStatus", "choicesGuide", "modelGuide", "measurementGuide",
                "reliabilityGuide", "htmtGuide", "vifGuide", "hocGuide", "pathsGuide", "structuralGuide",
                "mediationGuide", "moderationGuide", "fitGuide", "predictGuide", "compareGuide", "ipmaGuide",
-               "ncaGuide", "mgaGuide", "interpretation", "reproducibility"))
+               "ncaGuide", "cipmaGuide", "mgaGuide", "interpretation", "reproducibility"))
     expect_equal(type_of(nm), "Text", info = nm)
   # The state caches stay Html: they hold data, not prose.
   expect_equal(type_of("cacheStore"), "Html")
@@ -87,7 +87,7 @@ test_that("the prose results are native Text with Markdown, no HTML", {
 })
 
 test_that("the prose of a run is Markdown", {
-  a <- runPlssem(corpRepData(), simpleModel())
+  a <- runPlssem(corpRepData(), simpleModel(), showChoicesGuide = TRUE)
   for (x in list(a$results$keySummary$content, a$results$interpretation$content,
                  a$results$choicesGuide$content))
     expect_false(grepl("<p>|<strong>|<li>|<ul>|<h3>|<div>", x))

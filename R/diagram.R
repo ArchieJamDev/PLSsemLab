@@ -42,12 +42,37 @@
     # ES: El nombre del nodo lleva su R² (semPlot dibuja el nombre).
     node <- stats::setNames(vapply(lab, function(x)
         if (!is.null(r2v[x]) && is.finite(r2v[x])) paste0(x, "\nR\u00b2 = ", formatC(r2v[[x]], format = "f", digits = digits)) else x, ""), lab)
-    sig_of <- function(name, tab) {
-        if (is.null(sm) || is.null(sm[[tab]])) return(NA)
-        r <- sm[[tab]][sm[[tab]]$name == name, , drop = FALSE]
-        if (nrow(r) != 1 || !is.finite(r$lower)) return(NA)
-        r$lower > 0 || r$upper < 0
-    }
+    sig_of <- function(name, tab) .pl_sem_sig(sm, name, tab)
+    drawn <- .pl_sem_pars(node, loadings, paths, model, hocs, hocq, sig_of, indicators)
+    pars <- drawn$pars
+    man_u <- unique(drawn$manifest)
+    mods <- .pl_sem_mods(node, paths, model, sig_of)
+    # formative indicators are exogenous (they point to their construct)
+    # ES: los indicadores formativos son exógenos (apuntan a su constructo)
+    man_exo <- man_u %in% pars$lhs[pars$kind == "weight"]
+    vars <- data.frame(name = c(man_u, unname(node)),
+                       manifest = c(rep(TRUE, length(man_u)), rep(FALSE, length(node))),
+                       exogenous = c(man_exo, !(names(node) %in% paths$to[!grepl(.PL_X, paths$from, fixed = TRUE)])),
+                       stringsAsFactors = FALSE)
+    c(list(vars = vars, pars = pars, mods = mods, caption = caption),
+      .pl_sem_places(node, blocks_all, paths, r2, hocs, pars, mods, vars),
+      list(n_ind = length(man_u), boot = !is.null(sm)))
+}
+
+# TRUE when the interval of one estimate excludes 0; NA without the bootstrap.
+# ES: TRUE cuando el intervalo de una estimación excluye 0; NA sin bootstrap.
+.pl_sem_sig <- function(sm, name, tab) {
+    if (is.null(sm) || is.null(sm[[tab]])) return(NA)
+    r <- sm[[tab]][sm[[tab]]$name == name, , drop = FALSE]
+    if (nrow(r) != 1 || !is.finite(r$lower)) return(NA)
+    r$lower > 0 || r$upper < 0
+}
+
+# The arrows of the diagram (loadings, weights, paths, links of the
+# higher-order constructs) and the names of the indicators drawn.
+# ES: Las flechas del diagrama (cargas, pesos, rutas, vínculos del orden
+# superior) y los nombres de los indicadores dibujados.
+.pl_sem_pars <- function(node, loadings, paths, model, hocs, hocq, sig_of, indicators) {
     pars <- list()
     add <- function(lhs, rhs, est, kind, sig = NA)
         pars[[length(pars) + 1]] <<- data.frame(lhs = lhs, rhs = rhs, est = est, kind = kind, sig = sig,
@@ -73,26 +98,6 @@
     for (k in seq_len(nrow(simple)))
         add(node[[simple$from[k]]], node[[simple$to[k]]], simple$estimate[k], "path",
             sig_of(paste(model$cmap[[simple$to[k]]], "~", model$cmap[[simple$from[k]]]), "paths"))
-    # A moderation is drawn as researchers draw it: an arrow from the
-    # moderator to the middle of the path it moderates (predictor ->
-    # outcome), labelled with the coefficient of the interaction term. The
-    # term itself is not a node. In "A × B" the first construct is the
-    # predictor and the second the moderator, as in the moderation table.
-    # semPlot draws arrows only between nodes, so these arrows are added
-    # over its drawing (see .pl_plot_sem).
-    # ES: Una moderación se dibuja como la dibujan los investigadores: una
-    # flecha del moderador al centro de la ruta que modera, con el
-    # coeficiente del término de interacción. El término no es un nodo.
-    inter <- paths[grepl(.PL_X, paths$from, fixed = TRUE), , drop = FALSE]
-    mods <- data.frame(pred = character(0), mod = character(0), out = character(0), est = numeric(0),
-                       sig = logical(0), stringsAsFactors = FALSE)
-    for (k in seq_len(nrow(inter))) {
-        parts <- strsplit(inter$from[k], .PL_X, fixed = TRUE)[[1]]
-        mods <- rbind(mods, data.frame(pred = node[[parts[1]]], mod = node[[parts[2]]], out = node[[inter$to[k]]],
-                                       est = inter$estimate[k],
-                                       sig = sig_of(paste(model$cmap[[inter$to[k]]], "~", model$cmap[[inter$from[k]]]), "paths"),
-                                       stringsAsFactors = FALSE))
-    }
     for (h in hocs) {
         hh <- model$m2$hmap[[h$label]]
         for (cpt in h$components) {
@@ -106,15 +111,37 @@
     }
     pars <- if (length(pars)) do.call(rbind, pars) else
         data.frame(lhs = character(0), rhs = character(0), est = numeric(0), kind = character(0), sig = logical(0))
-    endo <- unique(simple$to)
-    man_u <- unique(man)
-    # formative indicators are exogenous (they point to their construct)
-    # ES: los indicadores formativos son exógenos (apuntan a su constructo)
-    man_exo <- man_u %in% pars$lhs[pars$kind == "weight"]
-    vars <- data.frame(name = c(man_u, unname(node)),
-                       manifest = c(rep(TRUE, length(man_u)), rep(FALSE, length(node))),
-                       exogenous = c(man_exo, !(names(node) %in% endo)),
-                       stringsAsFactors = FALSE)
+    list(pars = pars, manifest = man)
+}
+
+# A moderation is drawn as researchers draw it: an arrow from the
+# moderator to the middle of the path it moderates (predictor ->
+# outcome), labelled with the coefficient of the interaction term. The
+# term itself is not a node. In "A × B" the first construct is the
+# predictor and the second the moderator, as in the moderation table.
+# semPlot draws arrows only between nodes, so these arrows are added
+# over its drawing (see .pl_plot_sem).
+# ES: Una moderación se dibuja como la dibujan los investigadores: una
+# flecha del moderador al centro de la ruta que modera, con el
+# coeficiente del término de interacción. El término no es un nodo.
+.pl_sem_mods <- function(node, paths, model, sig_of) {
+    inter <- paths[grepl(.PL_X, paths$from, fixed = TRUE), , drop = FALSE]
+    mods <- data.frame(pred = character(0), mod = character(0), out = character(0), est = numeric(0),
+                       sig = logical(0), stringsAsFactors = FALSE)
+    for (k in seq_len(nrow(inter))) {
+        parts <- strsplit(inter$from[k], .PL_X, fixed = TRUE)[[1]]
+        mods <- rbind(mods, data.frame(pred = node[[parts[1]]], mod = node[[parts[2]]], out = node[[inter$to[k]]],
+                                       est = inter$estimate[k],
+                                       sig = sig_of(paste(model$cmap[[inter$to[k]]], "~", model$cmap[[inter$from[k]]]), "paths"),
+                                       stringsAsFactors = FALSE))
+    }
+    mods
+}
+
+# Where each node goes, in the three layouts (left to right, top to bottom,
+# circle), and the size of the grid.
+# ES: Dónde va cada nodo en las tres disposiciones y el tamaño de la rejilla.
+.pl_sem_places <- function(node, blocks_all, paths, r2, hocs, pars, mods, vars) {
     # layout paths: the user's, plus each lower-order construct before its
     # higher-order construct
     # ES: rutas de la disposición: las del usuario y cada constructo de orden
@@ -145,9 +172,8 @@
     tb <- .pl_sem_tree(arr, links, mods, ind, .PL_TREE_TB)
     ci <- .pl_sem_circle(arr, ind)
     at <- function(v) unname(v[vars$name])
-    list(vars = vars, pars = pars, mods = mods, caption = caption, x = at(lr$along), y = at(lr$across),
-         x_tb = -at(tb$across), y_tb = -at(tb$along), x_c = at(ci$x), y_c = at(ci$y),
-         n_layers = layers, n_rows = rows, n_ind = length(unique(man)), boot = !is.null(sm))
+    list(x = at(lr$along), y = at(lr$across), x_tb = -at(tb$across), y_tb = -at(tb$along),
+         x_c = at(ci$x), y_c = at(ci$y), n_layers = layers, n_rows = rows)
 }
 
 # A semPlotModel from the state; slots are filled by name so that a semPlot

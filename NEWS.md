@@ -1,4 +1,10 @@
-# PLSsemLab (next version)
+# PLSsemLab 1.3.2
+
+Corrections from jamovi's audit of 1.3.1 and one option for the help texts. The
+estimates do not change. If you saved the scores of a model with higher-order
+constructs, save them again: their columns were missing.
+
+## Help texts
 
 * **Help texts** (*Ayudas* in Spanish), in *Report Content*, is now the one
   option for the fixed texts of the report, those that do not change with the

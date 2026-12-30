@@ -12,9 +12,11 @@ library (checked at library.jamovi.org on 2026-11-30); the reviewed version
 was 1.0.0. 1.3.0 (interpretation block, diagram, hidden
 sections, minApp 28.14.0) released 2026-12-21, DOI 10.5281/zenodo.25507342.
 1.3.1 (HTMT bound of negative pairs, IPMA/NCA/MICOM readings, diagram without
-crossings, limits checked by the module) is the latest version, prepared for
-release on 2026-12-24; its .jmo comes from the pre-release
+crossings, limits checked by the module) released 2026-12-24, DOI
+10.5281/zenodo.25606720; its .jmo came from the pre-release
 dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
+1.3.2 (jamovi's audit of 1.3.1, one option for the help texts) is prepared on
+2026-12-30, not released yet.
 
 ## Goal of v1
 

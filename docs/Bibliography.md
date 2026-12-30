@@ -256,6 +256,11 @@ Dul, J., van der Laan, E., & Kuik, R. (2020). A statistical significance test
 for necessary condition analysis. *Organizational Research Methods, 23*(2),
 385–395. https://doi.org/10.1177/1094428118795272
 
+Hauff, S., Richter, N. F., Sarstedt, M., & Ringle, C. M. (2024). Importance
+and performance in PLS-SEM and NCA: Introducing the combined
+importance-performance map analysis (cIPMA). *Journal of Retailing and Consumer
+Services, 78*, 103723. https://doi.org/10.1016/j.jretconser.2024.103723
+
 Richter, N. F., Hauff, S., Ringle, C. M., Sarstedt, M., Kolev, A. E., &
 Schubring, S. (2023). How to apply necessary condition analysis in PLS-SEM.
 In H. Latan, J. F. Hair, Jr., & R. Noonan (Eds.), *Partial least squares path
@@ -266,6 +271,11 @@ Richter, N. F., Schubring, S., Hauff, S., Ringle, C. M., & Sarstedt, M.
 (2020). When predictors of outcomes are necessary: Guidelines for the
 combined use of PLS-SEM and NCA. *Industrial Management & Data Systems,
 120*(12), 2243–2267. https://doi.org/10.1108/IMDS-11-2019-0638
+
+Sarstedt, M., Richter, N. F., Hauff, S., & Ringle, C. M. (2024). Combined
+importance-performance map analysis (cIPMA) in partial least squares structural
+equation modeling (PLS-SEM): A SmartPLS 4 tutorial. *Journal of Marketing
+Analytics, 12*(4), 746–760. https://doi.org/10.1057/s41270-024-00325-y
 
 ## Multigroup analysis
 

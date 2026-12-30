@@ -1,8 +1,26 @@
 # PLSsemLab 1.3.2
 
-Corrections from jamovi's audit of 1.3.1 and one option for the help texts. The
-estimates do not change. If you saved the scores of a model with higher-order
+The combined importance-performance map (cIPMA), corrections from jamovi's audit
+of 1.3.1 and one option for the help texts. The estimates do not change. If you saved the scores of a model with higher-order
 constructs, save them again: their columns were missing.
+
+## Combined importance-performance map (cIPMA)
+
+* **Combined importance-performance map (cIPMA)** (Hauff et al., 2024), a new
+  section with its own box. You set the target level of the outcome (0-100) and
+  the report gives, for every construct with an effect on it: importance and
+  performance (IPMA), d and p (NCA), the level needed to reach the target and
+  the percentage of cases below it. The map draws the necessary constructs as
+  hollow bubbles, as large as that percentage, and the interpretation orders
+  them by the cases they hold back and names those the IPMA alone would pass
+  over. Optional bottleneck tables in actual 0-100 scores show other levels.
+  * It uses the scale range of the IPMA box and the permutations and ceiling line
+    of the NCA box; the p values are those of the NCA section, computed once.
+  * Two differences from the article, stated in the report: the ceiling line is
+    the one you choose (CR-FDH by default; the article's example uses CE-FDH),
+    and constructs whose only effect is indirect are tested too, as exploratory.
+  * The report sets no cut-off between "many" and "few" cases below the level:
+    the article gives none.
 
 ## Help texts
 

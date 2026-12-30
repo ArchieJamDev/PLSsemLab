@@ -84,9 +84,12 @@ why, what it means and what to do next, in English and Spanish.
 
 ## New in 1.3.2
 
-The latest version: corrections from jamovi's audit of 1.3.1. The estimates do
-not change.
+The latest version: a new map and corrections from jamovi's audit of 1.3.1. The
+estimates do not change.
 
+- **Combined importance-performance map (cIPMA):** importance, performance and
+  necessity on one map (Hauff et al., 2024), with the level each construct needs
+  for the target you set and the percentage of cases below it.
 - **Saved scores of higher-order constructs:** their columns were missing. If
   you saved the scores of such a model, save them again.
 - **IPMA and NCA plots** keep their place when a setting is not valid, and the
@@ -228,9 +231,12 @@ configural, métrica y escalar de los constructos reflectivos con un AFC
 multigrupo, PLS-MGA y prueba de permutación); y el código R equivalente de
 cada análisis.
 
-**Novedades de la 1.3.2, la última versión:** correcciones de la auditoría de
-jamovi a la 1.3.1. Las estimaciones no cambian.
+**Novedades de la 1.3.2, la última versión:** un mapa nuevo y correcciones de la
+auditoría de jamovi a la 1.3.1. Las estimaciones no cambian.
 
+- **Mapa importancia-desempeño combinado (cIPMA):** importancia, desempeño y
+  necesidad en un solo mapa (Hauff et al., 2024), con el nivel que necesita cada
+  constructo para el objetivo que usted fija y el porcentaje de casos por debajo.
 - **Puntuaciones guardadas de los constructos de orden superior:** faltaban sus
   columnas. Si guardó las puntuaciones de un modelo así, guárdelas de nuevo.
 - **Gráficos del IPMA y del NCA:** conservan su lugar cuando un ajuste no es

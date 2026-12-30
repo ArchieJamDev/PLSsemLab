@@ -236,6 +236,9 @@
     # the data; only higher-order constructs rule it out
     # ES: el multigrupo admite interacciones; solo lo descarta el orden superior
     if (section == "mga") return(if (isTRUE(has_hoc)) "mga_hoc")
+    # the combined map needs what the IPMA needs and gives the same reasons
+    # ES: el mapa combinado necesita lo mismo que el IPMA y da sus motivos
+    if (section == "cipma") section <- "ipma"
     if (section %in% c("ipma", "nca")) {
         if (!is.null(options$weightApproach) && options$weightApproach != "pls") return(paste0(section, "_approach"))
         if (identical(options$estimator, "plsc")) return(paste0(section, "_plsc"))
@@ -260,7 +263,8 @@
 # ES: Todo resultado salvo la introducción y las cachés internas: lo que queda
 # oculto hasta que el modelo esté completo.
 .PL_REPORT <- c("keySummary", "bootStatus", "bootSummary", "choicesGuide", "measurementSection", "structuralSection",
-                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection", "mgaSection",
+                "fitSection", "predictSection", "compareSection", "ipmaSection", "ncaSection",
+                "cipmaSection", "mgaSection",
                 "plotsSection", "interpretation", "reproducibility", "reproducibilityCode")
 
 .pl_notice_before <- function(group, options, before, content, type = jmvcore::NoticeType$INFO) {
@@ -280,7 +284,7 @@
 # -----------------------------------------------------------------------------
 # .pl_out_of_limits() and .pl_limits_reason()
 #
-# Input: section - "boot", "fit", "predict", "nca" or "mga"; options - the
+# Input: section - "boot", "fit", "predict", "nca", "cipma" or "mga"; options - the
 #   analysis options; txt - function(section, key) of the report texts.
 # Output: .pl_out_of_limits() gives the names of that section's numbers that
 #   are outside their limits (empty when all are valid); .pl_limits_reason(),
@@ -300,6 +304,7 @@
     fit = list(fitReps = c(99, 100000), fitLevel = c(0.8, 0.999)),
     predict = list(predictFolds = c(2, 20), predictReps = c(1, 100)),
     nca = list(ncaPerm = c(99, 100000)),
+    cipma = list(cipmaLevel = c(1, 100), ncaPerm = c(99, 100000)),
     mga = list(mgaPerm = c(99, 100000), mgaBoot = c(99, 100000)))
 
 .pl_out_of_limits <- function(section, options) {

@@ -15,8 +15,8 @@ sections, minApp 28.14.0) released 2026-12-21, DOI 10.5281/zenodo.25507342.
 crossings, limits checked by the module) released 2026-12-24, DOI
 10.5281/zenodo.25606720; its .jmo came from the pre-release
 dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
-1.3.2 (jamovi's audit of 1.3.1, one option for the help texts) is prepared on
-2026-12-30, not released yet.
+1.3.2 (cIPMA, jamovi's audit of 1.3.1, one option for the help texts) is
+prepared on 2026-12-30, not released yet.
 
 ## Goal of v1
 
@@ -179,6 +179,14 @@ carry every rule below in full.
   (W / sd(x), normalized, 0-100 with the IPMA range). NCA is not in
   DESCRIPTION (jmc bundles Suggests into the .jmo); CI installs it for the
   validation only.
+- cIPMA (1.3.2, R/cipma.R; Hauff et al., 2024): levels are actual 0-100
+  scores (not % of range as in the NCA section) and cases are counted strictly
+  below them, as `nca_analysis(bottleneck.x = "actual" / "percentile")`;
+  `steps` with one number means a number of steps, so the validation and the
+  equivalent code pass two levels. `.ncaResults()` caches the direct pairs once
+  for the NCA and the cIPMA (same p); indirect-only pairs are a second set. The
+  article tests direct antecedents only and gives no cut-off for the
+  percentage of cases: do not invent one.
 - MGCFA (1.1.0, R/invariance.R): lavaan configural/metric/scalar on the
   reflective constructs with 2+ indicators; MLR default; configural judged
   by CFI and SRMR (RMSEA inflates with few df), steps by Chen (2007).

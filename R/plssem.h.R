@@ -44,6 +44,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             ncaCeiling = "cr_fdh",
             ncaBottleneck = TRUE,
             ncaPlots = TRUE,
+            cipmaRun = FALSE,
+            cipmaLevel = 80,
+            cipmaBottleneck = FALSE,
             groupVar = NULL,
             mgaRun = FALSE,
             mgaPerm = 1000,
@@ -318,6 +321,18 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
                 "ncaPlots",
                 ncaPlots,
                 default=TRUE)
+            private$..cipmaRun <- jmvcore::OptionBool$new(
+                "cipmaRun",
+                cipmaRun,
+                default=FALSE)
+            private$..cipmaLevel <- jmvcore::OptionNumber$new(
+                "cipmaLevel",
+                cipmaLevel,
+                default=80)
+            private$..cipmaBottleneck <- jmvcore::OptionBool$new(
+                "cipmaBottleneck",
+                cipmaBottleneck,
+                default=FALSE)
             private$..groupVar <- jmvcore::OptionVariable$new(
                 "groupVar",
                 groupVar,
@@ -510,6 +525,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$.addOption(private$..ncaCeiling)
             self$.addOption(private$..ncaBottleneck)
             self$.addOption(private$..ncaPlots)
+            self$.addOption(private$..cipmaRun)
+            self$.addOption(private$..cipmaLevel)
+            self$.addOption(private$..cipmaBottleneck)
             self$.addOption(private$..groupVar)
             self$.addOption(private$..mgaRun)
             self$.addOption(private$..mgaPerm)
@@ -579,6 +597,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ncaCeiling = function() private$..ncaCeiling$value,
         ncaBottleneck = function() private$..ncaBottleneck$value,
         ncaPlots = function() private$..ncaPlots$value,
+        cipmaRun = function() private$..cipmaRun$value,
+        cipmaLevel = function() private$..cipmaLevel$value,
+        cipmaBottleneck = function() private$..cipmaBottleneck$value,
         groupVar = function() private$..groupVar$value,
         mgaRun = function() private$..mgaRun$value,
         mgaPerm = function() private$..mgaPerm$value,
@@ -647,6 +668,9 @@ plssemOptions <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         ..ncaCeiling = NA,
         ..ncaBottleneck = NA,
         ..ncaPlots = NA,
+        ..cipmaRun = NA,
+        ..cipmaLevel = NA,
+        ..cipmaBottleneck = NA,
         ..groupVar = NA,
         ..mgaRun = NA,
         ..mgaPerm = NA,
@@ -697,6 +721,7 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
         compareSection = function() private$.items[["compareSection"]],
         ipmaSection = function() private$.items[["ipmaSection"]],
         ncaSection = function() private$.items[["ncaSection"]],
+        cipmaSection = function() private$.items[["cipmaSection"]],
         mgaSection = function() private$.items[["mgaSection"]],
         plotsSection = function() private$.items[["plotsSection"]],
         scoresOut = function() private$.items[["scoresOut"]],
@@ -2567,6 +2592,167 @@ plssemResults <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
             self$add(R6::R6Class(
                 inherit = jmvcore::Group,
                 active = list(
+                    cipmaGuide = function() private$.items[["cipmaGuide"]],
+                    cipmaTable = function() private$.items[["cipmaTable"]],
+                    cipmaPlots = function() private$.items[["cipmaPlots"]],
+                    cipmaBottlenecks = function() private$.items[["cipmaBottlenecks"]]),
+                private = list(),
+                public=list(
+                    initialize=function(options) {
+                        super$initialize(
+                            options=options,
+                            name="cipmaSection",
+                            title="Combined Importance-Performance Map")
+                        self$add(jmvcore::Text$new(
+                            options=options,
+                            name="cipmaGuide",
+                            title="How to Read the Combined Map",
+                            visible="(showHelp && cipmaRun)"))
+                        self$add(jmvcore::Table$new(
+                            options=options,
+                            name="cipmaTable",
+                            title="Combined Importance-Performance Map (cIPMA)",
+                            rows=0,
+                            visible="(cipmaRun)",
+                            refs=list(
+                                "hauff_2024",
+                                "sarstedt_2024",
+                                "dul_2016",
+                                "dul_2020"),
+                            clearWith=list(
+                                "reflective",
+                                "formative",
+                                "reflectiveHoc",
+                                "formativeHoc",
+                                "hocApproach",
+                                "structural",
+                                "estimator",
+                                "innerScheme",
+                                "weightApproach",
+                                "indicatorScale",
+                                "missing",
+                                "ipmaRange",
+                                "ipmaMin",
+                                "ipmaMax",
+                                "ncaPerm",
+                                "bootSeed",
+                                "ncaCeiling",
+                                "cipmaLevel",
+                                "bootstrap",
+                                "bootReps",
+                                "resampleMethod",
+                                "ciLevel"),
+                            columns=list(
+                                list(
+                                    `name`="target", 
+                                    `title`="Target", 
+                                    `type`="text", 
+                                    `combineBelow`=TRUE),
+                                list(
+                                    `name`="construct", 
+                                    `title`="Construct", 
+                                    `type`="text"),
+                                list(
+                                    `name`="effect", 
+                                    `title`="Effect", 
+                                    `type`="text"),
+                                list(
+                                    `name`="importance", 
+                                    `title`="Importance", 
+                                    `type`="number"),
+                                list(
+                                    `name`="performance", 
+                                    `title`="Performance (0-100)", 
+                                    `type`="number"),
+                                list(
+                                    `name`="d", 
+                                    `title`="NCA d", 
+                                    `type`="number"),
+                                list(
+                                    `name`="p", 
+                                    `title`="NCA p", 
+                                    `type`="number", 
+                                    `format`="zto,pvalue"),
+                                list(
+                                    `name`="level", 
+                                    `title`="Needed Level (0-100)", 
+                                    `type`="number"),
+                                list(
+                                    `name`="below", 
+                                    `title`="Cases Below (%)", 
+                                    `type`="number"),
+                                list(
+                                    `name`="reading", 
+                                    `title`="Reading", 
+                                    `type`="text"))))
+                        self$add(jmvcore::Array$new(
+                            options=options,
+                            name="cipmaPlots",
+                            title="Combined Maps",
+                            items=0,
+                            visible="(cipmaRun)",
+                            template=jmvcore::Image$new(
+                                options=options,
+                                title="$key",
+                                width=600,
+                                height=500,
+                                renderFun=".plotCipma",
+                                clearWith=list(
+                                    "reflective",
+                                    "formative",
+                                    "reflectiveHoc",
+                                    "formativeHoc",
+                                    "hocApproach",
+                                    "structural",
+                                    "estimator",
+                                    "innerScheme",
+                                    "weightApproach",
+                                    "indicatorScale",
+                                    "missing",
+                                    "ipmaRange",
+                                    "ipmaMin",
+                                    "ipmaMax",
+                                    "ncaPerm",
+                                    "bootSeed",
+                                    "ncaCeiling",
+                                    "cipmaLevel"))))
+                        self$add(jmvcore::Array$new(
+                            options=options,
+                            name="cipmaBottlenecks",
+                            title="Bottleneck Tables in 0-100 Scores",
+                            items=0,
+                            visible="(cipmaRun && cipmaBottleneck)",
+                            template=jmvcore::Table$new(
+                                options=options,
+                                title="$key",
+                                rows=0,
+                                clearWith=list(
+                                    "reflective",
+                                    "formative",
+                                    "reflectiveHoc",
+                                    "formativeHoc",
+                                    "hocApproach",
+                                    "structural",
+                                    "estimator",
+                                    "innerScheme",
+                                    "weightApproach",
+                                    "indicatorScale",
+                                    "missing",
+                                    "ipmaRange",
+                                    "ipmaMin",
+                                    "ipmaMax",
+                                    "ncaPerm",
+                                    "bootSeed",
+                                    "ncaCeiling",
+                                    "cipmaLevel"),
+                                columns=list(
+                                    list(
+                                        `name`="level", 
+                                        `title`="Outcome Level (0-100)", 
+                                        `type`="number")))))}))$new(options=options))
+            self$add(R6::R6Class(
+                inherit = jmvcore::Group,
+                active = list(
                     mgaGuide = function() private$.items[["mgaGuide"]],
                     mgaGroups = function() private$.items[["mgaGroups"]],
                     micom = function() private$.items[["micom"]],
@@ -3157,6 +3343,9 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #' @param ncaCeiling .
 #' @param ncaBottleneck .
 #' @param ncaPlots .
+#' @param cipmaRun .
+#' @param cipmaLevel .
+#' @param cipmaBottleneck .
 #' @param groupVar .
 #' @param mgaRun .
 #' @param mgaPerm .
@@ -3239,6 +3428,10 @@ plssemBase <- if (requireNamespace("jmvcore", quietly=TRUE)) R6::R6Class(
 #'   \code{results$ncaSection$ncaCombined} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$ncaSection$ncaBottlenecks} \tab \tab \tab \tab \tab an array \cr
 #'   \code{results$ncaSection$ncaPlots} \tab \tab \tab \tab \tab an array \cr
+#'   \code{results$cipmaSection$cipmaGuide} \tab \tab \tab \tab \tab a text \cr
+#'   \code{results$cipmaSection$cipmaTable} \tab \tab \tab \tab \tab a table \cr
+#'   \code{results$cipmaSection$cipmaPlots} \tab \tab \tab \tab \tab an array \cr
+#'   \code{results$cipmaSection$cipmaBottlenecks} \tab \tab \tab \tab \tab an array \cr
 #'   \code{results$mgaSection$mgaGuide} \tab \tab \tab \tab \tab a text \cr
 #'   \code{results$mgaSection$mgaGroups} \tab \tab \tab \tab \tab a table \cr
 #'   \code{results$mgaSection$micom} \tab \tab \tab \tab \tab a table \cr
@@ -3305,6 +3498,9 @@ plssem <- function(
     ncaCeiling = "cr_fdh",
     ncaBottleneck = TRUE,
     ncaPlots = TRUE,
+    cipmaRun = FALSE,
+    cipmaLevel = 80,
+    cipmaBottleneck = FALSE,
     groupVar = NULL,
     mgaRun = FALSE,
     mgaPerm = 1000,
@@ -3385,6 +3581,9 @@ plssem <- function(
         ncaCeiling = ncaCeiling,
         ncaBottleneck = ncaBottleneck,
         ncaPlots = ncaPlots,
+        cipmaRun = cipmaRun,
+        cipmaLevel = cipmaLevel,
+        cipmaBottleneck = cipmaBottleneck,
         groupVar = groupVar,
         mgaRun = mgaRun,
         mgaPerm = mgaPerm,

@@ -246,6 +246,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                      items = c("ipmaGuide", "ipmaTable", "ipmaPlots")),
                 list(id = "nca", on = self$options$ncaRun, sec = "ncaSection",
                      items = c("ncaGuide", "ncaTable", "ncaCombined", "ncaBottlenecks", "ncaPlots")),
+                list(id = "cipma", on = self$options$cipmaRun, sec = "cipmaSection",
+                     items = c("cipmaGuide", "cipmaTable", "cipmaPlots", "cipmaBottlenecks")),
                 list(id = "predict", on = self$options$predictRun, sec = "predictSection",
                      items = c("predictGuide", "predict", "cvpat")),
                 list(id = "fit", on = self$options$fitTest, sec = "fitSection",
@@ -438,6 +440,31 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 }
             }
 
+            # cIPMA: the pairs of the IPMA, one map per target and, on request,
+            # a bottleneck table in actual 0-100 scores with two columns per
+            # construct (needed level, cases below it).
+            # ES: cIPMA: los pares del IPMA, un mapa por objetivo y, si se pide,
+            # una tabla de cuellos de botella en puntuaciones reales 0-100 con
+            # dos columnas por constructo (nivel necesario, casos por debajo).
+            csec <- self$results$cipmaSection
+            cpairs <- .pl_cipma_pairs(paths)
+            for (tg in unique(cpairs$to)) {
+                k <- which(cpairs$to == tg)
+                for (j in k)
+                    csec$cipmaTable$addRow(rowKey = paste(tg, cpairs$from[j], sep = "::"),
+                                           values = list(target = tg, construct = cpairs$from[j],
+                                                         effect = ptxt(if (cpairs$direct[j]) "c_direct" else "c_indirect")))
+                csec$cipmaPlots$addItem(key = tg)
+                if (!self$options$cipmaBottleneck) next
+                bt <- csec$cipmaBottlenecks$addItem(key = tg)
+                bt$setTitle(sprintf(ptxt("cipma_bn_title"), tg, ptxt(paste0("nca_", substr(self$options$ncaCeiling, 1, 2)))))
+                for (j in seq_along(k)) {
+                    bt$addColumn(name = paste0("l", j), title = ptxt("c_level"), superTitle = cpairs$from[k[j]], type = "number")
+                    bt$addColumn(name = paste0("b", j), title = ptxt("c_below"), superTitle = cpairs$from[k[j]], type = "number")
+                }
+                for (lv in private$.cipmaSteps()) bt$addRow(rowKey = lv, values = list(level = lv))
+            }
+
             # Multigroup analysis (phase 7): one row per group, per pair of
             # groups and construct (MICOM) and per pair and path. With two
             # groups the coefficient columns carry the group names.
@@ -488,9 +515,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             o <- private$.optionalSections(e, t, blocks, paths, hocs, txt)
             private$.reportNotices(e, t, o, cons, blocks, hocs, txt)
             private$.interpretation(lang, blocks, t$loadings, t$path_tab, t$r2_tab, t$quality, t$structural,
-                                    o$boot$summary, e$smodel, o$mod, t$hocq, o$omf, o$med, o$prd, o$ipm, o$mga, o$nca, o$cmp)
+                                    o$boot$summary, e$smodel, o$mod, t$hocq, o$omf, o$med, o$prd, o$ipm, o$mga, o$nca, o$cmp, o$cip)
             private$.keySummary(lang, blocks, e$vars, paths, e$prep, t$loadings, t$r2_tab, e$admissible, t$quality,
-                                o$boot$summary, e$smodel, t$hocq, o$omf, o$med, o$prd, o$mga, o$nca, o$cmp, t$structural)
+                                o$boot$summary, e$smodel, t$hocq, o$omf, o$med, o$prd, o$mga, o$nca, o$cmp, t$structural, o$cip)
             private$.choices(lang, e$prep, o$boot)
             private$.guides(lang)
             private$.reproducibility(lang, e$smodel, e$prep, blocks, paths)
@@ -651,6 +678,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 private$.fillIpma(fit$value, model, d, blocks, paths, hocs, txt, boot$summary) else NULL
             nca <- if (self$options$ncaRun)
                 private$.fillNca(fit$value, model, d, blocks, paths, hocs, txt, t$path_tab, boot$summary) else NULL
+            cip <- if (self$options$cipmaRun)
+                private$.fillCipma(fit$value, model, d, blocks, paths, hocs, txt, boot$summary) else NULL
             prd <- if (self$options$predictRun)
                 private$.prediction(fit$value, model, d, private$.rawIndicators(e, model), blocks, paths, hocs, admissible, txt) else NULL
             cmp <- if (self$options$compareRun)
@@ -661,7 +690,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             private$.prepareDiagram(blocks, t$loadings, t$path_tab, t$r2_tab, boot$summary, smodel, t$hocq)
             private$.preparePlots(t$loadings, t$quality, boot$summary, model, txt)
 
-            list(boot = boot, med = med, mod = mod, omf = omf, ipm = ipm, nca = nca, prd = prd, mga = mga, cmp = cmp)
+            list(boot = boot, med = med, mod = mod, omf = omf, ipm = ipm, nca = nca, cip = cip, prd = prd, mga = mga, cmp = cmp)
         },
 
         # ---------------------------------------------------------------------
@@ -687,11 +716,11 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                               sprintf(txt("notices", "single_reflective"), b$label))),
                       fit$warnings, t$quality$warnings,
                       private$.negativeLoadings(t$loadings, txt),
-                      # numbers of the panel outside their limits, and an IPMA or
-                      # NCA that failed (they share the range of the scale)
-                      # ES: números del panel fuera de sus límites, y un IPMA o NCA
-                      # que falló (comparten el rango de la escala)
-                      boot$limits, omf$limits, prd$limits, unique(c(o$ipm$notice, o$nca$notice)), mga$limits,
+                      # numbers of the panel outside their limits, and an IPMA,
+                      # NCA or cIPMA that failed (they share the range of the scale)
+                      # ES: números del panel fuera de sus límites, y un IPMA, NCA
+                      # o cIPMA que falló (comparten el rango de la escala)
+                      boot$limits, omf$limits, prd$limits, unique(c(o$ipm$notice, o$nca$notice, o$cip$notice)), mga$limits,
                       if (self$options$bootstrap && is.null(boot$summary) && is.null(boot$limits))
                           sprintf(txt("boot", "failed"), paste(boot$error, collapse = "; ")),
                       if (!is.null(boot$summary) && length(boot$error))
@@ -1161,6 +1190,22 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             range(vals, na.rm = TRUE)
         },
 
+        # The effect sizes and permutation tests of a set of outcome-condition
+        # pairs, cached: the NCA and the cIPMA share those of the direct paths,
+        # so running both costs one and gives the same p values.
+        # ES: Tamaños del efecto y pruebas de permutación de un conjunto de
+        # pares, en caché: el NCA y el cIPMA comparten los de las rutas
+        # directas, así que ejecutar ambos cuesta uno y da los mismos p.
+        .ncaResults = function(sc, pairs, model, d, range, reps, seed) {
+            key <- list("plssem-nca-2", self$options$weightApproach, model$syntax, model$modes, d, self$options$estimator, self$options$innerScheme,
+                        range, reps, seed, pairs)
+            .pl_cached_bootstrap(self$results$ncaCacheStore, key, function() {
+                t0 <- proc.time()[["elapsed"]]
+                r <- .pl_capture(.pl_nca_run(sc, pairs, model$cmap, reps, seed, tick = private$.tick))
+                list(summary = r$value, error = r$error, seconds = proc.time()[["elapsed"]] - t0)
+            }, max_entries = .PL_CACHE_BOOT$entries, max_bytes = .PL_CACHE_BOOT$bytes)
+        },
+
         # ---------------------------------------------------------------------
         # NCA (1.1.0): the effect sizes and permutation tests of every
         # outcome-condition pair, the combined reading with the PLS-SEM
@@ -1194,13 +1239,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             scores <- .pl_capture(.pl_nca_scores(fit, d, range))
             if (is.null(scores$value)) return(failed(sprintf(txt("footnotes", "nca_error"), paste(scores$error, collapse = "; "))))
             sc <- scores$value
-            key <- list("plssem-nca-2", self$options$weightApproach, model$syntax, model$modes, d, self$options$estimator, self$options$innerScheme,
-                        range, reps, seed, pairs)
-            res <- .pl_cached_bootstrap(self$results$ncaCacheStore, key, function() {
-                t0 <- proc.time()[["elapsed"]]
-                r <- .pl_capture(.pl_nca_run(sc, pairs, model$cmap, reps, seed, tick = private$.tick))
-                list(summary = r$value, error = r$error, seconds = proc.time()[["elapsed"]] - t0)
-            }, max_entries = .PL_CACHE_BOOT$entries, max_bytes = .PL_CACHE_BOOT$bytes)
+            res <- private$.ncaResults(sc, pairs, model, d, range, reps, seed)
             if (is.null(res$summary)) return(failed(sprintf(txt("footnotes", "nca_error"), paste(res$error, collapse = "; "))))
 
             # One element per outcome-condition pair: names, scores, results.
@@ -1312,6 +1351,143 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                                title = sprintf(lab("nca_title"), it$from, it$to),
                                x_lab = sprintf(lab("nca_axis"), it$from), y_lab = sprintf(lab("nca_axis"), it$to),
                                caption = lab("nca_caption")))
+        },
+
+        # Outcome levels of the cIPMA's bottleneck table (a target outside its
+        # limits adds no row). ES: Niveles del resultado de la tabla de cuellos
+        # de botella del cIPMA (un objetivo fuera de límites no añade fila).
+        .cipmaSteps = function() {
+            if (length(.pl_out_of_limits("cipma", self$options))) .PL_NCA_STEPS
+            else .pl_cipma_steps(as.numeric(self$options$cipmaLevel))
+        },
+
+        # ---------------------------------------------------------------------
+        # cIPMA (Hauff et al., 2024): importance and performance (IPMA), the
+        # necessity of each construct (NCA) and, for the target level set by
+        # the user, the level needed and the cases below it.
+        # ES: cIPMA (Hauff et al., 2024): importancia y desempeño (IPMA), la
+        # necesidad de cada constructo (NCA) y, para el nivel objetivo que fija
+        # el usuario, el nivel necesario y los casos por debajo.
+        # ---------------------------------------------------------------------
+        .fillCipma = function(fit, model, d, blocks, paths, hocs, txt, sm = NULL) {
+            sec <- self$results$cipmaSection
+            tab <- sec$cipmaTable
+            lab <- function(k) txt("labels", k)
+            notcomp <- function(why) {
+                for (k in seq_len(tab$rowCount)) tab$setCell(rowNo = k, col = "reading", value = lab("not_computable"))
+                tab$setNote("reason", why)
+                for (bt in sec$cipmaBottlenecks$items) bt$setNote("reason", why)
+                list(reason = why)
+            }
+            failed <- function(why) c(notcomp(why), list(notice = why))
+            reason <- .pl_ipma_reason(model, hocs, self$options)
+            if (!is.null(reason)) return(notcomp(txt("footnotes", reason)))
+            range <- private$.scaleRange(model, d, blocks)
+            if (!isTRUE(range[2] > range[1])) return(failed(txt("footnotes", "ipma_range")))
+            limits <- .pl_limits_reason("cipma", self$options, txt)
+            if (!is.null(limits)) return(c(notcomp(paste(limits, collapse = " ")), list(notice = limits)))
+
+            target <- as.numeric(self$options$cipmaLevel)
+            ceiling <- substr(self$options$ncaCeiling, 1, 2)
+            reps <- as.integer(self$options$ncaPerm)
+            seed <- as.integer(self$options$bootSeed)
+            pairs <- .pl_cipma_pairs(paths)
+            ipm <- .pl_capture(.pl_ipma(fit, pairs[c("from", "to")], model$cmap, range, sm$total))
+            if (is.null(ipm$value)) return(failed(sprintf(txt("footnotes", "ipma_error"), paste(ipm$error, collapse = "; "))))
+            scores <- .pl_capture(.pl_nca_scores(fit, d, range))
+            if (is.null(scores$value)) return(failed(sprintf(txt("footnotes", "nca_error"), paste(scores$error, collapse = "; "))))
+            sc <- scores$value
+            # the direct pairs first, exactly as the NCA section runs them; then
+            # the constructs whose only effect is indirect
+            # ES: primero los pares directos, igual que en la sección del NCA;
+            # después los constructos cuyo único efecto es indirecto
+            sets <- list(.pl_nca_pairs(paths), pairs[!pairs$direct, c("from", "to"), drop = FALSE])
+            nca <- list()
+            for (set in Filter(nrow, sets)) {
+                rownames(set) <- NULL
+                res <- private$.ncaResults(sc, set, model, d, range, reps, seed)
+                if (is.null(res$summary)) return(failed(sprintf(txt("footnotes", "nca_error"), paste(res$error, collapse = "; "))))
+                for (tg in names(res$summary)) nca[[tg]] <- c(nca[[tg]], res$summary[[tg]])
+            }
+            cp <- .pl_cipma(ipm$value$table, pairs, nca, sc, model$cmap, ceiling, target)
+
+            for (k in seq_len(nrow(cp))) {
+                key <- paste(cp$to[k], cp$from[k], sep = "::")
+                mark <- .pl_nca_bn_mark(cp$level[k])
+                tab$setRow(rowKey = key,
+                           values = list(importance = cp$importance[k], performance = cp$performance[k], d = cp$d[k], p = cp$p[k],
+                                         level = if (is.null(mark)) cp$level[k] else "",
+                                         below = if (is.na(cp$below[k])) "" else cp$below[k],
+                                         reading = lab(cp$reading[k])))
+                if (!is.null(mark)) tab$addSymbol(rowKey = key, col = "level", symbol = lab(mark))
+                if (is.na(cp$d[k])) tab$addFootnote(rowKey = key, col = "d", txt("footnotes", "nca_negative_slope"))
+            }
+            private$.cipmaNotes(tab, cp, sm, target, ceiling, range, reps, seed, isTRUE(ipm$value$negative), txt)
+            private$.cipmaDetails(cp, nca, sc, model, target, ceiling, txt)
+            list(table = cp, target = target, ceiling = ceiling, boot = !is.null(sm), range = range,
+                 negative = ipm$value$negative)
+        },
+
+        .cipmaNotes = function(tab, cp, sm, target, ceiling, range, reps, seed, negative, txt) {
+            note <- function(key) txt("footnotes", key)
+            lab <- function(k) txt("labels", k)
+            tab$setNote("target", sprintf(note("cipma_target"), format(target), lab(paste0("nca_", ceiling)), reps, seed))
+            tab$setNote("range", sprintf(note(if (self$options$ipmaRange == "manual") "cipma_range" else "cipma_range_data"),
+                                         .pl_fmt(range[1]), .pl_fmt(range[2])))
+            if (ceiling == "cr") tab$setNote("ceiling", note("cipma_cr"))
+            if (any(!cp$direct)) tab$setNote("indirect", note("cipma_indirect"))
+            if (any(is.infinite(cp$level))) tab$setNote("nn", note("cipma_nn"))
+            over <- cp[!duplicated(cp$to) & target > cp$highest + .PL_NCA_EPS, , drop = FALSE]
+            if (nrow(over))
+                tab$setNote("over", sprintf(note("cipma_over"), paste(sprintf("%s (%s)", over$to, vapply(over$highest, .pl_fmt, "")),
+                                                                      collapse = ", ")))
+            if (any(is.na(cp$level) & !(cp$to %in% over$to))) tab$setNote("beyond", note("cipma_beyond"))
+            if (is.null(sm)) tab$setNote("sig", note("ipma_no_boot"))
+            if (negative) tab$setNote("negative", note("ipma_negative"))
+            if (any(cp$importance < 0)) tab$setNote("effect", note("ipma_negative_effect"))
+        },
+
+        # The maps and, on request, the bottleneck tables in 0-100 scores.
+        # ES: Los mapas y, si se piden, las tablas de cuellos de botella en
+        # puntuaciones 0-100.
+        .cipmaDetails = function(cp, nca, sc, model, target, ceiling, txt) {
+            sec <- self$results$cipmaSection
+            lab <- function(k) txt("labels", k)
+            for (tg in unique(cp$to)) {
+                k <- which(cp$to == tg)
+                pct <- ifelse(is.na(cp$below[k]), lab("nca_na"), sprintf("%.0f%%", cp$below[k]))
+                sec$cipmaPlots$get(key = tg)$setState(list(
+                    points = data.frame(construct = cp$from[k], importance = cp$importance[k], performance = cp$performance[k],
+                                        necessary = cp$necessary[k], below = cp$below[k],
+                                        label = ifelse(cp$necessary[k], sprintf("%s (%s)", cp$from[k], pct), cp$from[k]),
+                                        stringsAsFactors = FALSE),
+                    kinds = c(lab("c_kind_yes"), lab("c_kind_no")),
+                    title = sprintf(lab("cipma_title"), tg, format(target)),
+                    x_lab = lab("ipma_x"), y_lab = lab("ipma_y"),
+                    caption = sprintf(lab("cipma_caption"), tg, format(target))))
+                if (!self$options$cipmaBottleneck) next
+                bt <- sec$cipmaBottlenecks$get(key = tg)
+                steps <- private$.cipmaSteps()
+                for (j in seq_along(k)) {
+                    cn <- model$cmap[[cp$from[k[j]]]]
+                    ok <- stats::complete.cases(sc[[cn]], sc[[model$cmap[[tg]]]])
+                    for (lv in steps) {
+                        need <- .pl_cipma_level(nca[[tg]][[cn]], ceiling, lv)
+                        mark <- .pl_nca_bn_mark(need)
+                        below <- .pl_cipma_below(sc[[cn]][ok], need)
+                        bt$setCell(rowKey = lv, col = paste0("l", j), value = if (is.null(mark)) need else "")
+                        bt$setCell(rowKey = lv, col = paste0("b", j), value = if (is.na(below)) "" else below)
+                        if (!is.null(mark)) bt$addSymbol(rowKey = lv, col = paste0("l", j), symbol = lab(mark))
+                    }
+                }
+                bt$setNote("read", txt("footnotes", "cipma_bn_note"))
+            }
+        },
+
+        .plotCipma = function(image, ggtheme, theme, ...) {
+            if (is.null(image$state) || is.null(image$state$points)) return(FALSE)
+            print(.pl_plot_cipma(image$state, ggtheme, theme))
+            TRUE
         },
 
         .plotNca = function(image, ggtheme, theme, ...) {
@@ -2460,7 +2636,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
         # ---------------------------------------------------------------------
         .interpretation = function(lang, blocks, loadings, paths, r2, quality, structural = NULL, sm = NULL,
                                    model = NULL, mod = NULL, hocq = NULL, omf = NULL, med = NULL, prd = NULL, ipm = NULL,
-                                   mga = NULL, nca = NULL, cmp = NULL) {
+                                   mga = NULL, nca = NULL, cmp = NULL, cip = NULL) {
             txt <- function(key) .pl_text(lang, "interp", key)
             shown <- .pl_shown_results(loadings, r2, quality, structural, sm, hocq)
             loadings <- shown$loadings; r2 <- shown$r2; quality <- shown$quality
@@ -2476,6 +2652,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             plines <- private$.predictLines(txt, prd)
             ilines <- private$.ipmaLines(txt, ipm)
             nlines <- private$.ncaLines(txt, nca)
+            xlines <- private$.cipmaLines(txt, cip, nca)
             glines <- private$.mgaLines(txt, mga)
             clines <- private$.compareLines(txt, cmp)
             # Each section ends with its most frequent misreading; it is a
@@ -2499,6 +2676,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 section(clines, "title_compare", "misread_compare", !is.null(cmp$table)),
                 section(ilines, "title_ipma", "misread_ipma", !is.null(ipm$table)),
                 section(nlines, "title_nca", "misread_nca", !is.null(nca$table)),
+                section(xlines, "title_cipma", "misread_cipma", !is.null(cip$table)),
                 section(glines, "title_mga", "misread_mga", !is.null(mga$mgd)),
                 section(flines, "title_fit", "misread_fit", !is.null(omf$table)),
                 .pl_md_block(paste(c(
@@ -2777,6 +2955,55 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             c(out, if (private$.help()) c(txt("nca_caution"), txt("nca_next")))
         },
 
+        # Interpretation of the cIPMA, per target: how many cases reach the
+        # level set, which necessary constructs hold cases back (most cases
+        # first), which of them the IPMA alone would pass over, and what to
+        # raise after the minimums.
+        # ES: Interpretación del cIPMA, por objetivo: cuántos casos alcanzan el
+        # nivel fijado, qué constructos necesarios frenan casos (primero los que
+        # más), cuáles pasaría por alto el IPMA solo, y qué elevar después de
+        # los mínimos.
+        .cipmaLines = function(txt, cip, nca) {
+            if (is.null(cip)) return(character(0))
+            if (!is.null(cip$reason)) return(sprintf(txt("cipma_none"), cip$reason))
+            out <- character(0)
+            for (tg in unique(cip$table$to)) out <- c(out, private$.cipmaTargetLines(txt, cip, tg))
+            tb <- cip$table
+            ind <- tb$necessary & !tb$direct
+            if (any(ind))
+                out <- c(out, sprintf(txt("cipma_indirect"), paste(sprintf("%s \u2192 %s", tb$from[ind], tb$to[ind]), collapse = ", ")))
+            # the pairs the NCA section has already commented on are left out
+            # ES: se omiten los pares que ya comentó la sección del NCA
+            rest <- if (is.null(nca$table)) tb else tb[!tb$direct, , drop = FALSE]
+            if (nrow(rest)) out <- c(out, private$.ncaCeilingLines(txt, list(table = rest, ceiling = cip$ceiling)))
+            c(out, if (!isTRUE(cip$boot)) txt("cipma_no_boot"),
+              if (private$.help()) c(txt("cipma_caution"), txt("cipma_next")))
+        },
+
+        .cipmaTargetLines = function(txt, cip, tg) {
+            r <- cip$table[cip$table$to == tg, , drop = FALSE]
+            level <- format(cip$target)
+            if (cip$target > r$highest[1] + .PL_NCA_EPS)
+                return(sprintf(txt("cipma_over"), tg, level, .pl_fmt(r$highest[1])))
+            names_of <- function(i) paste(r$from[i], collapse = ", ")
+            num <- function(x) formatC(x, format = "f", digits = 1)
+            ns <- !is.na(r$sig) & !r$sig
+            gap <- r$necessary & !is.na(r$below) & r$below > 0
+            passed <- gap & (ns | !r$important) & r$importance >= 0
+            should <- !r$necessary & !is.na(r$d) & r$important & !ns & r$importance > 0
+            na <- r$necessary & is.na(r$level)
+            o <- which(gap)[order(-r$below[gap])]
+            c(sprintf(txt("cipma_reached"), tg, level, num(r$reached[1])),
+              if (any(gap)) sprintf(txt("cipma_gap"), tg, level,
+                                    paste(sprintf(txt("cipma_gap_item"), r$from[o], num(r$level[o]), num(r$below[o])), collapse = "; "))
+              else if (!any(r$necessary)) sprintf(txt("cipma_no_must"), tg)
+              else if (!any(na)) sprintf(txt("cipma_no_gap"), tg, level, names_of(r$necessary)),
+              if (any(passed)) sprintf(txt("cipma_passed"), names_of(passed)),
+              if (any(gap & r$importance < 0)) sprintf(txt("cipma_gap_neg"), names_of(gap & r$importance < 0)),
+              if (any(na)) sprintf(txt("cipma_na"), names_of(na)),
+              if (any(should)) sprintf(txt("cipma_should"), names_of(should), tg))
+        },
+
         # Does the verdict hold with the other ceiling line, and does the line
         # chosen suit the number of distinct values of the scores?
         # ES: ¿Se mantiene el veredicto con la otra línea de techo, y conviene
@@ -3003,7 +3230,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
 
         .keySummary = function(lang, blocks, vars, paths, prep, loadings, r2, admissible, quality, sm = NULL,
                                model = NULL, hocq = NULL, omf = NULL, med = NULL, prd = NULL, mga = NULL,
-                               nca = NULL, cmp = NULL, structural = NULL) {
+                               nca = NULL, cmp = NULL, structural = NULL, cip = NULL) {
             if (!self$options$showKeySummary) return()
             txt <- function(key) .pl_text(lang, "key", key)
             shown <- .pl_shown_results(loadings, r2, quality, structural, sm, hocq)
@@ -3020,6 +3247,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                           private$.findPredict(txt, prd),
                           private$.findMga(txt, mga),
                           private$.findNca(txt, nca, lang),
+                          private$.findCipma(txt, cip),
                           private$.findCompare(txt, cmp),
                           private$.findMgcfa(txt, mga$mgcfa$table, lang),
                           private$.findFit(txt, omf))
@@ -3121,6 +3349,16 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             if (!any(nt$necessary)) return(sprintf(txt("nca_none"), nrow(nt), ceiling))
             sprintf(txt("nca"), sum(nt$necessary), nrow(nt), ceiling,
                     paste(sprintf("%s \u2192 %s", nt$from[nt$necessary], nt$to[nt$necessary]), collapse = ", "))
+        },
+
+        .findCipma = function(txt, cip) {
+            ct <- cip$table
+            if (is.null(ct)) return(NULL)
+            gap <- which(ct$necessary & !is.na(ct$below) & ct$below > 0)
+            if (!length(gap)) return(sprintf(txt("cipma_none"), format(cip$target)))
+            gap <- gap[order(-ct$below[gap])]
+            top <- utils::head(sprintf("%s \u2192 %s (%.0f%%)", ct$from[gap], ct$to[gap], ct$below[gap]), 3)
+            sprintf(txt("cipma"), format(cip$target), length(gap), paste(top, collapse = ", "))
         },
 
         .findCompare = function(txt, cmp) {
@@ -3264,7 +3502,9 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                            sprintf(txt("bootstrap"), as.integer(self$options$bootReps), as.integer(self$options$bootSeed),
                                    format(100 * as.numeric(self$options$ciLevel)))
                        else txt("no_bootstrap"),
-                       if (self$options$ncaRun && valid("nca")) sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
+                       if ((self$options$ncaRun || self$options$cipmaRun) && valid("nca"))
+                           sprintf(txt(paste0("nca_", self$options$ncaCeiling)), as.integer(self$options$ncaPerm)),
+                       if (self$options$cipmaRun && valid("cipma")) sprintf(txt("cipma"), format(as.numeric(self$options$cipmaLevel))),
                        if (self$options$mgaRun && self$options$mgcfa) txt(paste0("mgcfa_", self$options$mgcfaEstimator)))
             self$results$choicesGuide$setContent(.pl_md_block(paras))
         },
@@ -3286,6 +3526,7 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
             self$results$compareSection$compareGuide$setContent(.pl_md_block(txt("compare")))
             self$results$ncaSection$ncaGuide$setContent(.pl_md_block(c(txt("nca"), txt("nca_reading"), txt("nca_bottleneck"),
                                                                          txt("nca_combined"))))
+            self$results$cipmaSection$cipmaGuide$setContent(.pl_md_block(c(txt("cipma"), txt("cipma_reading"), txt("cipma_target"))))
             self$results$predictSection$predictGuide$setContent(.pl_md_block(c(txt("predict"), txt("predict_metrics"), txt("q2_clarify"),
                                                                  txt("predict_power"), txt("cvpat"))))
             self$results$mgaSection$mgaGuide$setContent(.pl_md_block(c(txt("mga"), txt("micom"), if (self$options$mgcfa) txt("mgcfa"), txt("mgd"),
@@ -3396,7 +3637,8 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                   if (o$resampleMethod == "jackknife") private$.reproJackknife() else private$.reproBootstrap(),
               if (o$compareRun) private$.reproCompare(model, paths, modes, blocks),
               if (o$ipma && is.null(.pl_ipma_reason(model, model$hocs, o))) private$.reproIpma(),
-              if (o$ncaRun && valid("nca") && is.null(.pl_nca_reason(model, model$hocs, o))) private$.reproNca(model, paths),
+              if (is.null(.pl_nca_reason(model, model$hocs, o)))
+                  private$.reproNca(model, paths, o$ncaRun && valid("nca"), o$cipmaRun && valid("cipma")),
               if (o$predictRun && valid("predict") && is.null(.pl_predict_reason(model, model$hocs, TRUE))) private$.reproPredict(),
               if (mga) c(private$.reproMga(model, paths, q, modes, valid("mga")), private$.reproMgcfa(model, blocks)),
               if (o$fitTest && valid("fit") && is.null(.pl_fit_reason(model, model$hocs, TRUE))) private$.reproFit())
@@ -3472,10 +3714,10 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 else "rg <- range(unlist(lapply(d, as.numeric)), na.rm = TRUE); 100 * (ip$Construct$Performance - rg[1]) / diff(rg)")
         },
 
-        .reproNca = function(model, paths) {
-            code <- character(0)
+        .reproNca = function(model, paths, nca_on, cipma_on) {
+            if (!nca_on && !cipma_on) return(NULL)
             np <- .pl_nca_pairs(paths)
-            code <- c(code, "",
+            code <- c("",
                 "# NCA: unstandardized construct scores (the IPMA's) rescaled to 0-100 with the range of the scale",
                 "W <- fit$Estimates$Weight_estimates; X <- as.matrix(d[, colnames(W)])",
                 "S <- sapply(rownames(W), function(c) { w <- W[c, ] / apply(X, 2, sd); X %*% (w / sum(w)) })",
@@ -3486,10 +3728,33 @@ plssemClass <- if (requireNamespace("jmvcore", quietly = TRUE)) R6::R6Class(
                 "# The NCA package (Dul) gives the same d, accuracy and bottlenecks; its permutations draw other",
                 "# random numbers than PLSsemLab's, so the p values agree within Monte Carlo error",
                 sprintf("set.seed(%d)", as.integer(self$options$bootSeed)))
-            for (tg in unique(np$to))
+            for (tg in if (nca_on) unique(np$to))
                 code <- c(code, sprintf("NCA::nca_analysis(S, c(%s), \"%s\", ceilings = c(\"ce_fdh\", \"cr_fdh\"), test.rep = %d)",
-                                        paste(sprintf("\"%s\"", unname(unlist(model$cmap[np$from[np$to == tg]]))), collapse = ", "),
+                                        private$.reproConditions(np, tg, model),
                                         model$cmap[[tg]], as.integer(self$options$ncaPerm)))
+            c(code, if (cipma_on) private$.reproCipma(model, paths))
+        },
+
+        # The conditions of an outcome, quoted, for NCA::nca_analysis().
+        # ES: Las condiciones de un resultado, entre comillas.
+        .reproConditions = function(pairs, tg, model)
+            paste(sprintf("\"%s\"", unname(unlist(model$cmap[pairs$from[pairs$to == tg]]))), collapse = ", "),
+
+        # cIPMA, on the scores S that .reproNca() writes.
+        # ES: cIPMA, con las puntuaciones S que escribe .reproNca().
+        .reproCipma = function(model, paths) {
+            cp <- .pl_cipma_pairs(paths)
+            target <- format(as.numeric(self$options$cipmaLevel))
+            code <- c("",
+                "# cIPMA: level of each construct needed for the target level of the outcome (0-100 scores) and",
+                "# percentage of cases strictly below it; importance and performance are the IPMA's (cSEM::doIPMA)")
+            for (tg in unique(cp$to))
+                code <- c(code,
+                    sprintf("nca <- NCA::nca_analysis(S, c(%s), \"%s\", ceilings = \"%s\", bottleneck.x = \"actual\", bottleneck.y = \"actual\", steps = c(%s, max(S$%s)), test.rep = %d)",
+                            private$.reproConditions(cp, tg, model), model$cmap[[tg]], self$options$ncaCeiling, target, model$cmap[[tg]],
+                            as.integer(self$options$ncaPerm)),
+                    "need <- suppressWarnings(sapply(nca$bottlenecks[[1]][1, -1, drop = FALSE], function(v) as.numeric(as.character(v))))",
+                    "rbind(need, below = sapply(names(need), function(c) 100 * mean(S[[c]] < need[[c]])))")
             code
         },
 

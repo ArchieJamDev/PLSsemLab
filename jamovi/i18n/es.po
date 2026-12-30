@@ -3988,3 +3988,266 @@ msgstr "Disposición del Diagrama"
 #: plssem
 msgid "CVPAT, in the Prediction box, also uses the competing model."
 msgstr "El CVPAT, en la caja Predicción, también usa el modelo competidor."
+
+msgid "The combined map (cIPMA) needs a target level between %1$s and %2$s on the 0-100 scale and the panel has %3$s. Change Target level in the Combined Map box to run it."
+msgstr "El mapa combinado (cIPMA) necesita un nivel objetivo entre %1$s y %2$s en la escala 0-100 y el panel tiene %3$s. Cambie Nivel objetivo en la caja Mapa combinado para ejecutarlo."
+
+#: R/texts.R
+msgid "Needed level: the minimum score of the construct (0-100) at which the %2$s ceiling line allows the target construct to reach %1$s, the target level set in the panel. Cases below: percentage of cases with a score strictly under it (Hauff et al., 2024). A must-have is a necessary condition: d ≥ 0.1 and p < .05 (%3$d permutations, seed %4$d)."
+msgstr "Nivel necesario: la puntuación mínima del constructo (0-100) con la que la línea de techo %2$s permite que el constructo objetivo alcance %1$s, el nivel objetivo fijado en el panel. Casos por debajo: porcentaje de casos con una puntuación estrictamente menor (Hauff et al., 2024). Un imprescindible es una condición necesaria: d ≥ 0.1 y p < .05 (%3$d permutaciones, semilla %4$d)."
+
+#: R/texts.R
+msgid "0-100 is the range from %s to %s of the scale, set by the user."
+msgstr "0-100 es el rango de %s a %s de la escala, fijado por el usuario."
+
+#: R/texts.R
+msgid "0-100 is the range from %s to %s observed in the data. If the scale goes further, set its minimum and maximum by hand in the Importance-Performance Map box: the performance, the needed levels and the meaning of the target change with it."
+msgstr "0-100 es el rango de %s a %s observado en los datos. Si la escala llega más lejos, fije su mínimo y su máximo a mano en la caja Mapa importancia-desempeño: el desempeño, los niveles necesarios y el significado del objetivo cambian con él."
+
+#: R/texts.R
+msgid "Ceiling line: CR-FDH, the one chosen in the Necessary Condition Analysis box. The example of Hauff et al. (2024) uses CE-FDH, which can give other levels and percentages; choose it there to follow the article or when the scores take few distinct values."
+msgstr "Línea de techo: CR-FDH, la elegida en la caja Análisis de condición necesaria. El ejemplo de Hauff et al. (2024) usa CE-FDH, que puede dar otros niveles y porcentajes; elíjala allí para seguir el artículo o si las puntuaciones tienen pocos valores distintos."
+
+#: R/texts.R
+msgid "Indirect only: the construct affects the target only through others. Hauff et al. (2024) test the necessity of the direct antecedents; this module also tests these constructs, because the map shows their total effect. Read their necessity as exploratory."
+msgstr "Solo indirecto: el constructo afecta al objetivo únicamente a través de otros. Hauff et al. (2024) prueban la necesidad de los antecedentes directos; este módulo prueba también estos constructos, porque el mapa muestra su efecto total. Lea su necesidad como exploratoria."
+
+#: R/texts.R
+msgid "NN: no minimum level is needed for this target, so no case is below it."
+msgstr "NN: no hace falta ningún nivel mínimo para este objetivo, así que ningún caso está por debajo."
+
+#: R/texts.R
+msgid "NA: no case reaches the target level, so the data do not say what it needs. Highest observed score: %s. Choose a lower target."
+msgstr "NA: ningún caso alcanza el nivel objetivo, así que los datos no dicen qué hace falta. Puntuación más alta observada: %s. Elija un objetivo más bajo."
+
+#: R/texts.R
+msgid "NA: there is no usable ceiling line, or it asks for more than the highest observed score of the construct. The CE-FDH line does not go beyond the data."
+msgstr "NA: no hay una línea de techo utilizable, o pide más que la puntuación más alta observada del constructo. La línea CE-FDH no va más allá de los datos."
+
+#: R/texts.R
+msgid "Actual 0-100 scores, not percentages of the observed range as in the bottleneck tables of the NCA. For each level of the outcome: the level of the construct that is needed and the percentage of cases below it. It includes constructs that are not necessary conditions; check the table above first. NN: nothing needed at that level. NA: beyond the data. If an exported copy loses the marks, a cell with 0 cases below is NN and one without a percentage is NA."
+msgstr "Puntuaciones reales 0-100, no porcentajes del rango observado como en las tablas de cuellos de botella del NCA. Para cada nivel del resultado: el nivel del constructo que hace falta y el porcentaje de casos por debajo. Incluye constructos que no son condiciones necesarias; mire antes la tabla de arriba. NN: no hace falta nada en ese nivel. NA: más allá de los datos. Si una copia exportada pierde las marcas, una celda con 0 casos por debajo es NN y una sin porcentaje es NA."
+
+#: R/texts.R
+msgid "Combined Map for %s (Target Level: %s)"
+msgstr "Mapa combinado de %s (nivel objetivo: %s)"
+
+#: R/texts.R
+msgid "Hollow bubbles: necessary conditions; the larger the bubble, the more cases fall below the level needed for %1$s to reach %2$s (percentage in parentheses). Dashed lines: mean size of the importance and mean performance of the constructs shown."
+msgstr "Burbujas huecas: condiciones necesarias; cuanto mayor es la burbuja, más casos quedan por debajo del nivel necesario para que %1$s alcance %2$s (porcentaje entre paréntesis). Líneas discontinuas: tamaño medio de la importancia y desempeño medio de los constructos mostrados."
+
+#: R/texts.R
+msgid "Bottlenecks for %s (%s, 0-100 Scores)"
+msgstr "Cuellos de botella de %s (%s, puntuaciones 0-100)"
+
+#: R/texts.R
+msgid "Needed level"
+msgstr "Nivel necesario"
+
+#: R/texts.R
+msgid "% below"
+msgstr "% por debajo"
+
+#: R/texts.R
+msgid "Indirect only"
+msgstr "Solo indirecto"
+
+#: R/texts.R
+msgid "Necessary"
+msgstr "Necesario"
+
+#: R/texts.R
+msgid "Not necessary"
+msgstr "No necesario"
+
+#: R/texts.R
+msgid "Necessity not computable"
+msgstr "Necesidad no calculable"
+
+#: R/texts.R
+msgid "Must-have; needed level not computable"
+msgstr "Imprescindible; nivel necesario no calculable"
+
+#: R/texts.R
+msgid "Must-have, but nothing is needed at this target"
+msgstr "Imprescindible, pero no hace falta nada para este objetivo"
+
+#: R/texts.R
+msgid "Must-have; every case reaches the level"
+msgstr "Imprescindible; todos los casos alcanzan el nivel"
+
+#: R/texts.R
+msgid "Must-have with cases below; important"
+msgstr "Imprescindible con casos por debajo; importante"
+
+#: R/texts.R
+msgid "Must-have with cases below; less important"
+msgstr "Imprescindible con casos por debajo; menos importante"
+
+#: R/texts.R
+msgid "Must-have with cases below; total effect not significant"
+msgstr "Imprescindible con casos por debajo; efecto total no significativo"
+
+#: R/texts.R
+msgid "Must-have with cases below; negative total effect"
+msgstr "Imprescindible con casos por debajo; efecto total negativo"
+
+#: R/texts.R
+msgid "Not a must-have; important"
+msgstr "No imprescindible; importante"
+
+#: R/texts.R
+msgid "Not a must-have; less important"
+msgstr "No imprescindible; menos importante"
+
+#: R/texts.R
+msgid "Not a must-have; total effect not significant"
+msgstr "No imprescindible; efecto total no significativo"
+
+#: R/texts.R
+msgid "Not a must-have; negative total effect"
+msgstr "No imprescindible; efecto total negativo"
+
+#: R/texts.R
+msgid "The combined importance-performance map (cIPMA; Hauff et al., 2024, see references) puts two questions on one map. The IPMA says which constructs raise the target on average (importance) and how high they already are (performance). The NCA says which constructs are indispensable. A construct of little importance can still be the one that keeps many cases from reaching a high outcome, and the IPMA alone does not show it."
+msgstr "El mapa importancia-desempeño combinado (cIPMA; Hauff et al., 2024, véanse las referencias) reúne dos preguntas en un mapa. El IPMA dice qué constructos elevan el objetivo en promedio (importancia) y qué altura tienen ya (desempeño). El NCA dice qué constructos son indispensables. Un constructo poco importante puede ser, aun así, el que impide que muchos casos alcancen un resultado alto, y el IPMA por sí solo no lo muestra."
+
+#: R/texts.R
+msgid "Reading: the position is that of the IPMA. A hollow bubble is a necessary condition and its size is the percentage of cases below the level needed for the target; a small filled point is a construct that is not necessary. Look first at the large hollow bubbles, wherever they are: until those cases reach the minimum, the ceiling line does not expect them to reach the target. Small hollow bubbles are minimums that almost every case already meets. After the minimums, the important constructs with low performance are where an improvement raises the target most."
+msgstr "Lectura: la posición es la del IPMA. Una burbuja hueca es una condición necesaria y su tamaño es el porcentaje de casos por debajo del nivel que hace falta para el objetivo; un punto relleno pequeño es un constructo que no es necesario. Mire primero las burbujas huecas grandes, estén donde estén: mientras esos casos no alcancen el mínimo, la línea de techo no espera que alcancen el objetivo. Las burbujas huecas pequeñas son mínimos que casi todos los casos ya cumplen. Después de los mínimos, los constructos importantes con desempeño bajo son donde una mejora eleva más el objetivo."
+
+#: R/texts.R
+msgid "The target level is your decision: a standard of the field, a goal of the organization or a level that would count as a success. Needed levels and percentages belong to that target only. The bottleneck tables in 0-100 scores show how they change with other levels."
+msgstr "El nivel objetivo es una decisión suya: un estándar del campo, una meta de la organización o un nivel que se consideraría un éxito. Los niveles necesarios y los porcentajes valen solo para ese objetivo. Las tablas de cuellos de botella en puntuaciones 0-100 muestran cómo cambian con otros niveles."
+
+#: R/texts.R
+msgid "Combined map (cIPMA): target level of %s on the 0-100 scale, set by you. Justify it in the report: the needed levels and the percentages of cases below them depend on it."
+msgstr "Mapa combinado (cIPMA): nivel objetivo de %s en la escala 0-100, fijado por usted. Justifíquelo en el informe: de él dependen los niveles necesarios y los porcentajes de casos por debajo."
+
+#: R/texts.R
+msgid "dismissing a construct because it sits on the left of the map. A must-have of little importance does not raise the target on average, but without its minimum level the target is out of reach."
+msgstr "descartar un constructo porque está a la izquierda del mapa. Un imprescindible de poca importancia no eleva el objetivo en promedio, pero sin su nivel mínimo el objetivo queda fuera de alcance."
+
+#: R/texts.R
+msgid "Combined Importance-Performance Map (cIPMA)"
+msgstr "Mapa importancia-desempeño combinado (cIPMA)"
+
+#: R/texts.R
+msgid "The combined map was not computed. %s"
+msgstr "El mapa combinado no se calculó. %s"
+
+#: R/texts.R
+msgid "%1$s: no case reaches %2$s (the highest score is %3$s), so the data do not say what that target needs. Choose a lower target."
+msgstr "%1$s: ningún caso alcanza %2$s (la puntuación más alta es %3$s), así que los datos no dicen qué hace falta para ese objetivo. Elija un objetivo más bajo."
+
+#: R/texts.R
+msgid "%1$s: %3$s%% of the cases already reach the target level of %2$s."
+msgstr "%1$s: el %3$s%% de los casos ya alcanza el nivel objetivo de %2$s."
+
+#: R/texts.R
+msgid "For %1$s to reach %2$s, these must-haves still have cases below their minimum, from most to fewest: %3$s. Secure the minimums in that order; the lower the percentage, the less urgent."
+msgstr "Para que %1$s alcance %2$s, estos imprescindibles tienen aún casos por debajo de su mínimo, de más a menos: %3$s. Asegure los mínimos en ese orden; cuanto menor es el porcentaje, menos urge."
+
+#: R/texts.R
+msgid "%1$s (needs %2$s; %3$s%% of the cases are below)"
+msgstr "%1$s (necesita %2$s; el %3$s%% de los casos está por debajo)"
+
+#: R/texts.R
+msgid "%s: no construct is a necessary condition, so the map adds nothing to the IPMA and priorities rest on importance and performance."
+msgstr "%s: ningún constructo es una condición necesaria, así que el mapa no añade nada al IPMA y las prioridades se apoyan en la importancia y el desempeño."
+
+#: R/texts.R
+msgid "%1$s: every case already has the level of the must-haves (%3$s) needed to reach %2$s; none of them holds cases back at this target."
+msgstr "%1$s: todos los casos tienen ya el nivel de los imprescindibles (%3$s) necesario para alcanzar %2$s; ninguno frena casos con este objetivo."
+
+#: R/texts.R
+msgid "The IPMA alone would pass over %s, for a lower importance or a total effect that is not significant, despite the necessity and the cases below the needed level."
+msgstr "El IPMA por sí solo pasaría por alto %s, por una importancia menor o un efecto total no significativo, pese a la necesidad y a los casos por debajo del nivel que hace falta."
+
+#: R/texts.R
+msgid "%s: necessity with a negative total effect. Bring the cases below up to the minimum and no further: above it, higher scores lower the target on average."
+msgstr "%s: necesidad con un efecto total negativo. Lleve los casos por debajo hasta el mínimo y no más allá: por encima de él, las puntuaciones más altas bajan el objetivo en promedio."
+
+#: R/texts.R
+msgid "%s: necessity without a needed level, because the ceiling line asks for more than the highest observed score. See the level with the CE-FDH line."
+msgstr "%s: necesidad sin nivel necesario, porque la línea de techo pide más que la puntuación más alta observada. Vea el nivel con la línea CE-FDH."
+
+#: R/texts.R
+msgid "Not necessary but important: %1$s. Once the minimums are secured, raising these constructs raises %2$s on average."
+msgstr "No necesarios pero importantes: %1$s. Una vez asegurados los mínimos, elevar estos constructos eleva %2$s en promedio."
+
+#: R/texts.R
+msgid "Necessary with an indirect effect only: %s. Hauff et al. (2024) test direct antecedents, so treat this necessity as exploratory and support it with theory before acting on it."
+msgstr "Necesarios con un efecto solo indirecto: %s. Hauff et al. (2024) prueban antecedentes directos, así que trate esta necesidad como exploratoria y apóyela en la teoría antes de actuar."
+
+#: R/texts.R
+msgid "Importance is untested: without the bootstrap a construct can look important while its total effect does not differ from 0. The necessity does have its own test (permutations)."
+msgstr "La importancia está sin probar: sin el bootstrap un constructo puede parecer importante aunque su efecto total no difiera de 0. La necesidad sí tiene su propia prueba (permutaciones)."
+
+#: R/texts.R
+msgid "The map describes these cases: reaching the minimum makes the target possible, it does not produce it, and a few cases near the ceiling can move the needed level. Another target or another ceiling line gives other percentages."
+msgstr "El mapa describe estos casos: alcanzar el mínimo hace posible el objetivo, no lo produce, y unos pocos casos cerca del techo pueden mover el nivel necesario. Otro objetivo u otra línea de techo da otros porcentajes."
+
+#: R/texts.R
+msgid "Next step: report the target level and its justification, the ceiling line, d and p of each construct, the needed level and the percentage of cases below it, next to importance and performance; check on the ceiling plots of the NCA that no single case sets the line."
+msgstr "Siguiente paso: informe el nivel objetivo y su justificación, la línea de techo, d y p de cada constructo, el nivel necesario y el porcentaje de casos por debajo, junto a la importancia y el desempeño; compruebe en los gráficos de techo del NCA que ningún caso aislado fija la línea."
+
+#: R/texts.R
+msgid "Combined map (cIPMA, target %1$s): %2$d must-have(s) with cases below the needed level. Most cases below: %3$s."
+msgstr "Mapa combinado (cIPMA, objetivo %1$s): %2$d imprescindible(s) con casos por debajo del nivel necesario. Más casos por debajo: %3$s."
+
+#: R/texts.R
+msgid "Combined map (cIPMA, target %s): no must-have with cases below the needed level."
+msgstr "Mapa combinado (cIPMA, objetivo %s): ningún imprescindible con casos por debajo del nivel necesario."
+
+#: jamovi/plssem.yaml
+msgid "Run combined map (cIPMA)"
+msgstr "Ejecutar mapa combinado (cIPMA)"
+
+#: jamovi/plssem.yaml
+msgid "Target level of the outcome (0-100)"
+msgstr "Nivel objetivo del resultado (0-100)"
+
+#: jamovi/plssem.yaml
+msgid "Bottleneck tables in 0-100 scores"
+msgstr "Tablas de cuellos de botella en puntuaciones 0-100"
+
+#: jamovi/plssem.yaml
+msgid "Combined Map (cIPMA)"
+msgstr "Mapa combinado (cIPMA)"
+
+#: jamovi/plssem.yaml
+msgid "The scale range is set in Importance-Performance Map."
+msgstr "El rango de la escala se fija en Mapa importancia-desempeño."
+
+#: jamovi/plssem.yaml
+msgid "Permutations and ceiling line are set in Necessary Condition Analysis."
+msgstr "Las permutaciones y la línea de techo se fijan en Análisis de condición necesaria."
+
+#: jamovi/plssem.yaml
+msgid "Combined Importance-Performance Map"
+msgstr "Mapa importancia-desempeño combinado"
+
+#: jamovi/plssem.yaml
+msgid "How to Read the Combined Map"
+msgstr "Cómo leer el mapa combinado"
+
+#: jamovi/plssem.yaml
+msgid "Needed Level (0-100)"
+msgstr "Nivel necesario (0-100)"
+
+#: jamovi/plssem.yaml
+msgid "Cases Below (%)"
+msgstr "Casos por debajo (%)"
+
+#: jamovi/plssem.yaml
+msgid "Combined Maps"
+msgstr "Mapas combinados"
+
+#: jamovi/plssem.yaml
+msgid "Bottleneck Tables in 0-100 Scores"
+msgstr "Tablas de cuellos de botella en puntuaciones 0-100"
+
+#: jamovi/plssem.yaml
+msgid "Outcome Level (0-100)"
+msgstr "Nivel del resultado (0-100)"

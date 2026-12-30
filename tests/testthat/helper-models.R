@@ -164,3 +164,7 @@ learnBlock <- function(label) switch(label,
     ABS = block("ABS", paste0("abs_", 1:3)), PERF = block("PERF", paste0("perf_", 1:3)),
     INT = block("INT", paste0("int_", 1:3)), RES = block("RES", paste0("res_", 1:4)),
     ENG = block("ENG", c(paste0("vig_", 1:3), paste0("ded_", 1:3), paste0("abs_", 1:3))))
+
+# Markdown prose without its escapes, to look for sentences.
+# ES: La prosa en Markdown sin sus escapes, para buscar frases.
+plainMd <- function(x) gsub("\\\\([][*_~`|().#+-])", "\\1", x)

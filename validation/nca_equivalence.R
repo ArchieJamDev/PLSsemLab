@@ -253,15 +253,76 @@ for (i in 1:300) {
 }
 
 # -----------------------------------------------------------------------------
+# 4. Combined map (cIPMA; Hauff et al., 2024): the needed level in actual
+# 0-100 scores and the percentage of cases strictly below it, against the
+# package's bottleneck tables in actual values and in percentiles. First the
+# module's own tables on corporate reputation (target 85, both ceilings), then
+# 200 random data sets with ties and a random target.
+# ES: 4. Mapa combinado (cIPMA): el nivel necesario en puntuaciones 0-100
+# reales y el porcentaje de casos estrictamente por debajo, frente a las tablas
+# de cuellos de botella del paquete en valores reales y en percentiles.
+# Primero las tablas del módulo con reputación corporativa (objetivo 85, ambos
+# techos); después 200 conjuntos aleatorios con empates y un objetivo al azar.
+# -----------------------------------------------------------------------------
+# steps needs two or more values to be read as levels, not as a number of steps
+# ES: steps necesita dos o más valores para leerse como niveles
+bottleneckPkg <- function(scores, condition, outcome, ceiling, target) {
+    one <- function(unit)
+        bnPkg(quiet(nca_analysis(scores, condition, outcome, ceilings = ceiling, bottleneck.x = unit,
+                                 bottleneck.y = "actual", steps = c(target, max(scores[[outcome]]))))$bottlenecks[[1]][[2]][1])
+    c(level = one("actual"), below = one("percentile"))
+}
+# NN: no level and no case below it; the package marks both cells
+# ES: NN: sin nivel y sin casos por debajo; el paquete marca ambas celdas
+belowMod <- function(below, level) ifelse(is.na(level), -2, ifelse(is.infinite(level), -1, below))
+
+sc <- "4 combined map (cIPMA)"
+for (ce in c("ce_fdh", "cr_fdh")) {
+    m <- runModule(corp, reflective = refl, formative = list(),
+                   structural = list(list(), list(), list("COMP", "LIKE"), list("COMP", "LIKE", "CUSA")),
+                   missing = "mean", cipmaRun = TRUE, cipmaLevel = 85, ncaCeiling = ce, ncaPerm = 99,
+                   ipmaRange = "manual", ipmaMin = 1, ipmaMax = 7, bootSeed = 2026)
+    tb <- m$results$cipmaSection$cipmaTable$asDF
+    # an empty level with 0% below is NN
+    # ES: un nivel vacío con 0 % por debajo es NN
+    lev <- ifelse(is.na(tb$level) & !is.na(tb$below), -Inf, tb$level)
+    pk <- t(vapply(seq_len(nrow(tb)), function(k) bottleneckPkg(S, tb$construct[k], tb$target[k], ce, 85), c(level = 0, below = 0)))
+    record(sc, sprintf("table: needed levels %s (package: 3 decimals)", ce), bnMod(lev), pk[, "level"], tol = 5e-4 + 1e-9)
+    record(sc, sprintf("table: cases below %s (package: 1 decimal)", ce), belowMod(tb$below, lev), pk[, "below"], tol = 0.05 + 1e-9)
+}
+set.seed(85)
+for (i in 1:200) {
+    n <- sample(10:80, 1)
+    x <- 100 * (sample(1:7, n, replace = TRUE) - 1) / 6
+    y <- pmin(100, pmax(0, x + sample(-60:30, n, replace = TRUE)))
+    if (length(unique(y)) < 2 || length(unique(x)) < 2) next
+    d <- data.frame(X = x, Y = y)
+    target <- round(stats::runif(1, min(y), max(y)), 1)
+    st <- .Random.seed
+    r <- mod(".pl_nca_outcome")(d, "Y", "X", 0)$X
+    for (ce in c("ce", "cr")) {
+        lev <- mod(".pl_cipma_level")(r, ce, target)
+        pk <- bottleneckPkg(d, "X", "Y", paste0(ce, "_fdh"), target)
+        record("5 random targets", sprintf("needed level %s-FDH (package: 3 decimals)", toupper(ce)), bnMod(lev), pk["level"],
+               tol = 5e-4 + 1e-9)
+        record("5 random targets", sprintf("cases below %s-FDH (package: 1 decimal)", toupper(ce)),
+               belowMod(mod(".pl_cipma_below")(x, lev), lev), pk["below"], tol = 0.05 + 1e-9)
+    }
+    assign(".Random.seed", st, envir = globalenv())
+}
+
+# -----------------------------------------------------------------------------
 # Results: random data sets summarized per check.
 # ES: Resultados: los conjuntos aleatorios resumidos por verificación.
 # -----------------------------------------------------------------------------
 out <- do.call(rbind, results)
-rnd <- grepl("^3 ", out$scenario)
-if (any(rnd)) {
+for (prefix in c("^3 ", "^5 ")) {
+    rnd <- grepl(prefix, out$scenario)
+    if (!any(rnd)) next
+    name <- sub(" \\([0-9]+\\)$", "", out$scenario[rnd][1])
     out$check[rnd] <- sub("^X -> Y ", "", out$check[rnd])
     agg <- do.call(rbind, lapply(split(out[rnd, ], out$check[rnd]), function(g)
-        data.frame(scenario = sprintf("3 random data with ties (%d data sets)", nrow(g)), check = g$check[1],
+        data.frame(scenario = sprintf("%s (%d data sets)", name, nrow(g)), check = g$check[1],
                    n = sum(g$n), max_abs_diff = suppressWarnings(max(g$max_abs_diff, na.rm = TRUE)),
                    tolerance = g$tolerance[1], pass = all(g$pass),
                    problem = paste(unique(g$problem[nzchar(g$problem)]), collapse = "; "))))

@@ -15,8 +15,9 @@ sections, minApp 28.14.0) released 2026-12-21, DOI 10.5281/zenodo.25507342.
 crossings, limits checked by the module) released 2026-12-24, DOI
 10.5281/zenodo.25606720; its .jmo came from the pre-release
 dev-build-windows-1.3 (`jmo_from` in publish-release.yml).
-1.3.2 (cIPMA, jamovi's audit of 1.3.1, one option for the help texts) is
-prepared on 2026-12-30, not released yet.
+1.3.2 (cIPMA, jamovi's audit of 1.3.1, one option for the help texts)
+released 2026-12-31; its .jmo comes from the pre-release
+dev-build-windows-1.3.2.
 
 ## Goal of v1
 
